@@ -1,19 +1,33 @@
 import SwiftUI
-import SpriteKit
-import GameCore
 
-/// M0 yer tutucu ekranı: SwiftUI içine gömülü boş SpriteKit sahnesi.
+/// Açılış: yapılandırmayı ve dünyaları yükler, ilk dünyanın oyununu açar.
+/// Dünya haritası M4'te buraya gelecek.
 struct RootView: View {
-    @State private var scene = GameScene(size: CGSize(width: 390, height: 390))
+    @State private var controller: GameController?
+    @State private var loadFailed = false
 
     var body: some View {
-        VStack(spacing: 24) {
-            Text("app.title")
-                .font(.system(.largeTitle, design: .rounded, weight: .bold))
-            SpriteView(scene: scene, options: [.allowsTransparency])
-                .aspectRatio(1, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .padding(.horizontal, 24)
+        Group {
+            if let controller {
+                GameView(controller: controller)
+            } else if loadFailed {
+                ContentUnavailableView("error.load", systemImage: "exclamationmark.triangle")
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            guard controller == nil else { return }
+            do {
+                let config = try AppConfig.loadFromBundle()
+                guard let world = try WorldLoader.loadAll().first else {
+                    loadFailed = true
+                    return
+                }
+                controller = GameController(world: world, config: config, persistence: FilePersistenceService())
+            } catch {
+                loadFailed = true
+            }
         }
     }
 }

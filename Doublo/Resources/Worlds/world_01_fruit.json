@@ -1,0 +1,85 @@
+{
+  "id": "fruit",
+  "order": 1,
+  "nameKey": "world.fruit.name",
+  "characters": [
+    {
+      "id": "fruit_01",
+      "nameKey": "char.fruit_01.name",
+      "asset": "fruit_01",
+      "placeholder": "🍒"
+    },
+    {
+      "id": "fruit_02",
+      "nameKey": "char.fruit_02.name",
+      "asset": "fruit_02",
+      "placeholder": "🍓"
+    },
+    {
+      "id": "fruit_03",
+      "nameKey": "char.fruit_03.name",
+      "asset": "fruit_03",
+      "placeholder": "🍇"
+    },
+    {
+      "id": "fruit_04",
+      "nameKey": "char.fruit_04.name",
+      "asset": "fruit_04",
+      "placeholder": "🍋"
+    },
+    {
+      "id": "fruit_05",
+      "nameKey": "char.fruit_05.name",
+      "asset": "fruit_05",
+      "placeholder": "🍊"
+    },
+    {
+      "id": "fruit_06",
+      "nameKey": "char.fruit_06.name",
+      "asset": "fruit_06",
+      "placeholder": "🍎"
+    },
+    {
+      "id": "fruit_07",
+      "nameKey": "char.fruit_07.name",
+      "asset": "fruit_07",
+      "placeholder": "🍐"
+    },
+    {
+      "id": "fruit_08",
+      "nameKey": "char.fruit_08.name",
+      "asset": "fruit_08",
+      "placeholder": "🍑"
+    },
+    {
+      "id": "fruit_09",
+      "nameKey": "char.fruit_09.name",
+      "asset": "fruit_09",
+      "placeholder": "🍍"
+    },
+    {
+      "id": "fruit_10",
+      "nameKey": "char.fruit_10.name",
+      "asset": "fruit_10",
+      "placeholder": "🥥"
+    },
+    {
+      "id": "fruit_11",
+      "nameKey": "char.fruit_11.name",
+      "asset": "fruit_11",
+      "placeholder": "🍉"
+    }
+  ],
+  "board": {
+    "background": "board_fruit",
+    "cellStyle": "board_fruit_cell",
+    "palette": {
+      "bg": "#FFF7E8",
+      "accent": "#C8915A"
+    }
+  },
+  "ambient": "ambient_fruit",
+  "mergeEffect": "juice",
+  "music": "music_fruit",
+  "sfxSet": "sfx_fruit"
+}

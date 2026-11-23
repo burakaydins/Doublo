@@ -1,9 +1,193 @@
+import GameCore
 import SpriteKit
+import UIKit
 
-/// Oyun sahnesi. Tahta, karakterler ve efektler M2'de buraya gelecek.
+/// Oyun sahnesi: tahta, karakterler ve hamle animasyonları. Kurallar GameCore'da; sahne sadece gösterir.
+@MainActor
 final class GameScene: SKScene {
+    private let controller: GameController
+    private let boardNode = SKNode()
+    private var cellNodes: [SKShapeNode] = []
+    private var tileNodes: [Int: TileNode] = [:]
+    private var currentBoard: Board?
+    private var touchStart: CGPoint?
+    private var swipeConsumed = false
+
+    // Tahta yerleşimi (oranlar hücre boyutuna göre)
+    private static let spacingRatio: CGFloat = 0.12
+    private static let cornerRatio: CGFloat = 0.22
+
+    private var gridSize: Int { controller.config.rules.boardSize }
+    private var animation: AppConfig.Animation { controller.config.animation }
+    private var cellSize: CGFloat = 0
+    private var spacing: CGFloat = 0
+
+    init(controller: GameController) {
+        self.controller = controller
+        super.init(size: CGSize(width: 300, height: 300))
+        scaleMode = .resizeFill
+        backgroundColor = UIColor(hex: controller.world.board.palette.bg)
+        addChild(boardNode)
+    }
+
+    @available(*, unavailable)
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) kullanılmıyor")
+    }
+
     override func didMove(to view: SKView) {
-        backgroundColor = SKColor(red: 1.0, green: 0.97, blue: 0.91, alpha: 1)
-        scaleMode = .aspectFit
+        controller.attach { [weak self] event in self?.handle(event) }
+    }
+
+    override func didChangeSize(_ oldSize: CGSize) {
+        super.didChangeSize(oldSize)
+        layoutBoard()
+    }
+
+    // MARK: - Olaylar
+
+    private func handle(_ event: BoardEvent) {
+        switch event {
+        case .reset(let board):
+            rebuild(board)
+        case .moved(let result):
+            animate(result)
+        }
+    }
+
+    private func rebuild(_ board: Board) {
+        removeAction(forKey: "moveCompletion")
+        tileNodes.values.forEach { $0.removeFromParent() }
+        tileNodes.removeAll()
+        currentBoard = board
+        for position in board.positions {
+            if let tile = board[position] { addTile(tile, at: position) }
+        }
+    }
+
+    private func animate(_ result: MoveResult) {
+        currentBoard = result.outcome.board
+        let slide = animation.slideDuration
+
+        for move in result.outcome.moves {
+            guard let node = tileNodes[move.tileID] else { continue }
+            let action = SKAction.move(to: point(for: move.to), duration: slide)
+            action.timingMode = .easeOut
+            node.run(action, withKey: "slide")
+        }
+
+        let completion = SKAction.run { [weak self] in
+            guard let self else { return }
+            for merge in result.outcome.merges {
+                merge.sourceIDs.forEach { self.tileNodes.removeValue(forKey: $0)?.removeFromParent() }
+                self.addTile(merge.result, at: merge.position).pop(
+                    from: self.animation.popFromScale,
+                    overshoot: self.animation.popOvershootScale,
+                    duration: self.animation.popDuration
+                )
+            }
+            if let spawn = result.spawned {
+                self.addTile(spawn.tile, at: spawn.position).pop(
+                    from: self.animation.popFromScale,
+                    overshoot: 1,
+                    duration: self.animation.popDuration
+                )
+            }
+            self.controller.animationFinished()
+        }
+        run(.sequence([.wait(forDuration: slide), completion]), withKey: "moveCompletion")
+    }
+
+    @discardableResult
+    private func addTile(_ tile: Tile, at position: Position) -> TileNode {
+        let glyph = controller.world.character(forLevel: tile.level)?.placeholder ?? "?"
+        let node = TileNode(tileID: tile.id, level: tile.level, glyph: glyph, cellSize: cellSize)
+        node.position = point(for: position)
+        node.zPosition = CGFloat(tile.level)
+        boardNode.addChild(node)
+        tileNodes[tile.id] = node
+        return node
+    }
+
+    // MARK: - Yerleşim
+
+    private func layoutBoard() {
+        let side = min(size.width, size.height)
+        guard side > 0 else { return }
+        // side = n * cell + (n + 1) * spacing
+        let n = CGFloat(gridSize)
+        cellSize = side / (n + (n + 1) * Self.spacingRatio)
+        spacing = cellSize * Self.spacingRatio
+        boardNode.position = CGPoint(x: size.width / 2, y: size.height / 2)
+
+        cellNodes.forEach { $0.removeFromParent() }
+        let palette = controller.world.board.palette
+        let background = SKShapeNode(
+            rect: CGRect(x: -side / 2, y: -side / 2, width: side, height: side),
+            cornerRadius: cellSize * Self.cornerRatio
+        )
+        background.fillColor = UIColor(hex: palette.accent).withAlphaComponent(0.45)
+        background.strokeColor = .clear
+        background.zPosition = -2
+        boardNode.addChild(background)
+        cellNodes = [background]
+
+        for row in 0..<gridSize {
+            for col in 0..<gridSize {
+                let cell = SKShapeNode(
+                    rectOf: CGSize(width: cellSize, height: cellSize),
+                    cornerRadius: cellSize * Self.cornerRatio
+                )
+                cell.fillColor = UIColor(hex: palette.bg)
+                cell.strokeColor = .clear
+                cell.position = point(for: Position(row: row, col: col))
+                cell.zPosition = -1
+                boardNode.addChild(cell)
+                cellNodes.append(cell)
+            }
+        }
+
+        for (id, node) in tileNodes {
+            node.resize(cellSize: cellSize)
+            if let position = currentBoard?.position(ofTileID: id) { node.position = point(for: position) }
+        }
+    }
+
+    /// Hücre merkezinin tahta düğümüne göre konumu. 0. satır en üstte (SpriteKit'te y yukarı doğru artar).
+    private func point(for position: Position) -> CGPoint {
+        let step = cellSize + spacing
+        let origin = -CGFloat(gridSize - 1) * step / 2
+        return CGPoint(
+            x: origin + CGFloat(position.col) * step,
+            y: -(origin + CGFloat(position.row) * step)
+        )
+    }
+
+    // MARK: - Kaydırma
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        touchStart = touches.first?.location(in: self)
+        swipeConsumed = false
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard !swipeConsumed, let start = touchStart, let current = touches.first?.location(in: self) else { return }
+        let dx = current.x - start.x
+        let dy = current.y - start.y
+        guard max(abs(dx), abs(dy)) >= controller.config.input.swipeMinDistancePt else { return }
+        swipeConsumed = true
+        if abs(dx) > abs(dy) {
+            controller.swipe(dx > 0 ? .right : .left)
+        } else {
+            controller.swipe(dy > 0 ? .up : .down)
+        }
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        touchStart = nil
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        touchStart = nil
     }
 }

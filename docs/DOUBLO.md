@@ -158,7 +158,7 @@ Dünyalar kodda sabit yazılmaz, **veri dosyasından** (JSON) okunur. Böylece y
   "order": 1,
   "nameKey": "world.fruit.name",
   "characters": [
-    { "id": "fruit_01", "nameKey": "char.fruit_01.name", "asset": "fruit_01" }
+    { "id": "fruit_01", "nameKey": "char.fruit_01.name", "asset": "fruit_01", "placeholder": "🍒" }
     // ... 11 karakter
   ],
   "board": {
@@ -172,6 +172,8 @@ Dünyalar kodda sabit yazılmaz, **veri dosyasından** (JSON) okunur. Böylece y
   "sfxSet": "sfx_fruit"
 }
 ```
+
+- `placeholder`: **geçici** alan. Final çizim gelene kadar karakterin yerinde gösterilen emoji. M5'te bütün çizimler onaylanınca kaldırılır.
 
 ---
 
@@ -538,7 +540,7 @@ art/
 |---|---|---|
 | **M0 · Kurulum** | Xcode projesi, klasör yapısı, SwiftLint, Git | Proje derleniyor, boş ekran açılıyor |
 | **M1 · Oyun çekirdeği** | GameCore + testler | Bütün kural testleri geçiyor |
-| **M2 · Oynanabilir prototip** | SpriteKit tahta, kaydırma, basit görseller (emoji yer tutucu) | Telefonda baştan sona bir oyun oynanabiliyor |
+| **M2 · Oynanabilir prototip** | SpriteKit tahta, kaydırma, basit görseller (emoji yer tutucu). Devam eden oyun ve en iyi skor kaydı. Sadece geliştirme sürümünde sınırsız "geri al" test düğmesi | Telefonda baştan sona bir oyun oynanabiliyor |
 | **M3 · Meyve dünyası tam** | Final karakter görselleri, ifadeler, 3 katman animasyon, ses, haptik | Meyve dünyası "mağazaya hazır" kalitede |
 | **M4 · İlerleme** | 20 dünya verisi, yıldızlar, kilitler, dünya haritası, kayıt | Dünyalar yıldızla açılıyor, ilerleme kaydediliyor |
 | **M5 · Görseller** | Kalan 19 dünyanın karakterleri, tahtaları, efektleri | 220 karakterin hepsi onaylandı |

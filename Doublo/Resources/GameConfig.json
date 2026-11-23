@@ -1,16 +1,49 @@
 {
-  "board": { "size": 4, "startTiles": 2 },
-  "spawn": { "level2Chance": 0.1 },
-  "levels": { "max": 11 },
-  "stars": { "thresholds": [7, 9, 11], "unlockNextWorldAt": 1 },
-  "input": { "swipeMinDistancePt": 20, "queuedSwipesMax": 1 },
-  "animation": { "slideMs": 110, "joyDurationSec": 0.7, "breathCycleSec": 2.6, "blinkIntervalSec": [3, 6] },
-  "worried": { "emptyCellsAtMost": 2 },
+  "board": {
+    "size": 4,
+    "startTiles": 2
+  },
+  "spawn": {
+    "level2Chance": 0.1
+  },
+  "levels": {
+    "max": 11
+  },
+  "stars": {
+    "thresholds": [
+      7,
+      9,
+      11
+    ],
+    "unlockNextWorldAt": 1
+  },
+  "input": {
+    "swipeMinDistancePt": 20,
+    "queuedSwipesMax": 1
+  },
+  "animation": {
+    "slideMs": 110,
+    "popMs": 220,
+    "popFromScale": 0.2,
+    "popOvershootScale": 1.18,
+    "joyDurationSec": 0.7,
+    "breathCycleSec": 2.6,
+    "blinkIntervalSec": [
+      3,
+      6
+    ]
+  },
+  "worried": {
+    "emptyCellsAtMost": 2
+  },
   "ads": {
     "interstitialMinIntervalSec": 180,
     "interstitialFreeGamesAfterInstall": 3,
     "secondChancePerGame": 1,
     "attPromptAfterGames": 3
   },
-  "rewards": { "undoPerRewardedAd": 1, "secondChanceRemovesSmallest": 3 }
+  "rewards": {
+    "undoPerRewardedAd": 1,
+    "secondChanceRemovesSmallest": 3
+  }
 }
