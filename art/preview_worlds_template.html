@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doublo – Yeni dünyalar önizlemesi</title>
+<style>
+  :root{--ink:#3a2a22;--soft:#7a6457;--card:#fffdf8;--line:#eadcc8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg,#fff7ea);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;padding:24px 16px 60px;transition:background .3s}
+  body.dark{--ink:#f1ecff;--soft:#c2b8e6;--card:#2b2450;--line:#3d3470}
+  main{max-width:1000px;margin:0 auto}
+  h1{font-size:32px;font-weight:700;letter-spacing:-.4px}
+  .lead{color:var(--soft);font-size:16px;margin:6px 0 20px;max-width:62ch;line-height:1.5}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .bar button{font:inherit;font-size:15px;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px}
+  .bar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:focus-visible{outline:3px solid #6b4bd6;outline-offset:2px}
+  .label{font-size:13px;color:var(--soft);font-weight:600;margin:14px 0 6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:8px}
+  .card{background:var(--cell);border:2px solid var(--line);border-radius:26px;padding:10px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+  .ch{width:100%;aspect-ratio:1;display:block}
+  .ch svg{width:100%;height:100%;overflow:visible;transform-origin:50% 92%;animation:breathe 2.6s ease-in-out infinite}
+  .ch svg .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+  .ch.hop svg{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+  .ch svg [data-pivot]{transform-box:view-box}
+  .ch svg .crown{animation:wobble 3s ease-in-out infinite}
+  .ch svg .leaf{animation:wobble 3.2s ease-in-out infinite}
+  .ch svg .ear{animation:ear 3.4s ease-in-out infinite}
+  .ch svg .tail{animation:wag 1.4s ease-in-out infinite}
+  .ch svg .wing{animation:flap .18s ease-in-out infinite alternate}
+  .ch svg .fin{animation:fin 1.8s ease-in-out infinite}
+  .ch svg .claw{animation:claw 2.4s ease-in-out infinite}
+  .ch svg .light{animation:twinkle 1.6s ease-in-out infinite}
+  .ch svg .spin{animation:spin 14s linear infinite}
+  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+  @keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+  @keyframes hop{0%{transform:scale(1,1)}25%{transform:scale(1.15,.8)}55%{transform:translateY(-22%) scale(.92,1.1)}80%{transform:scale(1.06,.94)}100%{transform:scale(1)}}
+  @keyframes wobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @keyframes ear{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-9deg)}92%{transform:rotate(5deg)}}
+  @keyframes wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  @keyframes flap{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+  @keyframes fin{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @keyframes claw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-12deg)}86%{transform:rotate(0)}}
+  @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.ch svg,.ch svg *{animation:none!important}}
+  .lv{font-size:12px;color:var(--soft);font-weight:600;margin-top:4px}
+  .nm{font-size:16px;font-weight:600}
+  .note{margin-top:28px;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:16px 18px;color:var(--soft);font-size:15px;line-height:1.6}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Yeni dünyalar: önizleme</h1>
+  <p class="lead">Kalan dünyalardan ilk üçü. Karakterler oyundaki gibi nefes alıyor, göz kırpıyor; kanat, kulak, kuyruk ve yüzgeçler ayrı parça olarak hareket ediyor. Bir karaktere dokun: zıplar ve sevinir.</p>
+  <div class="label">Dünya</div>
+  <div class="bar" id="worlds" role="group" aria-label="Dünya seç"></div>
+  <div class="label">İfade</div>
+  <div class="bar" id="exprs" role="group" aria-label="İfade seç"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Bakman gerekenler:</b> her karakter ne olduğu hemen anlaşılıyor mu, yüzler yerine oturuyor mu, seviye sırası küçükten büyüğe hissettiriyor mu. Beğenmediğin bir şey varsa dünya ve karakter adıyla yazman yeterli (örneğin "Deniz, Yengeç: kıskaçlar büyük").</div>
+</main>
+<script>
+/*DATA*/
+const EXPR = [['happy','Mutlu'],['joy','Sevinçli'],['wow','Şaşkın'],['worried','Endişeli']];
+let world = 0, expr = 'happy';
+function pivots(root){
+  root.querySelectorAll('[data-pivot]').forEach(g => {
+    const [x, y] = g.getAttribute('data-pivot').split(' ');
+    g.style.transformOrigin = x + 'px ' + y + 'px';
+  });
+}
+function bar(id, items, current, set){
+  const el = document.getElementById(id); el.innerHTML = '';
+  items.forEach(([key, label]) => {
+    const b = document.createElement('button');
+    b.textContent = label; b.setAttribute('aria-pressed', String(key === current));
+    b.onclick = () => set(key); el.appendChild(b);
+  });
+}
+function render(){
+  const w = DATA[world];
+  document.body.style.setProperty('--bg', w.bg);
+  document.body.style.setProperty('--accent', w.accent);
+  document.body.style.setProperty('--cell', w.cell);
+  document.body.classList.toggle('dark', w.dark);
+  bar('worlds', DATA.map((d, i) => [i, d.name]), world, i => { world = i; render(); });
+  bar('exprs', EXPR, expr, e => { expr = e; render(); });
+  const grid = document.getElementById('grid'); grid.innerHTML = '';
+  w.chars.forEach((c, i) => {
+    const d = document.createElement('button');
+    d.className = 'card'; d.setAttribute('aria-label', `Seviye ${i + 1}: ${c.name}`);
+    d.innerHTML = `<div class="ch">${c[expr]}</div><div class="lv">Seviye ${i + 1}</div><div class="nm">${c.name}</div>`;
+    const ch = d.querySelector('.ch'); pivots(ch);
+    ch.querySelector('svg').style.animationDelay = (-(i * 0.41) % 2.6) + 's';
+    d.onclick = () => {
+      ch.innerHTML = c.joy; pivots(ch); ch.classList.remove('hop'); void ch.offsetWidth; ch.classList.add('hop');
+      clearTimeout(d._t); d._t = setTimeout(() => { ch.innerHTML = c[expr]; pivots(ch); ch.classList.remove('hop'); }, 900);
+    };
+    grid.appendChild(d);
+  });
+}
+render();
+</script>
+</body>
+</html>
