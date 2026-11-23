@@ -1,0 +1,11 @@
+included:
+  - Doublo
+  - Packages/GameCore/Sources
+  - Packages/GameCore/Tests
+excluded:
+  - Packages/GameCore/.build
+line_length:
+  warning: 140
+  error: 200
+identifier_name:
+  excluded: [id, x, y, i, j, dx, dy]

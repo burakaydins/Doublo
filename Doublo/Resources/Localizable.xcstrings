@@ -1,0 +1,22 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "app.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "it" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Doublo" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
