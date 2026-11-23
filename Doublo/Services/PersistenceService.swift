@@ -33,6 +33,10 @@ struct FilePersistenceService: PersistenceService {
 
     func save(_ data: SaveData) {
         guard let encoded = try? JSONEncoder().encode(data) else { return }
-        try? encoded.write(to: url, options: .atomic)
+        // Diske yazma arka planda, sırayla: hamle animasyonu beklemez.
+        let url = url
+        Self.queue.async { try? encoded.write(to: url, options: .atomic) }
     }
+
+    private static let queue = DispatchQueue(label: "com.burakaydin.doublo.persistence", qos: .utility)
 }

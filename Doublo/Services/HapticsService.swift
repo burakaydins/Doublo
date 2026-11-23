@@ -1,5 +1,6 @@
 import CoreHaptics
 import Foundation
+import UIKit
 
 /// Oyun anlarının haptik desenleri (belge 7.1).
 @MainActor
@@ -18,7 +19,12 @@ final class CoreHapticsService: HapticsService {
     private let config: AppConfig.Haptics
     private let settings: SettingsStore
     private var engine: CHHapticEngine?
-    private var patterns: [String: CHHapticPattern] = [:]
+    private var players: [String: CHHapticPatternPlayer] = [:]
+    /// Motor çalışıyor mu. Başlatma ana iş parçacığını bekletmesin diye hep eşzamansız yapılır;
+    /// kaydırma anında motor hazır değilse o titreşim atlanır, animasyon asla beklemez.
+    private var isRunning = false
+    private var isStarting = false
+    private var observers: [NSObjectProtocol] = []
 
     init(config: AppConfig.Haptics, settings: SettingsStore) {
         self.config = config
@@ -27,11 +33,40 @@ final class CoreHapticsService: HapticsService {
         do {
             let engine = try CHHapticEngine()
             engine.playsHapticsOnly = true
-            engine.isAutoShutdownEnabled = true
-            engine.resetHandler = { [weak engine] in try? engine?.start() }
+            // Otomatik kapanma kapalı: aksi hâlde her duraklamadan sonra ilk dokunuşta motor yeniden
+            // başlar ve kaydırma takılır. Uygulama arka plana geçince sistem motoru zaten durdurur.
+            engine.isAutoShutdownEnabled = false
+            engine.stoppedHandler = { [weak self] _ in
+                Task { @MainActor in self?.isRunning = false }
+            }
+            engine.resetHandler = { [weak self] in
+                Task { @MainActor in
+                    self?.isRunning = false
+                    self?.players.removeAll()
+                    self?.startEngine()
+                }
+            }
             self.engine = engine
         } catch {
             engine = nil
+            return
+        }
+        startEngine()
+        observers.append(NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.startEngine() }
+        })
+    }
+
+    private func startEngine() {
+        guard let engine, !isRunning, !isStarting else { return }
+        isStarting = true
+        engine.start { [weak self] error in
+            Task { @MainActor in
+                self?.isStarting = false
+                self?.isRunning = error == nil
+            }
         }
     }
 
@@ -139,18 +174,24 @@ final class CoreHapticsService: HapticsService {
         curves: () -> [CHHapticParameterCurve] = { [] }
     ) {
         guard settings.hapticsEnabled, let engine else { return }
+        guard isRunning else {
+            startEngine()
+            return
+        }
         do {
-            let pattern: CHHapticPattern
-            if let cached = patterns[key] {
-                pattern = cached
+            let player: CHHapticPatternPlayer
+            if let cached = players[key] {
+                player = cached
             } else {
-                pattern = try CHHapticPattern(events: events(), parameterCurves: curves())
-                patterns[key] = pattern
+                player = try engine.makePlayer(with: CHHapticPattern(events: events(), parameterCurves: curves()))
+                players[key] = player
             }
-            try engine.start()
-            try engine.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
+            try player.start(atTime: CHHapticTimeImmediate)
         } catch {
-            // Haptik oyunun akışını asla bozmamalı.
+            // Haptik oyunun akışını asla bozmamalı. Oynatıcı bozulduysa bir sonrakinde yeniden kurulur.
+            players[key] = nil
+            isRunning = false
+            startEngine()
         }
     }
 }

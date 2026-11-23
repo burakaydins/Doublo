@@ -47,13 +47,15 @@ final class SynthAudioService: AudioService {
             noteBuffers[index + 2] = makeNote(midi: config.baseMidiNote + semitones, duration: config.noteDurationSec)
         }
         fanfareBuffer = makeFanfare()
+        // Motor açılışta bir kez başlar; birleşme anında ana iş parçacığı beklemez.
+        _ = prepare()
 
         // Kulaklık takılıp çıkınca ya da kesintiden sonra motor durabilir; sonraki seste yeniden başlar.
         let center = NotificationCenter.default
         observers.append(center.addObserver(
             forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main
         ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.engine.stop() }
+            MainActor.assumeIsolated { _ = self?.prepare() }
         })
     }
 
@@ -80,6 +82,7 @@ final class SynthAudioService: AudioService {
         do {
             try AVAudioSession.sharedInstance().setActive(true)
             try engine.start()
+            voices.forEach { $0.play() }
             return true
         } catch {
             return false
@@ -98,9 +101,9 @@ final class SynthAudioService: AudioService {
                 when = AVAudioTime(hostTime: mach_absolute_time() + AVAudioTime.hostTime(forSeconds: delay))
             }
         }
-        node.stop()
-        node.scheduleBuffer(buffer, at: when, options: [])
-        node.play()
+        // Sesler sürekli "çalar" durumda; yeni nota öncekini keser (durdurup başlatmak ana iş parçacığını bekletir).
+        node.scheduleBuffer(buffer, at: when, options: .interrupts)
+        if !node.isPlaying { node.play() }
     }
 
     // MARK: - Sentez
