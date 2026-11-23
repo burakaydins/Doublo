@@ -137,15 +137,25 @@ def stem(d, w=9, col='#8a5a34'):
     return (f'<path d="{d}" stroke="{dark(col)}" stroke-width="{w+OUT}" fill="none" stroke-linecap="round"/>'
             f'<path d="{d}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round"/>')
 
+def sweat(x, y, u):
+    """Endişeli ifadenin ter damlası (belge 5.2). Ağız katmanıyla birlikte dışa aktarılır."""
+    return (f'<g class="sweat"><path d="M{x:.1f} {y:.1f} q{-3.2*u:.1f} {4.6*u:.1f} 0 {6.4*u:.1f} q{3.2*u:.1f} {-1.8*u:.1f} 0 {-6.4*u:.1f}Z" '
+            f'fill="#8fd3ff" stroke="#4aa3e0" stroke-width="{.5*u:.1f}"/>'
+            f'<ellipse cx="{x-.8*u:.1f}" cy="{y+3.6*u:.1f}" rx="{.7*u:.1f}" ry="{1.1*u:.1f}" fill="#fff" opacity=".8"/></g>')
+
 def face_b(cx, cy, u, expr):
     g = 11 * u; my = cy + 7*u
     if expr == 'joy':
         eyes = ''.join(f'<path d="M{cx+d*g-4*u} {cy+1.5*u} Q{cx+d*g} {cy-4*u} {cx+d*g+4*u} {cy+1.5*u}" stroke="{INK}" stroke-width="{2*u:.1f}" fill="none" stroke-linecap="round"/>' for d in (-1,1))
-        mouth = f'<path d="M{cx-4*u} {my-1*u} Q{cx} {my+5*u} {cx+4*u} {my-1*u}" stroke="{INK}" stroke-width="{1.8*u:.1f}" fill="none" stroke-linecap="round"/>'
+        # açık ağız (belge 5.2): koyu yarım ay ve küçük pembe dil
+        mouth = (f'<path d="M{cx-4.2*u:.1f} {my-1*u:.1f} Q{cx} {my+6.5*u:.1f} {cx+4.2*u:.1f} {my-1*u:.1f}Z" fill="{INK}" stroke="{INK}" stroke-width="{.8*u:.1f}" stroke-linejoin="round"/>'
+                 f'<path d="M{cx-2.2*u:.1f} {my+2.6*u:.1f} Q{cx} {my+4.6*u:.1f} {cx+2.2*u:.1f} {my+2.6*u:.1f} Q{cx} {my+1.4*u:.1f} {cx-2.2*u:.1f} {my+2.6*u:.1f}Z" fill="#ff7d93"/>')
     else:
         eyes = ''.join(f'<circle cx="{cx+d*g}" cy="{cy}" r="{3.3*u:.1f}" fill="{INK}"/><circle cx="{cx+d*g-1*u:.1f}" cy="{cy-1.2*u:.1f}" r="{1*u:.1f}" fill="#fff" opacity=".9"/>' for d in (-1,1))
         if expr == 'wow': mouth = f'<ellipse cx="{cx}" cy="{my+1*u}" rx="{2.2*u:.1f}" ry="{2.8*u:.1f}" fill="{INK}"/>'
-        elif expr == 'worried': mouth = f'<path d="M{cx-4*u} {my+2*u} Q{cx} {my-1.5*u} {cx+4*u} {my+2*u}" stroke="{INK}" stroke-width="{1.6*u:.1f}" fill="none" stroke-linecap="round"/>'
+        elif expr == 'worried':
+            mouth = f'<path d="M{cx-4*u} {my+2*u} Q{cx} {my-1.5*u} {cx+4*u} {my+2*u}" stroke="{INK}" stroke-width="{1.6*u:.1f}" fill="none" stroke-linecap="round"/>'
+            mouth += sweat(cx + g + 6*u, cy - 6*u, u)
         else: mouth = f'<path d="M{cx-3*u} {my} Q{cx} {my+2.6*u} {cx+3*u} {my}" stroke="{INK}" stroke-width="{1.6*u:.1f}" fill="none" stroke-linecap="round"/>'
     return f'<g class="face"><g class="eyes">{eyes}</g><g class="mouth">{mouth}</g></g>'
 
@@ -239,7 +249,7 @@ def watermelon(expr):
     crown = (f'<path d="M92 98 L84 56 L108 76 L128 46 L148 76 L172 56 L164 98Z" fill="{gold}" stroke="{dark(gold,.5)}" stroke-width="{OUT*.85}" stroke-linejoin="round"/>'
              f'<circle cx="128" cy="84" r="6" fill="#ff4d6d"/><circle cx="106" cy="88" r="4" fill="#4dc3ff"/><circle cx="150" cy="88" r="4" fill="#4dc3ff"/>')
     return (shaded('wm', body, c) + stripes + f'<g fill="none" stroke="{dark(c)}" stroke-width="{OUT}">{body}</g>' +
-            shine(66, 124, 16, 9) + face(128, 166, 2.4, expr) + f'<g class="crown">{crown}</g>')
+            shine(66, 124, 16, 9) + face(128, 166, 2.4, expr) + f'<g class="crown" data-pivot="128 98">{crown}</g>')
 
 CHARS = [('Kiraz', cherry), ('Çilek', strawberry), ('Üzüm', grape), ('Limon', lemon), ('Portakal', orange),
          ('Elma', apple), ('Armut', pear), ('Şeftali', peach), ('Ananas', pineapple), ('Hindistan cevizi', coconut),

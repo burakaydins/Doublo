@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doublo – Meyve dünyası: katmanlar ve ifadeler</title>
+<style>
+  :root{--bg:#fff7ea;--ink:#4a2c1d;--soft:#7a5a45;--card:#fffdf8;--line:#f0e0c8;--accent:#c8915a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;padding:28px 16px 60px}
+  main{max-width:980px;margin:0 auto}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.4px}
+  .lead{color:var(--soft);font-size:16px;margin:6px 0 22px;max-width:60ch;line-height:1.5}
+  h2{font-size:21px;font-weight:700;margin:34px 0 10px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tabs button{font:inherit;font-size:15px;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px}
+  .tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tabs button:focus-visible,.card:focus-visible{outline:3px solid #6b4bd6;outline-offset:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+  .card[aria-current="true"]{border-color:var(--accent)}
+  .stack{position:relative;width:100%;aspect-ratio:1}
+  .stack>div{position:absolute;inset:0}
+  .stack svg{width:100%;height:100%;display:block}
+  .lv{font-size:12px;color:var(--soft);font-weight:600;margin-top:4px}
+  .nm{font-size:16px;font-weight:600}
+  .layers{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .layer{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:8px;text-align:center}
+  .layer .stack{background:repeating-conic-gradient(#f3e7d6 0 25%,#fffdf8 0 50%) 0 0/16px 16px;border-radius:10px}
+  .layer code{font-size:12px;color:var(--soft);display:block;margin-top:6px;word-break:break-all}
+  .note{margin-top:30px;background:#fff;border:2px dashed var(--line);border-radius:18px;padding:16px 18px;color:var(--soft);font-size:15px;line-height:1.6}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Meyve dünyası: katmanlar ve ifadeler</h1>
+  <p class="lead">Oyuna giren final karakterler. Her biri ayrı katmanlardan oluşuyor: gövde, gözler, ağız ve ayrı sallanacak yaprak ya da taç. Burada katmanlar üst üste bindirilerek gösteriliyor; oyunda da aynı şekilde birleşiyorlar.</p>
+
+  <h2>İfadeler</h2>
+  <div class="tabs" role="group" aria-label="İfade seç" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2 id="layersTitle">Katmanlar</h2>
+  <p class="lead" style="margin-top:0">Yukarıdan bir karakter seç. Damalı zemin saydam alanı gösterir.</p>
+  <div class="layers" id="layers"></div>
+
+  <div class="note"><b>Bakman gerekenler:</b> ifadeler her karakterde yüzün yerine oturuyor mu, ter damlası görünür mü, yapraklar ve taç gövdeyle doğru hizada mı. Beğenmediğin bir şey varsa karakterin adıyla yazman yeterli.</div>
+</main>
+<script>
+/*DATA*/
+const EXPR = [['happy','Mutlu'],['joy','Sevinçli'],['wow','Şaşkın'],['worried','Endişeli']];
+let expr = 'happy', selected = 0;
+
+function stack(c, e){
+  const eyes = e === 'joy' ? 'eyes_joy' : 'eyes_open';
+  const order = [...c.back, 'body', eyes, 'mouth_' + e, ...c.front];
+  return '<div class="stack">' + order.map(n => '<div>' + c.layers[n] + '</div>').join('') + '</div>';
+}
+
+function render(){
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  EXPR.forEach(([k, label]) => {
+    const b = document.createElement('button');
+    b.textContent = label; b.setAttribute('aria-pressed', String(k === expr));
+    b.onclick = () => { expr = k; render(); };
+    tabs.appendChild(b);
+  });
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DATA.forEach((c, i) => {
+    const d = document.createElement('button');
+    d.className = 'card'; d.setAttribute('aria-current', String(i === selected));
+    d.setAttribute('aria-label', `Seviye ${c.level}: ${c.name}`);
+    d.innerHTML = stack(c, expr) + `<div class="lv">Seviye ${c.level}</div><div class="nm">${c.name}</div>`;
+    d.onclick = () => { selected = i; render(); document.getElementById('layersTitle').scrollIntoView({behavior:'smooth'}); };
+    grid.appendChild(d);
+  });
+  const c = DATA[selected];
+  document.getElementById('layersTitle').textContent = `Katmanlar: ${c.name}`;
+  const layers = document.getElementById('layers');
+  layers.innerHTML = Object.keys(c.layers).map(n =>
+    `<div class="layer"><div class="stack"><div>${c.layers[n]}</div></div><code>${n}</code></div>`).join('');
+}
+render();
+</script>
+</body>
+</html>

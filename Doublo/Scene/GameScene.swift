@@ -100,8 +100,10 @@ final class GameScene: SKScene {
 
     @discardableResult
     private func addTile(_ tile: Tile, at position: Position) -> TileNode {
-        let glyph = controller.world.character(forLevel: tile.level)?.placeholder ?? "?"
-        let node = TileNode(tileID: tile.id, level: tile.level, glyph: glyph, cellSize: cellSize)
+        guard let character = controller.world.character(forLevel: tile.level) else {
+            preconditionFailure("Dünyada seviye \(tile.level) karakteri yok")
+        }
+        let node = TileNode(tileID: tile.id, level: tile.level, character: character, cellSize: cellSize)
         node.position = point(for: position)
         node.zPosition = CGFloat(tile.level)
         boardNode.addChild(node)
