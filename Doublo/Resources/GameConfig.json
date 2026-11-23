@@ -133,7 +133,10 @@
     ],
     "laneDashPt": 28,
     "laneFlowSec": 1.2,
-    "pinwheelPeriodSec": 60
+    "pinwheelPeriodSec": 60,
+    "cloudCrossSec": 55,
+    "skyCycleSec": 40,
+    "spotlightTourSec": 24
   },
   "mergeEffect": {
     "baseDrops": 8,

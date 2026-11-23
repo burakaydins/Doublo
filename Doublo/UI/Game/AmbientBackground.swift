@@ -49,6 +49,12 @@ private struct AmbientLayerView: UIViewRepresentable {
                          spins: false, sizeScale: 1.8)
         case "ambient_plants":
             FrondsView(config: config)
+        case "ambient_birds":
+            DriftingCloudsView(config: config)
+        case "ambient_weather":
+            ShiftingSkyView(config: config)
+        case "ambient_sports":
+            SpotlightView(config: config)
         case "ambient_space":
             NightSkyView(config: config)
         default:
@@ -657,6 +663,127 @@ private final class FrondsView: UIView {
                 layer.addSublayer(leafLayer)
             }
         }
+    }
+}
+
+// MARK: - Kuşlar: kayan bulutlar
+
+/// Birkaç beyaz bulut ekranı soldan sağa çok yavaş geçer, sonra baştan başlar.
+private final class DriftingCloudsView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        layer.sublayers?.forEach { $0.removeFromSuperlayer() }
+        let count = 4
+        for index in 0..<count {
+            let scale = CGFloat.random(in: 0.7...1.2)
+            let cloud = CAShapeLayer()
+            let path = UIBezierPath()
+            for (dx, dy, r) in [(-40.0, 6.0, 26.0), (-14, -14, 32), (20, -8, 28), (44, 8, 22), (0, 12, 32)] {
+                path.append(UIBezierPath(arcCenter: CGPoint(x: 70 + dx * scale, y: 40 + dy * scale), radius: r * scale,
+                                         startAngle: 0, endAngle: 2 * .pi, clockwise: true))
+            }
+            cloud.bounds = CGRect(x: 0, y: 0, width: 140, height: 80)
+            cloud.path = path.cgPath
+            cloud.fillColor = UIColor.white.withAlphaComponent(min(CGFloat(config.alpha.max() ?? 0.35) + 0.35, 0.8)).cgColor
+            let y = bounds.height * (CGFloat(index) + 0.5) / CGFloat(count) + .random(in: -30...30)
+            cloud.position = CGPoint(x: -80, y: y)
+            let move = CABasicAnimation(keyPath: "position.x")
+            move.fromValue = -80
+            move.toValue = bounds.width + 80
+            move.duration = config.cloudCrossSec * Double.random(in: 0.8...1.3)
+            move.repeatCount = .infinity
+            move.timeOffset = Double.random(in: 0..<move.duration)
+            cloud.add(move, forKey: "move")
+            layer.addSublayer(cloud)
+        }
+    }
+}
+
+// MARK: - Hava: renk değiştiren gökyüzü
+
+/// Zeminin üstünde, şafak → gün → gün batımı tonları arasında çok yavaş geçen yarı saydam bir geçiş.
+private final class ShiftingSkyView: UIView {
+    private let config: AppConfig.Ambient
+    private let sky = CAGradientLayer()
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        layer.addSublayer(sky)
+        sky.opacity = Float(config.alpha.max() ?? 0.35)
+        let palettes: [[String]] = [["#FFD1DC", "#FFF0E0"], ["#BDE3FF", "#FFF6E0"], ["#FFC48C", "#E8B4F0"], ["#FFD1DC", "#FFF0E0"]]
+        let values = palettes.map { $0.map { UIColor(hex: $0).cgColor } }
+        sky.colors = values.first
+        let shift = CAKeyframeAnimation(keyPath: "colors")
+        shift.values = values
+        shift.duration = config.skyCycleSec
+        shift.repeatCount = .infinity
+        shift.calculationMode = .linear
+        sky.add(shift, forKey: "shift")
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        sky.frame = bounds
+    }
+}
+
+// MARK: - Spor: sahada dolaşan ışık
+
+/// Stadyum ışığı gibi yumuşak, büyük bir ışık lekesi ekranda yavaşça dolaşır.
+private final class SpotlightView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+    private let light = CAGradientLayer()
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+        light.type = .radial
+        light.colors = [UIColor.white.withAlphaComponent(0.55).cgColor, UIColor.white.withAlphaComponent(0).cgColor]
+        light.startPoint = CGPoint(x: 0.5, y: 0.5)
+        light.endPoint = CGPoint(x: 1, y: 1)
+        layer.addSublayer(light)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        let side = bounds.width * 1.1
+        light.bounds = CGRect(x: 0, y: 0, width: side, height: side)
+        light.position = CGPoint(x: bounds.midX, y: bounds.midY)
+        let tour = CAKeyframeAnimation(keyPath: "position")
+        tour.values = [CGPoint(x: 0.2, y: 0.15), CGPoint(x: 0.85, y: 0.3), CGPoint(x: 0.7, y: 0.85), CGPoint(x: 0.15, y: 0.7), CGPoint(x: 0.2, y: 0.15)]
+            .map { NSValue(cgPoint: CGPoint(x: bounds.width * $0.x, y: bounds.height * $0.y)) }
+        tour.calculationMode = .cubic
+        tour.duration = config.spotlightTourSec
+        tour.repeatCount = .infinity
+        light.add(tour, forKey: "tour")
     }
 }
 

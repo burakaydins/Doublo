@@ -169,6 +169,39 @@ def plants():
     return frame(''.join(parts), '#5e4029')
 
 
+def birds():
+    """Gökyüzü ve bulutlar: açık mavi geçiş, dağınık yumuşak bulutlar."""
+    rnd = random.Random(10)
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ecbf0"/><stop offset="1" stop-color="#cbe8fa"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>']
+    for _ in range(7):
+        x, y, sc = rnd.uniform(20, SIDE - 20), rnd.uniform(20, SIDE - 20), rnd.uniform(.5, .9)
+        parts.append(''.join(f'<circle cx="{x + dx * sc:.0f}" cy="{y + dy * sc:.0f}" r="{r * sc:.0f}" fill="#ffffff" opacity=".7"/>'
+                             for dx, dy, r in [(-30, 4, 20), (-10, -10, 24), (16, -6, 22), (34, 6, 16), (0, 8, 24)]))
+    return frame(''.join(parts), '#5b9bd5')
+
+
+def weather():
+    """Gün batımı gökyüzü: turuncu-pembe-mor geçiş, alçalan güneş."""
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e6bc4"/>'
+             '<stop offset=".5" stop-color="#f08a9a"/><stop offset="1" stop-color="#ffc48c"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>',
+             '<circle cx="290" cy="330" r="70" fill="#ffe08a" opacity=".75"/>',
+             '<path d="M0 340 Q100 320 200 340 T400 340 L400 400 L0 400Z" fill="#e57399" opacity=".5"/>']
+    return frame(''.join(parts), '#c0607a')
+
+
+def sports():
+    """Futbol sahası: açık-koyu yeşil şeritler ve beyaz saha çizgileri."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#5fae5f"/>']
+    parts += [f'<rect x="0" y="{y}" width="{SIDE}" height="40" fill="#6dbd6a"/>' for y in range(0, SIDE, 80)]
+    w = 'stroke="#ffffff" stroke-width="5" fill="none" opacity=".75"'
+    parts += [f'<rect x="20" y="20" width="{SIDE - 40}" height="{SIDE - 40}" {w}/>', f'<line x1="20" y1="200" x2="{SIDE - 20}" y2="200" {w}/>',
+              f'<circle cx="200" cy="200" r="50" {w}/>', f'<rect x="120" y="20" width="160" height="60" {w}/>',
+              f'<rect x="120" y="{SIDE - 80}" width="160" height="60" {w}/>']
+    return frame(''.join(parts), '#3e8e45')
+
+
 def golden():
     """Altın tahta (bütün yıldızların ödülü, belge 3.3): parlak altın geçiş ve yıldızcıklar."""
     rnd = random.Random(5)
@@ -184,7 +217,7 @@ def golden():
 
 BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'evolution': evolution,
           'stoneage': stoneage, 'transport': transport, 'sweets': sweets, 'fastfood': fastfood, 'plants': plants,
-          'golden': golden}
+          'birds': birds, 'weather': weather, 'sports': sports, 'golden': golden}
 
 
 def render(svg_text, png_path, px):
@@ -218,7 +251,7 @@ def sheet():
     page = os.path.join(HERE, 'out', 'boards.html')
     open(page, 'w').write(f'<html><body style="margin:0;background:#eee">{cells}</body></html>')
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([CHROME, '--headless=new', f'--user-data-dir={tmp}', '--hide-scrollbars', '--window-size=1250,540',
+        subprocess.run([CHROME, '--headless=new', f'--user-data-dir={tmp}', '--hide-scrollbars', '--window-size=1250,800',
                         f'--screenshot={os.path.join(HERE, "out", "boards.png")}', 'file://' + page],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
     print(os.path.join(HERE, 'out', 'boards.png'))

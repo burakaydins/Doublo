@@ -1,0 +1,29 @@
+{
+  "canvas": 256,
+  "eyes": {
+    "pivot": [
+      108.0,
+      92.0
+    ]
+  },
+  "extras": [
+    {
+      "name": "extra_tail1",
+      "kind": "tail",
+      "pivot": [
+        150.0,
+        200.0
+      ],
+      "z": "back"
+    },
+    {
+      "name": "extra_wing1",
+      "kind": "wing",
+      "pivot": [
+        150.0,
+        120.0
+      ],
+      "z": "front"
+    }
+  ]
+}

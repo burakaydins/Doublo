@@ -83,6 +83,24 @@ enum MergeEffects {
                 .init(texture: EffectTextures.leaf, tint: .character, size: 1.3, motion: .drift, spins: true),
                 .init(texture: EffectTextures.dot, tint: .fixed(gold), size: 0.5, motion: .rise),
             ])
+        case "feathers": // Kuşlar: tüyler
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.feather, tint: .character, size: 1.5, motion: .drift, spins: true),
+                .init(texture: EffectTextures.feather, tint: .fixed(.white), size: 1.3, motion: .drift, spins: true),
+            ])
+        case "rain_lightning": // Hava: yağmur damlası, şimşek
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.drop, tint: .fixed(foam), pointsOutward: true),
+                .init(texture: EffectTextures.drop, tint: .character, pointsOutward: true),
+                .init(texture: EffectTextures.streak, tint: .fixed(gold), size: 1.4, pointsOutward: true),
+            ])
+        case "confetti": // Spor: konfeti
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.confetti, tint: .fixed(pink), size: 1.2, motion: .drift, spins: true),
+                .init(texture: EffectTextures.confetti, tint: .fixed(gold), size: 1.2, motion: .drift, spins: true),
+                .init(texture: EffectTextures.confetti, tint: .fixed(foam), size: 1.2, motion: .drift, spins: true),
+                .init(texture: EffectTextures.confetti, tint: .character, size: 1.2, motion: .drift, spins: true),
+            ])
         default: // Kendi efekti henüz çizilmemiş dünyalar: karakter renginde yuvarlak parçacıklar.
             return BurstEffect(config: config, particles: [
                 .init(texture: EffectTextures.dot, tint: .fixed(.white), size: 0.7),

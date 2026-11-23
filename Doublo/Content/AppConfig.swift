@@ -92,6 +92,10 @@ struct AppConfig: Sendable {
         let laneFlowSec: Double
         /// Tatlılar: köşedeki şeker çizgili disklerin bir tur dönme süresi.
         let pinwheelPeriodSec: Double
+        /// Kuşlar: bir bulutun ekranı geçme süresi. Hava: gökyüzü renk döngüsü. Spor: ışığın sahada bir tur süresi.
+        let cloudCrossSec: Double
+        let skyCycleSec: Double
+        let spotlightTourSec: Double
     }
 
     /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.
