@@ -5,7 +5,9 @@ import SwiftUI
 struct GameView: View {
     @State private var controller: GameController
     @State private var scene: GameScene
+    @State private var ambientScene: AmbientScene
     @State private var isConfirmingNewGame = false
+    @State private var isShowingSettings = false
 
     private static let maxBoardWidth: CGFloat = 560
 
@@ -20,11 +22,16 @@ struct GameView: View {
     init(controller: GameController) {
         _controller = State(initialValue: controller)
         _scene = State(initialValue: GameScene(controller: controller))
+        _ambientScene = State(initialValue: AmbientScene(world: controller.world, config: controller.config.ambient))
     }
 
     var body: some View {
         ZStack {
-            Color(hex: controller.world.board.palette.bg).ignoresSafeArea()
+            // Ortam animasyonu tahtanın arkasında kalır (belge 6.1).
+            SpriteView(scene: ambientScene, preferredFramesPerSecond: controller.config.ambient.framesPerSecond)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
 
             VStack(spacing: 20) {
                 header
@@ -49,7 +56,7 @@ struct GameView: View {
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
             } else if controller.isShowingWinPrompt {
                 WinView(
-                    glyph: controller.world.characters.last?.placeholder ?? "",
+                    character: controller.world.characters.last,
                     onContinue: controller.continueAfterWin
                 )
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
@@ -60,12 +67,28 @@ struct GameView: View {
         .confirmationDialog(Text("game.newGame.confirm"), isPresented: $isConfirmingNewGame, titleVisibility: .visible) {
             Button("game.newGame", role: .destructive, action: controller.newGame)
         }
+        .sheet(isPresented: $isShowingSettings) {
+            SettingsView(settings: controller.settings)
+                .presentationDetents([.medium])
+        }
     }
 
     private var header: some View {
         VStack(spacing: 12) {
             Text(LocalizedStringKey(controller.world.nameKey))
                 .font(.system(.title, design: .rounded, weight: .bold))
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .trailing) {
+                    Button {
+                        isShowingSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                            .font(.title2)
+                            .frame(width: 44, height: 44)
+                    }
+                    .tint(Color(hex: controller.world.board.palette.accent))
+                    .accessibilityLabel(Text("settings.title"))
+                }
             HStack(spacing: 12) {
                 ScoreBox(titleKey: "hud.score", value: controller.state.score)
                 ScoreBox(titleKey: "hud.best", value: controller.bestScore)

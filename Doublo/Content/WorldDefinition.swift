@@ -8,6 +8,8 @@ struct WorldDefinition: Decodable, Identifiable, Sendable {
         let asset: String
         /// Geçici: final çizim gelene kadar gösterilen emoji.
         let placeholder: String
+        /// Birleşme efektinin rengi (meyve dünyasında meyve suyu rengi).
+        let effectColor: String
     }
 
     struct Palette: Decodable, Sendable {

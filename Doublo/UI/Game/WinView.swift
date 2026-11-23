@@ -2,16 +2,18 @@ import SwiftUI
 
 /// Son seviyeye (taçlı karakter) ilk ulaşınca gösterilir. Oyuncu "Devam et" ile oynamayı sürdürür.
 struct WinView: View {
-    let glyph: String
+    let character: WorldDefinition.Character?
     let onContinue: () -> Void
 
     var body: some View {
         ZStack {
             Color.black.opacity(0.35).ignoresSafeArea()
             VStack(spacing: 16) {
-                Text(glyph)
-                    .font(.system(size: 96))
-                    .accessibilityHidden(true)
+                if let character {
+                    CharacterPortrait(character: character, expression: .joy)
+                        .frame(width: 150, height: 150)
+                        .accessibilityHidden(true)
+                }
                 Text("win.title")
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .multilineTextAlignment(.center)

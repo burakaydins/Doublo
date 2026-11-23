@@ -158,7 +158,7 @@ Dünyalar kodda sabit yazılmaz, **veri dosyasından** (JSON) okunur. Böylece y
   "order": 1,
   "nameKey": "world.fruit.name",
   "characters": [
-    { "id": "fruit_01", "nameKey": "char.fruit_01.name", "asset": "fruit_01", "placeholder": "🍒" }
+    { "id": "fruit_01", "nameKey": "char.fruit_01.name", "asset": "fruit_01", "placeholder": "🍒", "effectColor": "#FF3D5A" }
     // ... 11 karakter
   ],
   "board": {
@@ -174,6 +174,7 @@ Dünyalar kodda sabit yazılmaz, **veri dosyasından** (JSON) okunur. Böylece y
 ```
 
 - `placeholder`: **geçici** alan. Final çizim gelene kadar karakterin yerinde gösterilen emoji. M5'te bütün çizimler onaylanınca kaldırılır.
+- `effectColor`: karakterin birleşme efekti ve kutlama konfetisi rengi (meyve dünyasında meyve suyu rengi).
 
 ---
 
@@ -326,6 +327,7 @@ Ayarlardan kapatılabilir.
 - Her dünyanın sakin, döngüsel bir **müziği** olur.
 - Müzik ve efekt sesi ayarlardan ayrı ayrı kapatılabilir.
 - iPhone'un sessiz modu dikkate alınır (`AVAudioSession` kategorisi `.ambient`).
+- M3 notu: birleşme notaları ve seviye 11 kutlama sesi kodla sentezlenir (ses dosyası yok). Müzik kaynağı seçilene kadar ayarlarda yalnız "Ses efektleri" ve "Titreşim" anahtarları görünür; müzik anahtarı müzikle birlikte eklenir.
 
 ---
 

@@ -47,15 +47,105 @@ struct AppConfig: Sendable {
         let emptyCellsAtMost: Int
     }
 
+    /// Ortam animasyonu (belge 6.1). Aralıklar [en az, en çok].
+    struct Ambient: Decodable, Sendable {
+        let spawnIntervalSec: [Double]
+        let fallDurationSec: [Double]
+        let alpha: [Double]
+        let sizePt: [Double]
+        let swayPt: Double
+        let swayCycleSec: Double
+        let maxCount: Int
+        let framesPerSecond: Int
+    }
+
+    /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.
+    struct MergeEffect: Decodable, Sendable {
+        let baseDrops: Int
+        let dropsPerLevel: Int
+        let durationMs: Double
+        let spreadCellRatio: Double
+        let spreadPerLevel: Double
+        let dropSizeCellRatio: [Double]
+        /// Her n. damla beyaz parıltı olur.
+        let highlightEvery: Int
+
+        var duration: TimeInterval { durationMs / 1000 }
+    }
+
+    /// Son seviye kutlaması (belge 6.2).
+    struct Celebration: Decodable, Sendable {
+        let shakePt: Double
+        let shakeCount: Int
+        let shakeStepMs: Double
+        let confettiCount: Int
+        let confettiDurationSec: [Double]
+        let sparkleCount: Int
+        let sparkleDurationSec: Double
+        /// Kutlama bitmeden "Taç takıldı" penceresi açılmasın.
+        let promptDelaySec: Double
+
+        var shakeStep: TimeInterval { shakeStepMs / 1000 }
+    }
+
+    /// Haptik desenleri (belge 7.1). Şiddet ve keskinlik 0–1.
+    struct Haptics: Decodable, Sendable {
+        struct Tap: Decodable, Sendable {
+            let intensity: Double
+            let sharpness: Double
+        }
+
+        let swipe: Tap
+        /// Seviye 2 ve 6 için [en düşük, en yüksek] şiddet; arası doğrusal.
+        let mergeIntensity: [Double]
+        let mergeSharpness: Double
+        let mergeDoubleFromLevel: Int
+        let doubleGapMs: Double
+        let starIntensities: [Double]
+        let starGapMs: Double
+        let celebrationDurationSec: Double
+        let celebrationTaps: Int
+        let gameOverDurationSec: Double
+        let gameOverIntensity: Double
+    }
+
+    /// Kodla sentezlenen sesler (belge 7.2).
+    struct Audio: Decodable, Sendable {
+        let sampleRate: Double
+        /// Seviye 2 notasının MIDI numarası.
+        let baseMidiNote: Int
+        /// Seviye 2, 3, … notalarının taban notaya uzaklığı (yarım ses).
+        let scaleSemitones: [Int]
+        let noteDurationSec: Double
+        let noteDecay: Double
+        let volume: Double
+        /// Aynı hamledeki birden çok birleşme notası arasındaki gecikme.
+        let chordStaggerMs: Double
+        let fanfareSemitones: [Int]
+        let fanfareStepMs: Double
+        /// Aynı anda çalabilecek nota sayısı.
+        let voices: Int
+    }
+
     let rules: Rules
     let input: Input
     let animation: Animation
     let worried: Worried
+    let ambient: Ambient
+    let mergeEffect: MergeEffect
+    let celebration: Celebration
+    let haptics: Haptics
+    let audio: Audio
 
     private struct File: Decodable {
         let input: Input
         let animation: Animation
         let worried: Worried
+        let ambient: Ambient
+        let mergeEffect: MergeEffect
+        let celebration: Celebration
+        let haptics: Haptics
+        let audio: Audio
     }
 
     init(data: Data) throws {
@@ -64,6 +154,11 @@ struct AppConfig: Sendable {
         input = file.input
         animation = file.animation
         worried = file.worried
+        ambient = file.ambient
+        mergeEffect = file.mergeEffect
+        celebration = file.celebration
+        haptics = file.haptics
+        audio = file.audio
     }
 
     static func loadFromBundle() throws -> AppConfig {

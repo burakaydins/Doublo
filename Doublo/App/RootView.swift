@@ -24,7 +24,15 @@ struct RootView: View {
                     loadFailed = true
                     return
                 }
-                controller = GameController(world: world, config: config, persistence: FilePersistenceService())
+                let settings = SettingsStore()
+                controller = GameController(
+                    world: world,
+                    config: config,
+                    persistence: FilePersistenceService(),
+                    settings: settings,
+                    haptics: CoreHapticsService(config: config.haptics, settings: settings),
+                    audio: SynthAudioService(config: config.audio, settings: settings)
+                )
             } catch {
                 loadFailed = true
             }

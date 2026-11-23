@@ -13,6 +13,18 @@ final class GameScene: SKScene {
     private var touchStart: CGPoint?
     private var swipeConsumed = false
     private lazy var characterAnimation = CharacterAnimations.forWorld(controller.world.id)
+    /// Efektler karakterlerin önünde, tahtayla birlikte sallanır.
+    private let effectsLayer = SKNode()
+    private lazy var mergeEffect = MergeEffects.make(id: controller.world.mergeEffect, config: controller.config.mergeEffect)
+    private lazy var celebration = Celebration(
+        config: controller.config.celebration,
+        colors: controller.world.characters.map { UIColor(hex: $0.effectColor) }
+    )
+
+    private enum Depth {
+        static let effects: CGFloat = 50
+        static let confetti: CGFloat = 100
+    }
 
     // Tahta yerleşimi (oranlar hücre boyutuna göre)
     private static let spacingRatio: CGFloat = 0.12
@@ -29,6 +41,8 @@ final class GameScene: SKScene {
         scaleMode = .resizeFill
         backgroundColor = UIColor(hex: controller.world.board.palette.bg)
         addChild(boardNode)
+        effectsLayer.zPosition = Depth.effects
+        boardNode.addChild(effectsLayer)
     }
 
     @available(*, unavailable)
@@ -106,7 +120,9 @@ final class GameScene: SKScene {
                     duration: self.animation.popDuration
                 )
                 born.celebrate()
+                self.playMergeEffect(level: merge.result.level, at: merge.position)
             }
+            if !result.outcome.merges.isEmpty { self.controller.mergeLanded(result) }
             if let spawn = result.spawned {
                 self.addTile(spawn.tile, at: spawn.position).pop(
                     from: self.animation.popFromScale,
@@ -118,6 +134,25 @@ final class GameScene: SKScene {
             self.controller.animationFinished()
         }
         run(.sequence([.wait(forDuration: slide), completion]), withKey: "moveCompletion")
+    }
+
+    private func playMergeEffect(level: Int, at position: Position) {
+        let center = point(for: position)
+        let color = UIColor(hex: controller.world.character(forLevel: level)?.effectColor ?? "#FFFFFF")
+        mergeEffect.play(in: effectsLayer, at: center, level: level, color: color, cellSize: cellSize)
+
+        guard level >= controller.config.rules.maxLevel else { return }
+        // Son seviye: büyük kutlama.
+        celebration.shake(boardNode)
+        let crown = CGPoint(x: center.x, y: center.y + cellSize * 0.4)
+        celebration.sparkle(in: effectsLayer, around: crown, cellSize: cellSize)
+        let area = CGRect(x: -size.width / 2, y: -size.height / 2, width: size.width, height: size.height)
+        let confettiLayer = SKNode()
+        confettiLayer.zPosition = Depth.confetti
+        boardNode.addChild(confettiLayer)
+        celebration.confetti(in: confettiLayer, area: area, cellSize: cellSize)
+        let longest = controller.config.celebration.confettiDurationSec.max() ?? 3
+        confettiLayer.run(.sequence([.wait(forDuration: longest + 1), .removeFromParent()]))
     }
 
     @discardableResult

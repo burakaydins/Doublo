@@ -62,5 +62,103 @@
   "rewards": {
     "undoPerRewardedAd": 1,
     "secondChanceRemovesSmallest": 3
+  },
+  "ambient": {
+    "spawnIntervalSec": [
+      2.5,
+      5.0
+    ],
+    "fallDurationSec": [
+      9.0,
+      13.0
+    ],
+    "alpha": [
+      0.22,
+      0.36
+    ],
+    "sizePt": [
+      14.0,
+      24.0
+    ],
+    "swayPt": 22.0,
+    "swayCycleSec": 2.4,
+    "maxCount": 6,
+    "framesPerSecond": 30
+  },
+  "mergeEffect": {
+    "baseDrops": 8,
+    "dropsPerLevel": 2,
+    "durationMs": 620,
+    "spreadCellRatio": 0.55,
+    "spreadPerLevel": 0.06,
+    "dropSizeCellRatio": [
+      0.06,
+      0.13
+    ],
+    "highlightEvery": 4
+  },
+  "celebration": {
+    "shakePt": 7.0,
+    "shakeCount": 6,
+    "shakeStepMs": 45,
+    "confettiCount": 70,
+    "confettiDurationSec": [
+      1.6,
+      2.6
+    ],
+    "sparkleCount": 10,
+    "sparkleDurationSec": 1.2,
+    "promptDelaySec": 1.6
+  },
+  "haptics": {
+    "swipe": {
+      "intensity": 0.28,
+      "sharpness": 0.55
+    },
+    "mergeIntensity": [
+      0.45,
+      0.85
+    ],
+    "mergeSharpness": 0.45,
+    "mergeDoubleFromLevel": 7,
+    "doubleGapMs": 90,
+    "starIntensities": [
+      0.4,
+      0.65,
+      0.95
+    ],
+    "starGapMs": 110,
+    "celebrationDurationSec": 1.2,
+    "celebrationTaps": 6,
+    "gameOverDurationSec": 0.7,
+    "gameOverIntensity": 0.6
+  },
+  "audio": {
+    "sampleRate": 44100,
+    "baseMidiNote": 72,
+    "scaleSemitones": [
+      0,
+      2,
+      4,
+      7,
+      9,
+      12,
+      14,
+      16,
+      19,
+      21
+    ],
+    "noteDurationSec": 0.55,
+    "noteDecay": 7.0,
+    "volume": 0.42,
+    "chordStaggerMs": 70,
+    "fanfareSemitones": [
+      0,
+      4,
+      7,
+      12
+    ],
+    "fanfareStepMs": 110,
+    "voices": 6
   }
 }
