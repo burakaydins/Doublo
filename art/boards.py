@@ -1,0 +1,172 @@
+"""Tahta görselleri (belge 4: "Tahta teması"). Hücrelerin ARKASINDAKİ zemin; hücreler oyunda üstüne çizilir.
+
+    python3 boards.py                # bütün tahtalar: PNG + Xcode asset catalog (Boards/board_<dünya>)
+    python3 boards.py --sheet        # sadece kontrol sayfası (out/boards.png)
+
+Tuval 400×400, köşeler yuvarlak (oyundaki tahta köşesiyle aynı oran). Desenler sakin tutulur: göz karakterlerde kalsın.
+"""
+import json
+import math
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CATALOG = os.path.join(HERE, '..', 'Doublo', 'Resources', 'Art.xcassets', 'Boards')
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+SIDE = 400
+RADIUS = 34          # GameScene: köşe = hücre × 0,22 ≈ tahta × 0,04 (tahtaya göre ölçeklenir)
+POINT_SIZE = 360     # oyunda tahta ~360 pt: @2x 720 px, @3x 1080 px
+
+
+def frame(inner, rim):
+    return (f'<svg viewBox="0 0 {SIDE} {SIDE}" xmlns="http://www.w3.org/2000/svg">'
+            f'<clipPath id="r"><rect width="{SIDE}" height="{SIDE}" rx="{RADIUS}"/></clipPath>'
+            f'<g clip-path="url(#r)">{inner}</g>'
+            f'<rect x="3" y="3" width="{SIDE - 6}" height="{SIDE - 6}" rx="{RADIUS - 3}" fill="none" stroke="{rim}" stroke-width="6" opacity=".55"/></svg>')
+
+
+def fruit():
+    """Ahşap meyve kasası: yatay tahtalar, damar çizgileri, köşe çivileri."""
+    rnd = random.Random(1)
+    planks = []
+    for i, y in enumerate(range(0, SIDE, 80)):
+        col = '#c8915a' if i % 2 else '#bf8650'
+        planks.append(f'<rect y="{y}" width="{SIDE}" height="80" fill="{col}"/>'
+                      f'<rect y="{y + 76}" width="{SIDE}" height="4" fill="#8a5a2b" opacity=".55"/>')
+        for _ in range(3):
+            gy = y + rnd.randint(14, 64)
+            planks.append(f'<path d="M0 {gy} C 120 {gy - 6}, 260 {gy + 8}, 400 {gy - 2}" stroke="#a06a3a" stroke-width="2" fill="none" opacity=".35"/>')
+        for x in (18, SIDE - 18):
+            planks.append(f'<circle cx="{x}" cy="{y + 40}" r="4" fill="#7a4a24" opacity=".6"/>')
+    return frame(''.join(planks), '#8a5a2b')
+
+
+def animal():
+    """Çimenlik: yeşil zemin, ince çimen tutamları, küçük çiçekler."""
+    rnd = random.Random(2)
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d47a"/><stop offset="1" stop-color="#86bd57"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>']
+    for _ in range(70):
+        x, y = rnd.uniform(0, SIDE), rnd.uniform(0, SIDE)
+        parts.append(f'<path d="M{x:.0f} {y:.0f} q-3 -10 -6 -14 M{x:.0f} {y:.0f} q1 -12 2 -16 M{x:.0f} {y:.0f} q4 -9 8 -12" '
+                     f'stroke="#6fa544" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/>')
+    for _ in range(16):
+        x, y = rnd.uniform(14, SIDE - 14), rnd.uniform(14, SIDE - 14)
+        petal = rnd.choice(['#ffffff', '#ffe066', '#ffb3c7'])
+        parts.append(''.join(f'<circle cx="{x + 4 * math.cos(a):.1f}" cy="{y + 4 * math.sin(a):.1f}" r="3.2" fill="{petal}" opacity=".85"/>'
+                             for a in [k * math.pi * 2 / 5 for k in range(5)]) + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="#f5a623"/>')
+    return frame(''.join(parts), '#5e9b4a')
+
+
+def sea():
+    """Su: açık-koyu mavi geçiş, dalga çizgileri, kabarcıklar."""
+    rnd = random.Random(3)
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ef"/><stop offset="1" stop-color="#4fa7d4"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>']
+    for y in range(30, SIDE, 56):
+        d = f'M-20 {y} ' + ' '.join(f'q25 -10 50 0 t50 0' for _ in range(1))
+        parts.append(f'<path d="M-20 {y} q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" stroke="#ffffff" stroke-width="3" fill="none" opacity=".28"/>')
+    for _ in range(18):
+        x, y, r = rnd.uniform(10, SIDE - 10), rnd.uniform(10, SIDE - 10), rnd.uniform(3, 8)
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#ffffff" fill-opacity=".15" stroke="#ffffff" stroke-width="1.5" opacity=".6"/>')
+    return frame(''.join(parts), '#2f7fae')
+
+
+def space():
+    """Gece göğü: mor bulutsu lekeleri ve küçük yıldızlar."""
+    rnd = random.Random(4)
+    parts = ['<filter id="b"><feGaussianBlur stdDeviation="28"/></filter>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="#3a2f6b"/>',
+             f'<g filter="url(#b)" opacity=".7"><circle cx="90" cy="110" r="90" fill="#7b5cf0"/><circle cx="310" cy="300" r="110" fill="#c0569e"/>'
+             f'<circle cx="300" cy="70" r="60" fill="#3fa7d6"/></g>']
+    for _ in range(60):
+        x, y, r = rnd.uniform(0, SIDE), rnd.uniform(0, SIDE), rnd.choice([1, 1.2, 1.6, 2.2])
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#ffffff" opacity="{rnd.uniform(.35, .9):.2f}"/>')
+    return frame(''.join(parts), '#8c6ff0')
+
+
+def golden():
+    """Altın tahta (bütün yıldızların ödülü, belge 3.3): parlak altın geçiş ve yıldızcıklar."""
+    rnd = random.Random(5)
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".5" stop-color="#f6c343"/><stop offset="1" stop-color="#d99a1e"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>',
+             '<path d="M-40 140 L140 -40 L200 -40 L-40 200Z" fill="#ffffff" opacity=".22"/>',
+             '<path d="M120 440 L440 120 L440 170 L170 440Z" fill="#ffffff" opacity=".14"/>']
+    for _ in range(14):
+        x, y, r = rnd.uniform(20, SIDE - 20), rnd.uniform(20, SIDE - 20), rnd.uniform(5, 10)
+        parts.append(f'<path d="M{x} {y - r} Q{x} {y} {x + r} {y} Q{x} {y} {x} {y + r} Q{x} {y} {x - r} {y} Q{x} {y} {x} {y - r}Z" fill="#fffbe6" opacity=".8"/>')
+    return frame(''.join(parts), '#b07a12')
+
+
+BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'golden': golden}
+
+
+def render(svg_text, png_path, px):
+    sized = svg_text.replace('<svg ', f'<svg width="{px}" height="{px}" ', 1)
+    with tempfile.TemporaryDirectory() as tmp:
+        src = os.path.join(tmp, 'b.svg')
+        open(src, 'w').write(sized)
+        for attempt in range(3):
+            try:
+                subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--user-data-dir={tmp}/p',
+                                '--default-background-color=00000000', f'--window-size={px},{px}', f'--screenshot={png_path}',
+                                'file://' + src], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+                return
+            except subprocess.CalledProcessError:
+                if attempt == 2:
+                    raise
+
+
+def unique(svg, name):
+    """Aynı sayfada birden çok tahta varken gradyan/filtre kimlikleri çakışmasın."""
+    for key in ('g', 'b', 'r'):
+        svg = svg.replace(f'id="{key}"', f'id="{key}_{name}"').replace(f'url(#{key})', f'url(#{key}_{name})')
+    return svg
+
+
+def sheet():
+    cells = ''.join(f'<div style="display:inline-block;margin:8px;text-align:center;font:14px sans-serif">'
+                    f'<div style="width:220px;height:220px">{unique(fn(), name).replace("<svg ", "<svg width=\'220\' height=\'220\' ")}</div>{name}</div>'
+                    for name, fn in BOARDS.items())
+    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+    page = os.path.join(HERE, 'out', 'boards.html')
+    open(page, 'w').write(f'<html><body style="margin:0;background:#eee">{cells}</body></html>')
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([CHROME, '--headless=new', f'--user-data-dir={tmp}', '--hide-scrollbars', '--window-size=1250,280',
+                        f'--screenshot={os.path.join(HERE, "out", "boards.png")}', 'file://' + page],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+    print(os.path.join(HERE, 'out', 'boards.png'))
+
+
+def main():
+    if '--sheet' in sys.argv:
+        return sheet()
+    os.makedirs(CATALOG, exist_ok=True)
+    with open(os.path.join(CATALOG, 'Contents.json'), 'w') as f:
+        json.dump({'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
+    for name, fn in BOARDS.items():
+        iset = os.path.join(CATALOG, f'board_{name}.imageset')
+        if os.path.isdir(iset):
+            shutil.rmtree(iset)
+        os.makedirs(iset)
+        svg = fn()
+        images = [{'idiom': 'universal', 'scale': '1x'}]
+        big = os.path.join(iset, f'board_{name}@3x.png')
+        render(svg, big, POINT_SIZE * 3)
+        small = os.path.join(iset, f'board_{name}@2x.png')
+        subprocess.run(['sips', '-Z', str(POINT_SIZE * 2), big, '--out', small], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        images += [{'filename': os.path.basename(small), 'idiom': 'universal', 'scale': '2x'},
+                   {'filename': os.path.basename(big), 'idiom': 'universal', 'scale': '3x'}]
+        with open(os.path.join(iset, 'Contents.json'), 'w') as f:
+            json.dump({'images': images, 'info': {'author': 'xcode', 'version': 1}}, f, indent=2)
+        print('board_' + name)
+    print('ok')
+
+
+if __name__ == '__main__':
+    main()

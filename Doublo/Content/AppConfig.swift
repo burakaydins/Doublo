@@ -33,6 +33,20 @@ struct AppConfig: Sendable {
         let leafSwayDeg: Double
         let leafSwayCycleSec: Double
         let crownWobbleDeg: Double
+        // Ayrı katmanlı parçalar (belge 6.3): kulak, kuyruk, kanat, yüzgeç, kıskaç, ışık, dönen parça.
+        let earTwitchDeg: Double
+        let earTwitchIntervalSec: [Double]
+        let tailWagDeg: Double
+        let tailWagCycleSec: Double
+        let wingFlapDeg: Double
+        let wingFlapCycleSec: Double
+        let finSwayDeg: Double
+        let finSwayCycleSec: Double
+        let clawSnapDeg: Double
+        let clawIntervalSec: [Double]
+        let lightMinAlpha: Double
+        let lightCycleSec: Double
+        let spinPeriodSec: Double
 
         var slideDuration: TimeInterval { slideMs / 1000 }
         var popDuration: TimeInterval { popMs / 1000 }
@@ -59,6 +73,18 @@ struct AppConfig: Sendable {
         /// Dönme hızı aralığı (radyan/sn).
         let spinRadPerSec: [Double]
         let maxCount: Int
+        /// Uzay: yanıp sönen yıldız sayısı, bir yanıp sönme süresi, ara sıra geçen kuyruklu yıldız.
+        let starCount: Int
+        let twinkleSec: [Double]
+        let cometIntervalSec: [Double]
+        let cometSec: Double
+        /// Hayvanlar: arada bir geçen kelebek ve alttaki çimen öbekleri.
+        let butterflyIntervalSec: [Double]
+        let butterflySec: Double
+        let grassTufts: Int
+        /// Deniz: alttaki dalgaların bir tur kayma süresi ve yüksekliği.
+        let waveCycleSec: [Double]
+        let waveHeightPt: Double
     }
 
     /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.

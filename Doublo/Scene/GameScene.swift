@@ -30,6 +30,8 @@ final class GameScene: SKScene {
     // Tahta yerleşimi (oranlar hücre boyutuna göre)
     private static let spacingRatio: CGFloat = 0.12
     private static let cornerRatio: CGFloat = 0.22
+    /// Tahta görselinin hücrelerin arasından ve hafifçe içinden görünmesi için.
+    private static let cellAlphaOnBoard: CGFloat = 0.8
 
     private var gridSize: Int { controller.config.rules.boardSize }
     private var animation: AppConfig.Animation { controller.config.animation }
@@ -185,13 +187,19 @@ final class GameScene: SKScene {
         boardBackground?.removeFromParent()
         let palette = controller.world.board.palette
         let shapes = SKNode()
-        let background = SKShapeNode(
-            rect: CGRect(x: -side / 2, y: -side / 2, width: side, height: side),
-            cornerRadius: cellSize * Self.cornerRatio
-        )
-        background.fillColor = UIColor(hex: palette.accent).withAlphaComponent(0.45)
-        background.strokeColor = .clear
-        shapes.addChild(background)
+        // Tahta görseli varsa (belge 4: tahta teması) zemin odur, hücreler üstünde yarı saydam yuva olur.
+        let boardImage = UIImage(named: controller.boardImageName)
+        if let boardImage {
+            shapes.addChild(SKSpriteNode(texture: SKTexture(image: boardImage), size: CGSize(width: side, height: side)))
+        } else {
+            let background = SKShapeNode(
+                rect: CGRect(x: -side / 2, y: -side / 2, width: side, height: side),
+                cornerRadius: cellSize * Self.cornerRatio
+            )
+            background.fillColor = UIColor(hex: palette.accent).withAlphaComponent(0.45)
+            background.strokeColor = .clear
+            shapes.addChild(background)
+        }
 
         for row in 0..<gridSize {
             for col in 0..<gridSize {
@@ -199,7 +207,7 @@ final class GameScene: SKScene {
                     rectOf: CGSize(width: cellSize, height: cellSize),
                     cornerRadius: cellSize * Self.cornerRatio
                 )
-                cell.fillColor = UIColor(hex: palette.bg)
+                cell.fillColor = UIColor(hex: palette.bg).withAlphaComponent(boardImage == nil ? 1 : Self.cellAlphaOnBoard)
                 cell.strokeColor = .clear
                 cell.position = point(for: Position(row: row, col: col))
                 shapes.addChild(cell)

@@ -429,6 +429,23 @@
         }
       }
     },
+    "settings.goldenBoard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altın tahta"
+          }
+        }
+      }
+    },
     "settings.haptics": {
       "extractionState": "manual",
       "localizations": {

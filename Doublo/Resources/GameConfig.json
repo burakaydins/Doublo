@@ -48,7 +48,26 @@
     "worryTrembleMs": 90,
     "leafSwayDeg": 6,
     "leafSwayCycleSec": 3.2,
-    "crownWobbleDeg": 3
+    "crownWobbleDeg": 3,
+    "earTwitchDeg": 9,
+    "earTwitchIntervalSec": [
+      3,
+      7
+    ],
+    "tailWagDeg": 7,
+    "tailWagCycleSec": 1.4,
+    "wingFlapDeg": 11,
+    "wingFlapCycleSec": 0.2,
+    "finSwayDeg": 6,
+    "finSwayCycleSec": 1.8,
+    "clawSnapDeg": 12,
+    "clawIntervalSec": [
+      2.5,
+      5
+    ],
+    "lightMinAlpha": 0.45,
+    "lightCycleSec": 1.6,
+    "spinPeriodSec": 14
   },
   "worried": {
     "emptyCellsAtMost": 2
@@ -86,7 +105,28 @@
       0.3,
       1.0
     ],
-    "maxCount": 6
+    "maxCount": 6,
+    "starCount": 26,
+    "twinkleSec": [
+      1.4,
+      3.2
+    ],
+    "cometIntervalSec": [
+      9,
+      16
+    ],
+    "cometSec": 1.6,
+    "butterflyIntervalSec": [
+      8,
+      14
+    ],
+    "butterflySec": 9,
+    "grassTufts": 7,
+    "waveCycleSec": [
+      7,
+      11
+    ],
+    "waveHeightPt": 22
   },
   "mergeEffect": {
     "baseDrops": 8,

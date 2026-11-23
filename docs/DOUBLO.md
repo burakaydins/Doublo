@@ -559,6 +559,12 @@ art/
 - Kalan 19 dünyanın karakterleri M5'e kadar emoji yer tutucudur. Henüz kendi efekti/ortamı olmayan dünyalarda birleşme efekti karakter renginde yuvarlak parçacıktır, ortam animasyonu yoktur.
 - Koyu zeminli dünyalarda (Uzay, Cadılar) arayüz yazıları açık renge döner.
 
+**M5 notları (kullanıcı onayıyla):**
+- Dünyalar üçer üçer çizilip önizleme sayfasında onaylanır, sonra oyuna aktarılır.
+- Deniz dünyasında 🐚 sarmal kabuk yerine tarak kabuğu (yelpaze) çizildi; daha kolay tanınıyor.
+- Ayrı hareket eden parçaların türleri (art/kit.py): yaprak, taç, kulak, kuyruk, kanat, yüzgeç, kıskaç, ışık, dönen parça. Oyunda türüne göre canlanır (değerler GameConfig.json'da).
+- Tahta görselleri art/boards.py ile çizilir (hücrelerin arkasındaki zemin). Altın tahta kazanılınca ayarlardan açılıp kapatılabilir.
+
 ---
 
 ## 15. Açık konular

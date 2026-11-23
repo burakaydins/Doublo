@@ -53,7 +53,7 @@ struct WorldMapView: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: lockedHint)
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $isShowingSettings) {
-            SettingsView(settings: app.settings)
+            SettingsView(settings: app.settings, goldenBoardAvailable: store.goldenBoardEarned)
                 .presentationDetents([.medium])
         }
     }

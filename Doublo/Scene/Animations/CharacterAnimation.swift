@@ -48,14 +48,39 @@ extension CharacterAnimation {
         tile.run(.repeatForever(.sequence([wait, blink])), withKey: "blinkLoop")
     }
 
-    /// Ayrı katmanlı parçalar: yapraklar sallanır, taç hafifçe yalpalar. Her biri farklı fazda.
+    /// Ayrı katmanlı parçalar (belge 6.3), türüne göre: yaprak sallanır, taç yalpalar, kulak arada bir oynar,
+    /// kuyruk sallanır, kanat çırpar, yüzgeç salınır, kıskaç açılıp kapanır, ışık yanıp söner, ışınlar döner.
+    /// Her parça farklı fazda başlar, tahtadakiler aynı anda kıpırdamaz.
     func startExtras(on tile: TileNode, timing: AppConfig.Animation) {
         for (kind, sprite) in tile.extraSprites {
-            let angle = kind == "crown" ? timing.crownWobbleDeg : timing.leafSwayDeg
-            let cycle = timing.leafSwayCycleSec * Double.random(in: 0.85...1.15)
-            let phase = Double.random(in: 0..<cycle)
-            sprite.run(.sequence([.wait(forDuration: phase), .sway(angleDegrees: angle, cycle: cycle)]), withKey: "sway")
+            let action: SKAction
+            switch kind {
+            case "crown":
+                action = .sway(angleDegrees: timing.crownWobbleDeg, cycle: varied(timing.leafSwayCycleSec))
+            case "ear":
+                action = .twitch(angleDegrees: timing.earTwitchDeg, every: timing.earTwitchIntervalSec, duration: 0.36)
+            case "tail":
+                action = .sway(angleDegrees: timing.tailWagDeg, cycle: varied(timing.tailWagCycleSec))
+            case "wing":
+                action = .sway(angleDegrees: timing.wingFlapDeg, cycle: varied(timing.wingFlapCycleSec))
+            case "fin":
+                action = .sway(angleDegrees: timing.finSwayDeg, cycle: varied(timing.finSwayCycleSec))
+            case "claw":
+                action = .twitch(angleDegrees: timing.clawSnapDeg, every: timing.clawIntervalSec, duration: 0.3)
+            case "light":
+                action = .twinkle(minAlpha: timing.lightMinAlpha, cycle: varied(timing.lightCycleSec))
+            case "spin":
+                action = .repeatForever(.rotate(byAngle: -2 * .pi, duration: timing.spinPeriodSec))
+            default: // leaf ve bilinmeyenler
+                action = .sway(angleDegrees: timing.leafSwayDeg, cycle: varied(timing.leafSwayCycleSec))
+            }
+            let phase = Double.random(in: 0..<1.5)
+            sprite.run(.sequence([.wait(forDuration: phase), action]), withKey: "sway")
         }
+    }
+
+    private func varied(_ cycle: Double) -> Double {
+        cycle * Double.random(in: 0.85...1.15)
     }
 }
 

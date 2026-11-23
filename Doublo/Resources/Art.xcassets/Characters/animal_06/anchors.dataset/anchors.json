@@ -1,0 +1,29 @@
+{
+  "canvas": 256,
+  "eyes": {
+    "pivot": [
+      128.0,
+      136.0
+    ]
+  },
+  "extras": [
+    {
+      "name": "extra_ear1",
+      "kind": "ear",
+      "pivot": [
+        56.0,
+        96.0
+      ],
+      "z": "front"
+    },
+    {
+      "name": "extra_ear2",
+      "kind": "ear",
+      "pivot": [
+        200.0,
+        96.0
+      ],
+      "z": "front"
+    }
+  ]
+}

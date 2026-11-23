@@ -100,7 +100,7 @@ struct GameView: View {
             Button("game.newGame", role: .destructive, action: controller.newGame)
         }
         .sheet(isPresented: $isShowingSettings) {
-            SettingsView(settings: controller.settings)
+            SettingsView(settings: controller.settings, goldenBoardAvailable: app.store.goldenBoardEarned)
                 .presentationDetents([.medium])
         }
     }

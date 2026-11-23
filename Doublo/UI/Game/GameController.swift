@@ -129,6 +129,11 @@ final class GameController {
 
     var canUndo: Bool { state.canUndo }
 
+    /// Tahta görseli: altın tahta kazanılıp açıksa o, değilse dünyanın kendi tahtası.
+    var boardImageName: String {
+        settings.goldenBoardEnabled && store.goldenBoardEarned ? "board_golden" : world.board.background
+    }
+
     func continueAfterWin() {
         isShowingWinPrompt = false
         // Son birleşme tahtayı doldurduysa oyun burada biter.

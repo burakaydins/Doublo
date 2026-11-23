@@ -11,21 +11,77 @@ protocol MergeEffect {
 @MainActor
 enum MergeEffects {
     static func make(id: String, config: AppConfig.MergeEffect) -> MergeEffect {
+        let pink = UIColor(red: 1, green: 0.42, blue: 0.6, alpha: 1)
+        let gold = UIColor(red: 1, green: 0.85, blue: 0.35, alpha: 1)
+        let foam = UIColor(red: 0.75, green: 0.92, blue: 1, alpha: 1)
         switch id {
-        case "juice": JuiceDropsEffect(config: config, dropShaped: true)
-        // Diğer dünyaların kendi efektleri M5'te gelecek; o zamana kadar karakter renginde yuvarlak parçacıklar.
-        default: JuiceDropsEffect(config: config, dropShaped: false)
+        case "juice": // Meyve: meyve suyu damlaları
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.dot, tint: .fixed(.white), size: 0.7),
+                .init(texture: EffectTextures.drop, tint: .character, pointsOutward: true),
+                .init(texture: EffectTextures.drop, tint: .character, pointsOutward: true),
+                .init(texture: EffectTextures.drop, tint: .character, pointsOutward: true),
+            ])
+        case "feathers_hearts": // Hayvanlar: tüy ve kalpler
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.heart, tint: .fixed(pink), size: 1.2, motion: .rise),
+                .init(texture: EffectTextures.feather, tint: .character, size: 1.4, motion: .drift, spins: true),
+                .init(texture: EffectTextures.feather, tint: .character, size: 1.4, motion: .drift, spins: true),
+            ])
+        case "splash_bubbles": // Deniz: su sıçraması, kabarcık
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.bubble, tint: .fixed(.white), size: 1.3, motion: .rise),
+                .init(texture: EffectTextures.drop, tint: .fixed(foam), pointsOutward: true),
+                .init(texture: EffectTextures.drop, tint: .character, pointsOutward: true),
+            ])
+        case "stardust": // Uzay: yıldız tozu
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.sparkle, tint: .fixed(gold), size: 1.5, spins: true),
+                .init(texture: EffectTextures.sparkle, tint: .fixed(.white), size: 1.1, spins: true),
+                .init(texture: EffectTextures.dot, tint: .character, size: 0.6),
+            ])
+        default: // Kendi efekti henüz çizilmemiş dünyalar: karakter renginde yuvarlak parçacıklar.
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.dot, tint: .fixed(.white), size: 0.7),
+                .init(texture: EffectTextures.dot, tint: .character),
+            ])
         }
     }
 }
 
-/// Meyve dünyası: meyve suyu damlaları dışa sıçrar, hafifçe düşer ve kaybolur.
-struct JuiceDropsEffect: MergeEffect {
+/// Birleşme noktasından dışa sıçrayan parçacıklar. Dünyalar sadece parçacık türlerini seçer;
+/// sayı, yayılma ve süre bütün dünyalarda aynı kurallarla seviyeyle büyür (yapılandırmadan).
+struct BurstEffect: MergeEffect {
+    struct Particle {
+        enum Tint {
+            /// Karakterin efekt rengi (dünya dosyasındaki `effectColor`).
+            case character
+            case fixed(UIColor)
+        }
+
+        enum Motion {
+            /// Sıçrar, hafifçe düşer (damla, toz).
+            case fall
+            /// Sıçrar, yukarı süzülür (kalp, kabarcık).
+            case rise
+            /// Sıçrar, sallanarak yavaşça iner (tüy).
+            case drift
+        }
+
+        let texture: SKTexture
+        let tint: Tint
+        var size: CGFloat = 1
+        var motion: Motion = .fall
+        var spins = false
+        /// Damla gibi sivri uçlu dokular geldiği yöne baksın.
+        var pointsOutward = false
+    }
+
     let config: AppConfig.MergeEffect
-    /// Damla biçimi (meyve suyu) ya da yuvarlak parçacık.
-    let dropShaped: Bool
+    let particles: [Particle]
 
     func play(in layer: SKNode, at point: CGPoint, level: Int, color: UIColor, cellSize: CGFloat) {
+        guard !particles.isEmpty else { return }
         let step = max(level - 2, 0)
         let count = config.baseDrops + config.dropsPerLevel * step
         let spread = cellSize * CGFloat(config.spreadCellRatio + config.spreadPerLevel * Double(step))
@@ -35,29 +91,44 @@ struct JuiceDropsEffect: MergeEffect {
         let duration = config.duration
 
         for index in 0..<count {
-            let isHighlight = config.highlightEvery > 0 && index % config.highlightEvery == 0
-            let size = CGFloat.random(in: minSize...max(minSize, maxSize))
-            let drop = SKSpriteNode.tinted(
-                isHighlight || !dropShaped ? EffectTextures.dot : EffectTextures.drop,
-                color: isHighlight ? .white : color,
-                size: isHighlight ? size * 0.7 : size
-            )
+            let kind = particles[index % particles.count]
+            let tint: UIColor
+            switch kind.tint {
+            case .character: tint = color
+            case .fixed(let fixed): tint = fixed
+            }
+            let size = CGFloat.random(in: minSize...max(minSize, maxSize)) * kind.size
+            let node = SKSpriteNode.tinted(kind.texture, color: tint, size: size)
             let angle = CGFloat.random(in: 0..<(2 * .pi))
             let distance = spread * CGFloat.random(in: 0.55...1)
-            // Damlanın sivri ucu geldiği yöne baksın.
-            drop.zRotation = angle - .pi / 2
-            drop.position = point
-            layer.addChild(drop)
+            node.zRotation = kind.pointsOutward ? angle - .pi / 2 : .random(in: -0.4...0.4)
+            node.position = point
+            layer.addChild(node)
 
             let burst = SKAction.moveBy(x: cos(angle) * distance, y: sin(angle) * distance, duration: duration * 0.55)
             burst.timingMode = .easeOut
-            let fall = SKAction.moveBy(x: 0, y: -cellSize * 0.18, duration: duration * 0.45)
-            fall.timingMode = .easeIn
-            let fade = SKAction.sequence([
+            let after: SKAction
+            switch kind.motion {
+            case .fall:
+                after = .moveBy(x: 0, y: -cellSize * 0.18, duration: duration * 0.45)
+                after.timingMode = .easeIn
+            case .rise:
+                after = .moveBy(x: 0, y: cellSize * 0.3, duration: duration * 0.45)
+                after.timingMode = .easeOut
+            case .drift:
+                after = .group([
+                    .moveBy(x: 0, y: -cellSize * 0.12, duration: duration * 0.45),
+                    .sequence([.moveBy(x: cellSize * 0.06, y: 0, duration: duration * 0.22),
+                               .moveBy(x: -cellSize * 0.06, y: 0, duration: duration * 0.23)]),
+                ])
+            }
+            var motions: [SKAction] = [.sequence([burst, after])]
+            if kind.spins { motions.append(.rotate(byAngle: .random(in: -2...2), duration: duration)) }
+            motions.append(.sequence([
                 .wait(forDuration: duration * 0.4),
                 .group([.fadeOut(withDuration: duration * 0.6), .scale(to: 0.4, duration: duration * 0.6)]),
-            ])
-            drop.run(.sequence([.group([.sequence([burst, fall]), fade]), .removeFromParent()]))
+            ]))
+            node.run(.sequence([.group(motions), .removeFromParent()]))
         }
     }
 }

@@ -126,7 +126,7 @@ def bear(expr):
 
 def elephant(expr):
     c = '#a3b1c4'
-    ear = lambda x, d: extra('ear', x + d * 34, 130, shaded(f'e{d}', ell(x, 150, 50, 62, d * -12), c)  # noqa: E731
+    ear = lambda x, d: extra('ear', x - d * 34, 130, shaded(f'e{d}', ell(x, 150, 50, 62, d * -12), c)  # noqa: E731
                              + flat(ell(x + d * 4, 152, 30, 42, d * -12), '#f6c9d4', .35))
     head = ell(128, 140, 72, 70)
     trunk = path('M106 170 C 104 204, 110 234, 140 238 C 160 240, 168 226, 160 218 C 150 226, 136 222, 136 204 L 140 170Z')

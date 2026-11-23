@@ -3,6 +3,8 @@ import SwiftUI
 /// Ayarlar: ses efektleri ve titreşim. Müzik anahtarı müzik eklenince gelecek.
 struct SettingsView: View {
     @Bindable var settings: SettingsStore
+    /// Altın tahta kazanılmadıysa anahtarı gösterme.
+    var goldenBoardAvailable = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -13,6 +15,11 @@ struct SettingsView: View {
                 }
                 Toggle(isOn: $settings.hapticsEnabled) {
                     Label("settings.haptics", systemImage: "iphone.radiowaves.left.and.right")
+                }
+                if goldenBoardAvailable {
+                    Toggle(isOn: $settings.goldenBoardEnabled) {
+                        Label("settings.goldenBoard", systemImage: "crown.fill")
+                    }
                 }
             }
             .font(.system(.body, design: .rounded))

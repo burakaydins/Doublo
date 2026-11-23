@@ -49,8 +49,10 @@ enum EffectTextures {
         UIBezierPath(roundedRect: rect.insetBy(dx: 10, dy: 16), cornerRadius: 3).fill()
     }
 
-    /// Dört kollu parıltı.
-    static let sparkle: SKTexture = draw { rect in
+    static let sparkle = SKTexture(image: sparkleImage)
+
+    /// Dört kollu parıltı. Ortam animasyonu (Core Animation) da kullanır.
+    static let sparkleImage: UIImage = drawImage { rect in
         let c = CGPoint(x: rect.midX, y: rect.midY)
         let outer = rect.width / 2 - 1
         let inner = outer * 0.22
@@ -63,6 +65,51 @@ enum EffectTextures {
         }
         path.close()
         path.fill()
+    }
+
+    static let heart: SKTexture = draw { rect in
+        let r = rect.insetBy(dx: 4, dy: 6)
+        let path = UIBezierPath()
+        path.move(to: CGPoint(x: r.midX, y: r.maxY))
+        path.addCurve(to: CGPoint(x: r.minX, y: r.minY + r.height * 0.3),
+                      controlPoint1: CGPoint(x: r.midX - r.width * 0.1, y: r.maxY - r.height * 0.2),
+                      controlPoint2: CGPoint(x: r.minX, y: r.midY + r.height * 0.1))
+        path.addArc(withCenter: CGPoint(x: r.minX + r.width * 0.25, y: r.minY + r.height * 0.3),
+                    radius: r.width * 0.25, startAngle: .pi, endAngle: 0, clockwise: true)
+        path.addArc(withCenter: CGPoint(x: r.minX + r.width * 0.75, y: r.minY + r.height * 0.3),
+                    radius: r.width * 0.25, startAngle: .pi, endAngle: 0, clockwise: true)
+        path.addCurve(to: CGPoint(x: r.midX, y: r.maxY),
+                      controlPoint1: CGPoint(x: r.maxX, y: r.midY + r.height * 0.1),
+                      controlPoint2: CGPoint(x: r.midX + r.width * 0.1, y: r.maxY - r.height * 0.2))
+        path.fill()
+    }
+
+    /// Tüy: ince uzun yaprak biçimi ve ortada açık bir sap.
+    static let feather: SKTexture = draw { rect in
+        let r = rect.insetBy(dx: 16, dy: 2)
+        UIBezierPath(ovalIn: r).fill()
+        UIGraphicsGetCurrentContext()?.setBlendMode(.destinationOut)
+        let quill = UIBezierPath()
+        quill.move(to: CGPoint(x: r.midX, y: r.minY + 4))
+        quill.addLine(to: CGPoint(x: r.midX, y: r.maxY))
+        quill.lineWidth = 2
+        UIColor(white: 1, alpha: 0.5).setStroke()
+        quill.stroke()
+    }
+
+    static let bubble = SKTexture(image: bubbleImage)
+
+    /// Kabarcık: ince halka ve sol üstte parlama. Ortam animasyonu (Core Animation) da kullanır.
+    static let bubbleImage: UIImage = drawImage { rect in
+        let r = rect.insetBy(dx: 4, dy: 4)
+        UIColor(white: 1, alpha: 0.25).setFill()
+        UIBezierPath(ovalIn: r).fill()
+        let ring = UIBezierPath(ovalIn: r.insetBy(dx: 1.5, dy: 1.5))
+        ring.lineWidth = 3
+        UIColor.white.setStroke()
+        ring.stroke()
+        UIColor.white.setFill()
+        UIBezierPath(ovalIn: CGRect(x: r.minX + r.width * 0.22, y: r.minY + r.height * 0.2, width: r.width * 0.22, height: r.height * 0.16)).fill()
     }
 
     private static func draw(_ shape: (CGRect) -> Void) -> SKTexture {
