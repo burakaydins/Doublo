@@ -21,6 +21,10 @@ iOS birleştirme bulmacası (2048 kuralları, sayı yerine karakter).
 - Uygulamayı derle: `xcodebuild -project Doublo.xcodeproj -scheme Doublo -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build`
 - Lint: `swiftlint` (Homebrew ile kurulur)
 
+## Test notları
+- Testler sabit sayı yerine gerçek `GameConfig.json`'u okur (`TestSupport.swift`). Yapılandırma değişirse testler de onu kullanır.
+- Swift Testing'de `#expect`/`#require` içine durumu değiştiren (mutating) çağrı yazılamaz. Önce bir değişkene ata, sonra kontrol et.
+
 ## Kimlikler
 - Bundle ID: `com.burakaydin.doublo`
 - App Store adı: "Double It: Doublo", alt başlık: "Merge Puzzle Worlds", ana ekran adı: "Doublo"

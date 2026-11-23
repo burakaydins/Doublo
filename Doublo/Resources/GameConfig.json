@@ -1,6 +1,6 @@
 {
-  "board": { "size": 4 },
-  "spawn": { "level1Chance": 0.9, "level2Chance": 0.1 },
+  "board": { "size": 4, "startTiles": 2 },
+  "spawn": { "level2Chance": 0.1 },
   "levels": { "max": 11 },
   "stars": { "thresholds": [7, 9, 11], "unlockNextWorldAt": 1 },
   "input": { "swipeMinDistancePt": 20, "queuedSwipesMax": 1 },

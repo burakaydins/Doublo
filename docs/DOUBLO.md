@@ -49,6 +49,7 @@ Oyunda **20 farklı dünya** var: Meyve, Hayvan, Deniz, Uzay... Her dünyanın k
 - Oyuncu dört yönden birine **kaydırır**. Bütün karakterler o yöne kayar.
 - Aynı seviyedeki iki karakter çarpışırsa **birleşir** ve bir üst seviyedeki karakter olur.
 - Bir hamlede bir karakter **sadece bir kez** birleşebilir (klasik 2048 kuralı).
+- Oyun **2 karakterle** başlar (yeni karakter kuralıyla, rastgele hücrelere). Sayı yapılandırmada durur.
 - Her geçerli hamleden sonra boş bir hücreye yeni karakter gelir:
   - %90 ihtimalle **Seviye 1**
   - %10 ihtimalle **Seviye 2**
@@ -81,7 +82,7 @@ Seviye 11'e ulaşan oyuncu **"Devam et"** diyerek oynamaya devam edebilir. 11 + 
   - ⭐ Seviye 7'ye ulaş
   - ⭐⭐ Seviye 9'a ulaş
   - ⭐⭐⭐ Seviye 11'e ulaş
-- Yıldızlar kalıcıdır. Bir kere kazanılan yıldız kaybolmaz.
+- Yıldızlar kalıcıdır. Bir kere kazanılan yıldız kaybolmaz. Yıldızı kazandıran hamle geri alınsa bile yıldız kalır.
 - **1 yıldız, sıradaki dünyanın kilidini açar.**
 - Dünya 1 (Meyve) baştan açıktır.
 - Toplam: 20 dünya × 3 yıldız = **60 yıldız** (ilk sürüm). Toplam kodda sabit değil, mevcut dünya sayısından hesaplanır.
@@ -98,6 +99,9 @@ Seviye 11'e ulaşan oyuncu **"Devam et"** diyerek oynamaya devam edebilir. 11 + 
 |---|---|---|
 | **Geri al** | Son hamleyi iptal eder | Ödüllü reklam, günlük görev, giriş hediyesi |
 | **İkinci şans** | Oyun bittiğinde en küçük 3 karakteri siler, oyun devam eder | Ödüllü reklam (oyun başına 1 kez) |
+
+- **Geri al** sadece son hamleyi geri alır. Geri aldıktan sonra yeni bir hamle yapılmadan tekrar geri alınamaz. Tahta, skor ve rastgelelik durumu hamleden önceki haline döner.
+- **İkinci şans** önce en düşük seviyedeki karakterleri siler. Aynı seviyede silinecek sayıdan fazla karakter varsa hangilerinin silineceği oyunun tohumlu rastgeleliğiyle seçilir. Kullanıldıktan sonra geri al hakkı o ana kadarki hamle için geçersiz olur.
 
 Güçlendiriciler ilk sürümde **satın alınamaz**, sadece oyun içinde kazanılır. (Satın alınabilir güçlendirici paketleri daha sonraki bir güncellemenin konusu.)
 
