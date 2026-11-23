@@ -1,0 +1,47 @@
+{
+  "canvas": 256,
+  "eyes": {
+    "pivot": [
+      192.0,
+      146.0
+    ]
+  },
+  "extras": [
+    {
+      "name": "extra_light1",
+      "kind": "light",
+      "pivot": [
+        76.0,
+        40.0
+      ],
+      "z": "back"
+    },
+    {
+      "name": "extra_spin1",
+      "kind": "spin",
+      "pivot": [
+        52.0,
+        196.0
+      ],
+      "z": "front"
+    },
+    {
+      "name": "extra_spin2",
+      "kind": "spin",
+      "pivot": [
+        110.0,
+        196.0
+      ],
+      "z": "front"
+    },
+    {
+      "name": "extra_spin3",
+      "kind": "spin",
+      "pivot": [
+        194.0,
+        196.0
+      ],
+      "z": "front"
+    }
+  ]
+}

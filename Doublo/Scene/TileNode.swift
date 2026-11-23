@@ -41,7 +41,8 @@ final class TileNode: SKNode {
         static let back: CGFloat = -1
         static let body: CGFloat = 0
         static let face: CGFloat = 1
-        static let front: CGFloat = 2
+        /// Öndeki parçalar gövdenin üstünde ama yüzün altında (çizimlerde yüz her zaman en üsttedir; ateşin alevi yüzü örtmesin).
+        static let front: CGFloat = 0.5
     }
 
     var extraSprites: [(kind: String, sprite: SKSpriteNode)] {

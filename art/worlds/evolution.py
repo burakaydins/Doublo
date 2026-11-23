@@ -62,8 +62,8 @@ def lizard(expr):
             + face(92, 122, 1.9, expr))
 
 
-def trex(expr):
-    c = '#4c9a5a'
+def trex(expr, c='#4c9a5a'):
+    """Taş Devri dünyası da aynı çizimi kendi renginde kullanır."""
     tail = extra('tail', 168, 190, shaded('tl', path('M160 176 C 204 172, 236 196, 248 224 C 214 214, 186 214, 156 212Z'), c))
     legs = shaded('lg', ell(112, 222, 20, 18) + ell(160, 222, 20, 18), shade(c, -.05))
     body = ell(136, 176, 62, 52)

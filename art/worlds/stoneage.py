@@ -1,7 +1,9 @@
-"""Dünya 6: Taş Devri. 🪨 🦴 🔥 🍖 🪓 🛖 🦣 🦕 (🐅 kılıç dişli kaplan) 🌋 ☄️
+"""Dünya 6: Taş Devri. 🪨 🦴 🔥 🍖 🪓 🛖 🦣 🦕 🦖 🌋 ☄️
 
-Belge 4'teki not: 🦖 Evrim dünyasında da var; burada 9. seviye kılıç dişli kaplan olarak öneriliyor.
+🦖 Evrim dünyasında da var (belge 4 notu). Kullanıcı T-rex'te kaldı: aynı çizim, Taş Devri'ne uyan pas turuncusu.
+Kılıç dişli kaplan çizimi ileride başka bir dünyada kullanılabilir diye dosyada duruyor.
 """
+from worlds.evolution import trex
 from kit import circ, clipped, crown, dark, ell, extra, face, flat, light, line, outline, path, shade, shaded, shine
 
 
@@ -117,5 +119,5 @@ def meteor(expr):
 
 
 CHARS = [('Taş', stone), ('Kemik', bone), ('Ateş', fire), ('Et', meat), ('Taş balta', axe), ('Kulübe', hut),
-         ('Mamut', mammoth), ('Brontozor', brontosaurus), ('Kılıç dişli kaplan', sabertooth), ('Yanardağ', volcano),
+         ('Mamut', mammoth), ('Brontozor', brontosaurus), ('T-rex', lambda expr: trex(expr, '#c9703f')), ('Yanardağ', volcano),
          ('Göktaşı', meteor)]

@@ -7,7 +7,10 @@ import UIKit
 enum EffectTextures {
     private static let side: CGFloat = 48
 
-    static let dot: SKTexture = draw { rect in
+    static let dot = SKTexture(image: dotImage)
+
+    /// Yuvarlak parçacık. Ortam animasyonu (Core Animation) da kullanır.
+    static let dotImage: UIImage = drawImage { rect in
         UIBezierPath(ovalIn: rect.insetBy(dx: 2, dy: 2)).fill()
     }
 
@@ -110,6 +113,11 @@ enum EffectTextures {
         ring.stroke()
         UIColor.white.setFill()
         UIBezierPath(ovalIn: CGRect(x: r.minX + r.width * 0.22, y: r.minY + r.height * 0.2, width: r.width * 0.22, height: r.height * 0.16)).fill()
+    }
+
+    /// Hız çizgisi: ince uzun, uçları yuvarlak (dikey; `pointsOutward` ile geldiği yöne döner).
+    static let streak: SKTexture = draw { rect in
+        UIBezierPath(roundedRect: CGRect(x: rect.midX - 3, y: rect.minY + 2, width: 6, height: rect.height - 4), cornerRadius: 3).fill()
     }
 
     private static func draw(_ shape: (CGRect) -> Void) -> SKTexture {

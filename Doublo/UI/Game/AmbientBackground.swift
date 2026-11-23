@@ -33,7 +33,14 @@ private struct AmbientLayerView: UIViewRepresentable {
         case "ambient_animal":
             MeadowView(config: config)
         case "ambient_sea":
-            SeaView(config: config)
+            BandsView(config: config, colors: ["#3E9CC4", "#7CC3E0"], crestScale: 1, cycleScale: 1, bubbles: true)
+        case "ambient_evolution":
+            // Yavaşça kayan toprak katmanları: dalgadan daha basık ve daha yavaş.
+            BandsView(config: config, colors: ["#8B6B45", "#A8865A", "#C9A97A"], crestScale: 0.45, cycleScale: 2.5, bubbles: false)
+        case "ambient_stoneage":
+            FireGlowView(config: config)
+        case "ambient_transport":
+            LanesView(config: config)
         case "ambient_space":
             NightSkyView(config: config)
         default:
@@ -127,13 +134,15 @@ private final class DriftingView: UIView {
     private let sprites: [(UIImage, UIColor?)]
     private let direction: Direction
     private let spins: Bool
+    private let sizeScale: CGFloat
     private lazy var ticker = RandomTicker(interval: config.spawnIntervalSec) { [weak self] in self?.spawn() }
 
-    init(config: AppConfig.Ambient, sprites: [(UIImage, UIColor?)], direction: Direction, spins: Bool = true) {
+    init(config: AppConfig.Ambient, sprites: [(UIImage, UIColor?)], direction: Direction, spins: Bool = true, sizeScale: CGFloat = 1) {
         self.config = config
         self.sprites = sprites
         self.direction = direction
         self.spins = spins
+        self.sizeScale = sizeScale
         super.init(frame: .zero)
         isUserInteractionEnabled = false
         clipsToBounds = true
@@ -150,7 +159,7 @@ private final class DriftingView: UIView {
     private func spawn() {
         guard bounds.height > 0, (layer.sublayers?.count ?? 0) < config.maxCount,
               let (image, tint) = sprites.randomElement() else { return }
-        let side = CGFloat(random(config.sizePt, fallback: 18))
+        let side = CGFloat(random(config.sizePt, fallback: 18)) * sizeScale
         let duration = random(config.fallDurationSec, fallback: 11)
         let item = imageLayer(image, side: side, tint: tint)
         item.opacity = Float(random(config.alpha, fallback: 0.3))
@@ -296,21 +305,30 @@ private final class MeadowView: UIView {
     }
 }
 
-// MARK: - Deniz: dalgalar ve kabarcıklar
+// MARK: - Deniz (dalgalar, kabarcıklar) ve Evrim (kayan toprak katmanları)
 
-private final class SeaView: UIView {
+/// Altta üst üste kayan dalgalı şeritler; istenirse aşağıdan kabarcık yükselir.
+private final class BandsView: UIView {
     private let config: AppConfig.Ambient
+    private let colors: [String]
+    private let crestScale: CGFloat
+    private let cycleScale: Double
     private var laidOut: CGSize = .zero
     private let waves = CALayer()
-    private let bubbles: DriftingView
+    private let bubbles: DriftingView?
 
-    init(config: AppConfig.Ambient) {
+    init(config: AppConfig.Ambient, colors: [String], crestScale: CGFloat, cycleScale: Double, bubbles: Bool) {
         self.config = config
-        bubbles = DriftingView(config: config, sprites: [(EffectTextures.bubbleImage, nil)], direction: .up, spins: false)
+        self.colors = colors
+        self.crestScale = crestScale
+        self.cycleScale = cycleScale
+        self.bubbles = bubbles
+            ? DriftingView(config: config, sprites: [(EffectTextures.bubbleImage, nil)], direction: .up, spins: false)
+            : nil
         super.init(frame: .zero)
         isUserInteractionEnabled = false
         clipsToBounds = true
-        addSubview(bubbles)
+        if let bubbles = self.bubbles { addSubview(bubbles) }
         layer.insertSublayer(waves, at: 0)
     }
 
@@ -319,20 +337,20 @@ private final class SeaView: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        bubbles.frame = bounds
+        bubbles?.frame = bounds
         guard bounds.height > 0, bounds.size != laidOut else { return }
         laidOut = bounds.size
         waves.sublayers?.forEach { $0.removeFromSuperlayer() }
         waves.frame = bounds
-        for (index, color) in ["#3E9CC4", "#7CC3E0"].enumerated() {
-            waves.addSublayer(wave(color: UIColor(hex: color), lift: CGFloat(index) * 18, reversed: index == 1))
+        for (index, color) in colors.enumerated() {
+            waves.addSublayer(wave(color: UIColor(hex: color), lift: CGFloat(index) * 18, reversed: !index.isMultiple(of: 2)))
         }
     }
 
     /// Ekranın iki katı genişlikte dalgalı bir şerit; sola kayarak döngü yapar.
     private func wave(color: UIColor, lift: CGFloat, reversed: Bool) -> CALayer {
         let width = bounds.width
-        let height = CGFloat(config.waveHeightPt)
+        let height = CGFloat(config.waveHeightPt) * crestScale
         let band: CGFloat = 70
         let shape = CAShapeLayer()
         shape.frame = CGRect(x: 0, y: bounds.height - band - lift, width: width * 2, height: band + lift)
@@ -353,7 +371,7 @@ private final class SeaView: UIView {
         let center = shape.position.x
         slide.fromValue = reversed ? center - width : center
         slide.toValue = reversed ? center : center - width
-        slide.duration = random(config.waveCycleSec, fallback: 9)
+        slide.duration = random(config.waveCycleSec, fallback: 9) * cycleScale
         slide.repeatCount = .infinity
         shape.add(slide, forKey: "slide")
         return shape
@@ -436,3 +454,91 @@ private final class NightSkyView: UIView {
         run(group, on: comet)
     }
 }
+
+// MARK: - Taş Devri: titreyen ateş ışığı ve közler
+
+private final class FireGlowView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+    private let glow = CAGradientLayer()
+    private let embers: DriftingView
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        let ember = [UIColor(hex: "#FF8A1A"), UIColor(hex: "#FFC93C")].map { (EffectTextures.dotImage, Optional($0)) }
+        embers = DriftingView(config: config, sprites: ember, direction: .up, spins: false, sizeScale: 0.4)
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+        glow.type = .radial
+        glow.colors = [UIColor(hex: "#FF9A3C").withAlphaComponent(0.45).cgColor, UIColor(hex: "#FF9A3C").withAlphaComponent(0).cgColor]
+        glow.startPoint = CGPoint(x: 0.5, y: 1)
+        glow.endPoint = CGPoint(x: 1.1, y: 0)
+        layer.addSublayer(glow)
+        addSubview(embers)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        embers.frame = bounds
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        glow.frame = CGRect(x: 0, y: bounds.height * 0.55, width: bounds.width, height: bounds.height * 0.45)
+        // Ateş ışığı düzensiz titrer: farklı sürelerde iki opaklık dalgası üst üste.
+        let flicker = CAKeyframeAnimation(keyPath: "opacity")
+        flicker.values = [1, 0.7, 0.95, 0.6, 1, 0.8, 1]
+        flicker.duration = random(config.glowFlickerSec, fallback: 1.2) * 3
+        flicker.repeatCount = .infinity
+        glow.add(flicker, forKey: "flicker")
+    }
+}
+
+// MARK: - Ulaşım: akan şerit çizgileri
+
+private final class LanesView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        layer.sublayers?.forEach { $0.removeFromSuperlayer() }
+        let dash = CGFloat(config.laneDashPt)
+        for ratio in [0.06, 0.94] {
+            let lane = CAShapeLayer()
+            let x = bounds.width * ratio
+            let path = UIBezierPath()
+            path.move(to: CGPoint(x: x, y: -dash * 2))
+            path.addLine(to: CGPoint(x: x, y: bounds.height + dash * 2))
+            lane.path = path.cgPath
+            // Dikkat dağıtmasın (belge 6.1): ortam opaklığının alt sınırı, ince çizgi.
+            lane.strokeColor = UIColor(hex: "#5D6B7A").withAlphaComponent(CGFloat(config.alpha.min() ?? 0.2)).cgColor
+            lane.lineWidth = 4
+            lane.lineCap = .round
+            lane.lineDashPattern = [NSNumber(value: Double(dash)), NSNumber(value: Double(dash))]
+            // Çizgiler aşağı akar: kesik deseninin başlangıcı kaydırılır.
+            let flow = CABasicAnimation(keyPath: "lineDashPhase")
+            flow.fromValue = 0
+            flow.toValue = -dash * 2
+            flow.duration = config.laneFlowSec
+            flow.repeatCount = .infinity
+            lane.add(flow, forKey: "flow")
+            layer.addSublayer(lane)
+        }
+    }
+}
+

@@ -564,6 +564,9 @@ art/
 - Deniz dünyasında 🐚 sarmal kabuk yerine tarak kabuğu (yelpaze) çizildi; daha kolay tanınıyor.
 - Ayrı hareket eden parçaların türleri (art/kit.py): yaprak, taç, kulak, kuyruk, kanat, yüzgeç, kıskaç, ışık, dönen parça. Oyunda türüne göre canlanır (değerler GameConfig.json'da).
 - Tahta görselleri art/boards.py ile çizilir (hücrelerin arkasındaki zemin). Altın tahta kazanılınca ayarlardan açılıp kapatılabilir.
+- Taş Devri 9. seviye: T-rex kalır (kullanıcı kararı); Evrim'deki çizimle aynı, pas turuncusu renkte. Kılıç dişli kaplan çizimi dosyada yedek olarak durur.
+- Lokomotifin yüzü önde değil kabin yanındadır (bilinen bir çizgi film karakterini andırmasın).
+- Öndeki hareketli parçalar gövdenin üstünde ama yüzün altında çizilir; yüz her zaman en üsttedir.
 
 ---
 

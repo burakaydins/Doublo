@@ -31,7 +31,7 @@ final class GameScene: SKScene {
     private static let spacingRatio: CGFloat = 0.12
     private static let cornerRatio: CGFloat = 0.22
     /// Tahta görselinin hücrelerin arasından ve hafifçe içinden görünmesi için.
-    private static let cellAlphaOnBoard: CGFloat = 0.8
+    private static let cellAlphaOnBoard: CGFloat = 0.93
 
     private var gridSize: Int { controller.config.rules.boardSize }
     private var animation: AppConfig.Animation { controller.config.animation }

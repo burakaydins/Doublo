@@ -89,6 +89,53 @@ def space():
     return frame(''.join(parts), '#8c6ff0')
 
 
+def evolution():
+    """Katmanlı toprak (zaman çizgisi): yatay dalgalı katmanlar, içlerinde küçük fosiller."""
+    rnd = random.Random(6)
+    cols = ['#e6d2ae', '#d9bd8f', '#c9a876', '#b8925f', '#a37d4f', '#8f6a42']
+    parts = []
+    for i, col in enumerate(cols):
+        top = i * SIDE / len(cols) - 8
+        d = f'M0 {top:.0f} ' + ' '.join(f'Q{x + 33} {top + (10 if (x // 66) % 2 else -10):.0f} {x + 66} {top:.0f}' for x in range(0, SIDE, 66)) + f' L{SIDE} {SIDE} L0 {SIDE}Z'
+        parts.append(f'<path d="{d}" fill="{col}"/>')
+    for _ in range(9):
+        x, y = rnd.uniform(30, SIDE - 30), rnd.uniform(60, SIDE - 30)
+        kind = rnd.choice(['shell', 'bone', 'leaf'])
+        if kind == 'shell':
+            parts.append(f'<path d="M{x} {y} m-10 0 a10 10 0 1 1 20 0 a6 6 0 1 1 -12 0 a3 3 0 1 1 6 0" stroke="#7a5a36" stroke-width="2.5" fill="none" opacity=".45"/>')
+        elif kind == 'bone':
+            parts.append(f'<path d="M{x - 12} {y} L{x + 12} {y}" stroke="#f1e6cf" stroke-width="5" stroke-linecap="round" opacity=".6"/>')
+        else:
+            parts.append(f'<path d="M{x} {y} q10 -10 20 0 q-10 10 -20 0Z" fill="#7a5a36" opacity=".3"/>')
+    return frame(''.join(parts), '#7a5a36')
+
+
+def stoneage():
+    """Taş zemin: düzensiz yassı taşlar, düşük karşıtlık (hücreler üstüne binince karışık durmasın)."""
+    rnd = random.Random(7)
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#8c7e70"/>']
+    for gy in range(0, SIDE, 50):
+        offset = 25 if (gy // 50) % 2 else 0
+        for gx in range(-offset, SIDE, 56):
+            w, h = rnd.uniform(46, 52), rnd.uniform(40, 45)
+            col = rnd.choice(['#a39686', '#9d907f', '#a89b8b', '#998b7a'])
+            parts.append(f'<rect x="{gx + 4:.0f}" y="{gy + 4:.0f}" width="{w:.0f}" height="{h:.0f}" rx="14" fill="{col}"/>')
+    return frame(''.join(parts), '#5d5046')
+
+
+def transport():
+    """Asfalt yol: koyu gri zemin, kenar çizgileri ve kesik orta şeritler."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#5b6270"/>',
+             f'<rect x="12" width="6" height="{SIDE}" fill="#ffffff" opacity=".55"/>',
+             f'<rect x="{SIDE - 18}" width="6" height="{SIDE}" fill="#ffffff" opacity=".55"/>']
+    for x in (SIDE / 3, SIDE * 2 / 3):
+        parts += [f'<rect x="{x - 4:.0f}" y="{y}" width="8" height="34" rx="3" fill="#ffd54f" opacity=".7"/>' for y in range(10, SIDE, 64)]
+    rnd = random.Random(8)
+    parts += [f'<circle cx="{rnd.uniform(0, SIDE):.0f}" cy="{rnd.uniform(0, SIDE):.0f}" r="{rnd.uniform(1, 2.5):.1f}" fill="#ffffff" opacity=".12"/>'
+              for _ in range(120)]
+    return frame(''.join(parts), '#3b4049')
+
+
 def golden():
     """Altın tahta (bütün yıldızların ödülü, belge 3.3): parlak altın geçiş ve yıldızcıklar."""
     rnd = random.Random(5)
@@ -102,7 +149,8 @@ def golden():
     return frame(''.join(parts), '#b07a12')
 
 
-BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'golden': golden}
+BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'evolution': evolution,
+          'stoneage': stoneage, 'transport': transport, 'golden': golden}
 
 
 def render(svg_text, png_path, px):
@@ -136,7 +184,7 @@ def sheet():
     page = os.path.join(HERE, 'out', 'boards.html')
     open(page, 'w').write(f'<html><body style="margin:0;background:#eee">{cells}</body></html>')
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([CHROME, '--headless=new', f'--user-data-dir={tmp}', '--hide-scrollbars', '--window-size=1250,280',
+        subprocess.run([CHROME, '--headless=new', f'--user-data-dir={tmp}', '--hide-scrollbars', '--window-size=1250,540',
                         f'--screenshot={os.path.join(HERE, "out", "boards.png")}', 'file://' + page],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
     print(os.path.join(HERE, 'out', 'boards.png'))

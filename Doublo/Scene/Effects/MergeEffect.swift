@@ -14,6 +14,9 @@ enum MergeEffects {
         let pink = UIColor(red: 1, green: 0.42, blue: 0.6, alpha: 1)
         let gold = UIColor(red: 1, green: 0.85, blue: 0.35, alpha: 1)
         let foam = UIColor(red: 0.75, green: 0.92, blue: 1, alpha: 1)
+        let ember = UIColor(red: 1, green: 0.48, blue: 0.16, alpha: 1)
+        let dust = UIColor(red: 0.72, green: 0.66, blue: 0.6, alpha: 1)
+        let smoke = UIColor(red: 0.84, green: 0.86, blue: 0.9, alpha: 1)
         switch id {
         case "juice": // Meyve: meyve suyu damlaları
             return BurstEffect(config: config, particles: [
@@ -39,6 +42,24 @@ enum MergeEffects {
                 .init(texture: EffectTextures.sparkle, tint: .fixed(gold), size: 1.5, spins: true),
                 .init(texture: EffectTextures.sparkle, tint: .fixed(.white), size: 1.1, spins: true),
                 .init(texture: EffectTextures.dot, tint: .character, size: 0.6),
+            ])
+        case "transform_sparkle": // Evrim: dönüşüm parıltısı
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.sparkle, tint: .fixed(.white), size: 1.4, motion: .rise, spins: true),
+                .init(texture: EffectTextures.sparkle, tint: .character, size: 1.2, motion: .rise, spins: true),
+                .init(texture: EffectTextures.dot, tint: .fixed(gold), size: 0.6),
+            ])
+        case "spark_dust": // Taş Devri: kıvılcım ve toz
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.dot, tint: .fixed(ember), size: 0.7, motion: .rise),
+                .init(texture: EffectTextures.sparkle, tint: .fixed(gold), size: 1.0, motion: .rise, spins: true),
+                .init(texture: EffectTextures.dot, tint: .fixed(dust), size: 1.4),
+            ])
+        case "exhaust_speed": // Ulaşım: egzoz dumanı, hız çizgileri
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.dot, tint: .fixed(smoke), size: 1.8, motion: .rise),
+                .init(texture: EffectTextures.streak, tint: .fixed(.white), size: 1.6, pointsOutward: true),
+                .init(texture: EffectTextures.streak, tint: .character, size: 1.6, pointsOutward: true),
             ])
         default: // Kendi efekti henüz çizilmemiş dünyalar: karakter renginde yuvarlak parçacıklar.
             return BurstEffect(config: config, particles: [

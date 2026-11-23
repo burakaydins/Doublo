@@ -85,6 +85,11 @@ struct AppConfig: Sendable {
         /// Deniz: alttaki dalgaların bir tur kayma süresi ve yüksekliği.
         let waveCycleSec: [Double]
         let waveHeightPt: Double
+        /// Taş Devri: ateş ışığının titreme süresi.
+        let glowFlickerSec: [Double]
+        /// Ulaşım: şerit çizgisinin kesik uzunluğu ve bir kesiğin akma süresi.
+        let laneDashPt: Double
+        let laneFlowSec: Double
     }
 
     /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.

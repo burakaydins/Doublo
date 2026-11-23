@@ -11,9 +11,10 @@ struct CharacterPortrait: View {
             ZStack {
                 ForEach(anchors.extras.filter(\.isBehindBody), id: \.name) { layer($0.name) }
                 layer("body")
+                // Öndeki parçalar gövdenin üstünde, yüzün altında (oyundaki sırayla aynı).
+                ForEach(anchors.extras.filter { !$0.isBehindBody }, id: \.name) { layer($0.name) }
                 layer(expression.eyesLayer)
                 layer(expression.mouthLayer)
-                ForEach(anchors.extras.filter { !$0.isBehindBody }, id: \.name) { layer($0.name) }
             }
             .aspectRatio(1, contentMode: .fit)
         } else {

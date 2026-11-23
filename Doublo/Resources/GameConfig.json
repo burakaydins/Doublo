@@ -126,7 +126,13 @@
       7,
       11
     ],
-    "waveHeightPt": 22
+    "waveHeightPt": 22,
+    "glowFlickerSec": [
+      0.8,
+      1.4
+    ],
+    "laneDashPt": 28,
+    "laneFlowSec": 1.2
   },
   "mergeEffect": {
     "baseDrops": 8,
