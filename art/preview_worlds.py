@@ -18,6 +18,15 @@ NAMES_TR = {'animal': 'Hayvanlar', 'sea': 'Deniz', 'space': 'Uzay', 'evolution':
             'faces': 'Suratlar', 'winter': 'Kış', 'witches': 'Cadılar', 'tech': 'Teknoloji', 'fruit': 'Meyve'}
 
 
+# Dünyaya özel, kullanıcıya sorulan notlar (önizlemede karakterlerin altında görünür).
+NOTES = {
+    'stoneage': 'Soru: Belge 🦖 (T-rex) için Evrim ile Taş Devri\'nde tekrar ettiğini söylüyor. Taş Devri\'nin 9. seviyesine '
+                'onun yerine kılıç dişli kaplan çizdim. Uygun mu, yoksa T-rex mi kalsın?',
+    'transport': 'Not: Lokomotifin yüzü önde değil kabin yanında; önü yüzlü lokomotif bilinen bir çizgi film karakterini andırır. '
+                 'Tekerlekler oyunda yavaşça döner.',
+}
+
+
 def palette(world):
     for name in os.listdir(WORLD_FILES):
         if name.endswith(f'_{world}.json'):
@@ -38,7 +47,8 @@ def main(names):
         chars = [{'name': n, **{e: worlds.svg(fn, e, f'_{w}{i}{e}') for e in ('happy', 'joy', 'wow', 'worried')}}
                  for i, (n, fn) in enumerate(worlds.load(w))]
         data.append({'id': w, 'name': NAMES_TR.get(w, w), 'bg': pal['bg'], 'accent': pal['accent'],
-                     'cell': '#2b2450' if dark else '#fffdf8', 'dark': dark, 'chars': chars})
+                     'cell': '#2b2450' if dark else '#fffdf8', 'dark': dark, 'chars': chars,
+                     'note': NOTES.get(w)})
     tpl = open(os.path.join(HERE, 'preview_worlds_template.html'), encoding='utf-8').read()
     out = os.path.join(HERE, 'out', 'preview_worlds.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
