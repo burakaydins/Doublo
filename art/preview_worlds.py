@@ -22,6 +22,9 @@ NAMES_TR = {'animal': 'Hayvanlar', 'sea': 'Deniz', 'space': 'Uzay', 'evolution':
 NOTES = {
     'stoneage': 'Soru: Belge 🦖 (T-rex) için Evrim ile Taş Devri\'nde tekrar ettiğini söylüyor. Taş Devri\'nin 9. seviyesine '
                 'onun yerine kılıç dişli kaplan çizdim. Uygun mu, yoksa T-rex mi kalsın?',
+    'weather': 'Not: ☀️ Uzay dünyasında da var. Buradaki güneşi aynısı olmasın diye yumuşak dalgalı ışınlı ve daha sıcak '
+               'turuncu tonda çizdim; ışınlar yavaşça döner.',
+    'birds': 'Not: Kuşlarda gaga ağzın yerini tutuyor; ağız gaganın üstüne oturduğu için sevinçte gaga açılmış gibi görünür.',
     'transport': 'Not: Lokomotifin yüzü önde değil kabin yanında; önü yüzlü lokomotif bilinen bir çizgi film karakterini andırır. '
                  'Tekerlekler oyunda yavaşça döner.',
 }
