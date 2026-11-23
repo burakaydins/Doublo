@@ -28,10 +28,27 @@
     "popOvershootScale": 1.18,
     "joyDurationSec": 0.7,
     "breathCycleSec": 2.6,
+    "breathScale": [
+      1.03,
+      0.97
+    ],
     "blinkIntervalSec": [
       3,
       6
-    ]
+    ],
+    "blinkScaleY": 0.08,
+    "blinkMs": 120,
+    "slideStretch": 0.08,
+    "landingSquash": 0.1,
+    "settleMs": 260,
+    "wallRecoilRatio": 0.04,
+    "tapHopRatio": 0.14,
+    "tapHopMs": 420,
+    "worryTrembleDeg": 2.5,
+    "worryTrembleMs": 90,
+    "leafSwayDeg": 6,
+    "leafSwayCycleSec": 3.2,
+    "crownWobbleDeg": 3
   },
   "worried": {
     "emptyCellsAtMost": 2

@@ -12,6 +12,7 @@ final class GameScene: SKScene {
     private var currentBoard: Board?
     private var touchStart: CGPoint?
     private var swipeConsumed = false
+    private lazy var characterAnimation = CharacterAnimations.forWorld(controller.world.id)
 
     // Tahta yerleşimi (oranlar hücre boyutuna göre)
     private static let spacingRatio: CGFloat = 0.12
@@ -63,28 +64,48 @@ final class GameScene: SKScene {
         for position in board.positions {
             if let tile = board[position] { addTile(tile, at: position) }
         }
+        updateMood(board)
+    }
+
+    /// Tahta dolmak üzereyken karakterler endişelenir (belge 5.2), yer açılınca rahatlar.
+    private func updateMood(_ board: Board) {
+        let worried = board.emptyPositions.count <= controller.config.worried.emptyCellsAtMost
+        let trembles = worried && !UIAccessibility.isReduceMotionEnabled
+        for node in tileNodes.values {
+            node.setMood(worried ? .worried : .happy, trembles: trembles)
+        }
     }
 
     private func animate(_ result: MoveResult) {
         currentBoard = result.outcome.board
         let slide = animation.slideDuration
 
-        for move in result.outcome.moves {
+        let last = gridSize - 1
+        for move in result.outcome.moves where move.from != move.to {
             guard let node = tileNodes[move.tileID] else { continue }
             let action = SKAction.move(to: point(for: move.to), duration: slide)
             action.timingMode = .easeOut
             node.run(action, withKey: "slide")
+
+            // Ekran yönü: sütun artınca sağa (+x), satır artınca aşağı (-y).
+            let dx = CGFloat((move.to.col - move.from.col).signum())
+            let dy = CGFloat(-(move.to.row - move.from.row).signum())
+            let hitsWall = (dx > 0 && move.to.col == last) || (dx < 0 && move.to.col == 0)
+                || (dy > 0 && move.to.row == 0) || (dy < 0 && move.to.row == last)
+            node.playSlide(dx: dx, dy: dy, duration: slide, hitsWall: hitsWall)
         }
 
         let completion = SKAction.run { [weak self] in
             guard let self else { return }
             for merge in result.outcome.merges {
                 merge.sourceIDs.forEach { self.tileNodes.removeValue(forKey: $0)?.removeFromParent() }
-                self.addTile(merge.result, at: merge.position).pop(
+                let born = self.addTile(merge.result, at: merge.position)
+                born.pop(
                     from: self.animation.popFromScale,
                     overshoot: self.animation.popOvershootScale,
                     duration: self.animation.popDuration
                 )
+                born.celebrate()
             }
             if let spawn = result.spawned {
                 self.addTile(spawn.tile, at: spawn.position).pop(
@@ -93,6 +114,7 @@ final class GameScene: SKScene {
                     duration: self.animation.popDuration
                 )
             }
+            self.updateMood(result.outcome.board.withSpawn(result.spawned))
             self.controller.animationFinished()
         }
         run(.sequence([.wait(forDuration: slide), completion]), withKey: "moveCompletion")
@@ -103,11 +125,12 @@ final class GameScene: SKScene {
         guard let character = controller.world.character(forLevel: tile.level) else {
             preconditionFailure("Dünyada seviye \(tile.level) karakteri yok")
         }
-        let node = TileNode(tileID: tile.id, level: tile.level, character: character, cellSize: cellSize)
+        let node = TileNode(tileID: tile.id, level: tile.level, character: character, cellSize: cellSize, timing: animation)
         node.position = point(for: position)
         node.zPosition = CGFloat(tile.level)
         boardNode.addChild(node)
         tileNodes[tile.id] = node
+        characterAnimation.startIdle(on: node, timing: animation)
         return node
     }
 
@@ -186,10 +209,31 @@ final class GameScene: SKScene {
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        touchStart = nil
+        defer { touchStart = nil }
+        // Kaydırma olmadıysa dokunma: karakter zıplar ve sevinir.
+        guard !swipeConsumed, let location = touches.first?.location(in: self) else { return }
+        let touched = nodes(at: location).lazy.compactMap { node -> TileNode? in
+            var current: SKNode? = node
+            while let candidate = current {
+                if let tile = candidate as? TileNode { return tile }
+                current = candidate.parent
+            }
+            return nil
+        }.first
+        touched?.hop()
     }
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
         touchStart = nil
+    }
+}
+
+private extension Board {
+    /// Hamle sonucuna doğan karakteri ekler (ruh hali hesabı için son tahta).
+    func withSpawn(_ spawn: Spawn?) -> Board {
+        guard let spawn else { return self }
+        var board = self
+        board[spawn.position] = spawn.tile
+        return board
     }
 }

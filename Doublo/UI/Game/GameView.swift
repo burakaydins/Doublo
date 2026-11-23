@@ -9,6 +9,14 @@ struct GameView: View {
 
     private static let maxBoardWidth: CGFloat = 560
 
+    /// Geliştirme: `DOUBLO_SHOW_FPS=1` ortam değişkeniyle başlatılınca sahnede FPS ve düğüm sayısı görünür.
+    private static var sceneDebugOptions: SpriteView.DebugOptions {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["DOUBLO_SHOW_FPS"] == "1" { return [.showsFPS, .showsNodeCount] }
+        #endif
+        return []
+    }
+
     init(controller: GameController) {
         _controller = State(initialValue: controller)
         _scene = State(initialValue: GameScene(controller: controller))
@@ -20,7 +28,7 @@ struct GameView: View {
 
             VStack(spacing: 20) {
                 header
-                SpriteView(scene: scene)
+                SpriteView(scene: scene, debugOptions: Self.sceneDebugOptions)
                     .aspectRatio(1, contentMode: .fit)
                     .frame(maxWidth: Self.maxBoardWidth)
                     .accessibilityLabel(Text("game.board.a11y"))
