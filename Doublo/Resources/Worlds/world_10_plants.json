@@ -1,0 +1,96 @@
+{
+  "id": "plants",
+  "order": 10,
+  "nameKey": "world.plants.name",
+  "characters": [
+    {
+      "id": "plants_01",
+      "nameKey": "char.plants_01.name",
+      "asset": "plants_01",
+      "placeholder": "🌰",
+      "effectColor": "#8D5A3B"
+    },
+    {
+      "id": "plants_02",
+      "nameKey": "char.plants_02.name",
+      "asset": "plants_02",
+      "placeholder": "🌱",
+      "effectColor": "#8BC34A"
+    },
+    {
+      "id": "plants_03",
+      "nameKey": "char.plants_03.name",
+      "asset": "plants_03",
+      "placeholder": "🌿",
+      "effectColor": "#66BB6A"
+    },
+    {
+      "id": "plants_04",
+      "nameKey": "char.plants_04.name",
+      "asset": "plants_04",
+      "placeholder": "🍀",
+      "effectColor": "#43A047"
+    },
+    {
+      "id": "plants_05",
+      "nameKey": "char.plants_05.name",
+      "asset": "plants_05",
+      "placeholder": "🌷",
+      "effectColor": "#F06292"
+    },
+    {
+      "id": "plants_06",
+      "nameKey": "char.plants_06.name",
+      "asset": "plants_06",
+      "placeholder": "🌹",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "plants_07",
+      "nameKey": "char.plants_07.name",
+      "asset": "plants_07",
+      "placeholder": "🌻",
+      "effectColor": "#FBC02D"
+    },
+    {
+      "id": "plants_08",
+      "nameKey": "char.plants_08.name",
+      "asset": "plants_08",
+      "placeholder": "🌾",
+      "effectColor": "#E0B85A"
+    },
+    {
+      "id": "plants_09",
+      "nameKey": "char.plants_09.name",
+      "asset": "plants_09",
+      "placeholder": "🌲",
+      "effectColor": "#2E7D32"
+    },
+    {
+      "id": "plants_10",
+      "nameKey": "char.plants_10.name",
+      "asset": "plants_10",
+      "placeholder": "🌳",
+      "effectColor": "#558B2F"
+    },
+    {
+      "id": "plants_11",
+      "nameKey": "char.plants_11.name",
+      "asset": "plants_11",
+      "placeholder": "🏞️",
+      "effectColor": "#4FA3E0"
+    }
+  ],
+  "board": {
+    "background": "board_plants",
+    "cellStyle": "board_plants_cell",
+    "palette": {
+      "bg": "#EEF6E8",
+      "accent": "#5E9B4A"
+    }
+  },
+  "ambient": "ambient_plants",
+  "mergeEffect": "leaf_pollen",
+  "music": "music_plants",
+  "sfxSet": "sfx_plants"
+}

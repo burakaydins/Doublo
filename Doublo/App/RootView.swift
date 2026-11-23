@@ -1,15 +1,22 @@
 import SwiftUI
 
-/// Açılış: yapılandırmayı ve dünyaları yükler, ilk dünyanın oyununu açar.
-/// Dünya haritası M4'te buraya gelecek.
+/// Açılış: yapılandırmayı ve dünyaları yükler, dünya haritasını açar.
 struct RootView: View {
-    @State private var controller: GameController?
+    @State private var app: AppModel?
     @State private var loadFailed = false
+    @State private var path: [String] = []
 
     var body: some View {
         Group {
-            if let controller {
-                GameView(controller: controller)
+            if let app {
+                NavigationStack(path: $path) {
+                    WorldMapView(app: app, path: $path)
+                        .navigationDestination(for: String.self) { id in
+                            if let world = app.world(id: id) {
+                                GameScreen(world: world, app: app)
+                            }
+                        }
+                }
             } else if loadFailed {
                 ContentUnavailableView("error.load", systemImage: "exclamationmark.triangle")
             } else {
@@ -17,22 +24,15 @@ struct RootView: View {
             }
         }
         .task {
-            guard controller == nil else { return }
+            guard app == nil else { return }
             do {
                 let config = try AppConfig.loadFromBundle()
-                guard let world = try WorldLoader.loadAll().first else {
+                let worlds = try WorldLoader.loadAll()
+                guard !worlds.isEmpty else {
                     loadFailed = true
                     return
                 }
-                let settings = SettingsStore()
-                controller = GameController(
-                    world: world,
-                    config: config,
-                    persistence: FilePersistenceService(),
-                    settings: settings,
-                    haptics: CoreHapticsService(config: config.haptics, settings: settings),
-                    audio: SynthAudioService(config: config.audio, settings: settings)
-                )
+                app = AppModel(config: config, worlds: worlds)
             } catch {
                 loadFailed = true
             }

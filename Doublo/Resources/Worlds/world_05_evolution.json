@@ -1,0 +1,96 @@
+{
+  "id": "evolution",
+  "order": 5,
+  "nameKey": "world.evolution.name",
+  "characters": [
+    {
+      "id": "evolution_01",
+      "nameKey": "char.evolution_01.name",
+      "asset": "evolution_01",
+      "placeholder": "🦠",
+      "effectColor": "#7BC67E"
+    },
+    {
+      "id": "evolution_02",
+      "nameKey": "char.evolution_02.name",
+      "asset": "evolution_02",
+      "placeholder": "🪱",
+      "effectColor": "#E59A9A"
+    },
+    {
+      "id": "evolution_03",
+      "nameKey": "char.evolution_03.name",
+      "asset": "evolution_03",
+      "placeholder": "🐟",
+      "effectColor": "#4FA3E0"
+    },
+    {
+      "id": "evolution_04",
+      "nameKey": "char.evolution_04.name",
+      "asset": "evolution_04",
+      "placeholder": "🐸",
+      "effectColor": "#5CB85C"
+    },
+    {
+      "id": "evolution_05",
+      "nameKey": "char.evolution_05.name",
+      "asset": "evolution_05",
+      "placeholder": "🦎",
+      "effectColor": "#6FBF4A"
+    },
+    {
+      "id": "evolution_06",
+      "nameKey": "char.evolution_06.name",
+      "asset": "evolution_06",
+      "placeholder": "🦖",
+      "effectColor": "#4C9A5A"
+    },
+    {
+      "id": "evolution_07",
+      "nameKey": "char.evolution_07.name",
+      "asset": "evolution_07",
+      "placeholder": "🐀",
+      "effectColor": "#9E8E80"
+    },
+    {
+      "id": "evolution_08",
+      "nameKey": "char.evolution_08.name",
+      "asset": "evolution_08",
+      "placeholder": "🐒",
+      "effectColor": "#A0714F"
+    },
+    {
+      "id": "evolution_09",
+      "nameKey": "char.evolution_09.name",
+      "asset": "evolution_09",
+      "placeholder": "🦍",
+      "effectColor": "#4E4E4E"
+    },
+    {
+      "id": "evolution_10",
+      "nameKey": "char.evolution_10.name",
+      "asset": "evolution_10",
+      "placeholder": "🧍",
+      "effectColor": "#E0B890"
+    },
+    {
+      "id": "evolution_11",
+      "nameKey": "char.evolution_11.name",
+      "asset": "evolution_11",
+      "placeholder": "🧑‍🚀",
+      "effectColor": "#E8E8F0"
+    }
+  ],
+  "board": {
+    "background": "board_evolution",
+    "cellStyle": "board_evolution_cell",
+    "palette": {
+      "bg": "#F4EEE2",
+      "accent": "#9C7B4F"
+    }
+  },
+  "ambient": "ambient_evolution",
+  "mergeEffect": "transform_sparkle",
+  "music": "music_evolution",
+  "sfxSet": "sfx_evolution"
+}

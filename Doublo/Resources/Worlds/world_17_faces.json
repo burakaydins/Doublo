@@ -1,0 +1,96 @@
+{
+  "id": "faces",
+  "order": 17,
+  "nameKey": "world.faces.name",
+  "characters": [
+    {
+      "id": "faces_01",
+      "nameKey": "char.faces_01.name",
+      "asset": "faces_01",
+      "placeholder": "😐",
+      "effectColor": "#FFD54F"
+    },
+    {
+      "id": "faces_02",
+      "nameKey": "char.faces_02.name",
+      "asset": "faces_02",
+      "placeholder": "🙂",
+      "effectColor": "#FFCA28"
+    },
+    {
+      "id": "faces_03",
+      "nameKey": "char.faces_03.name",
+      "asset": "faces_03",
+      "placeholder": "😊",
+      "effectColor": "#FFC107"
+    },
+    {
+      "id": "faces_04",
+      "nameKey": "char.faces_04.name",
+      "asset": "faces_04",
+      "placeholder": "😃",
+      "effectColor": "#FFB300"
+    },
+    {
+      "id": "faces_05",
+      "nameKey": "char.faces_05.name",
+      "asset": "faces_05",
+      "placeholder": "😄",
+      "effectColor": "#FFA000"
+    },
+    {
+      "id": "faces_06",
+      "nameKey": "char.faces_06.name",
+      "asset": "faces_06",
+      "placeholder": "😁",
+      "effectColor": "#FF8F00"
+    },
+    {
+      "id": "faces_07",
+      "nameKey": "char.faces_07.name",
+      "asset": "faces_07",
+      "placeholder": "😆",
+      "effectColor": "#FF7043"
+    },
+    {
+      "id": "faces_08",
+      "nameKey": "char.faces_08.name",
+      "asset": "faces_08",
+      "placeholder": "🤣",
+      "effectColor": "#FF5252"
+    },
+    {
+      "id": "faces_09",
+      "nameKey": "char.faces_09.name",
+      "asset": "faces_09",
+      "placeholder": "🥳",
+      "effectColor": "#E040FB"
+    },
+    {
+      "id": "faces_10",
+      "nameKey": "char.faces_10.name",
+      "asset": "faces_10",
+      "placeholder": "🤩",
+      "effectColor": "#FFD740"
+    },
+    {
+      "id": "faces_11",
+      "nameKey": "char.faces_11.name",
+      "asset": "faces_11",
+      "placeholder": "😎",
+      "effectColor": "#37474F"
+    }
+  ],
+  "board": {
+    "background": "board_faces",
+    "cellStyle": "board_faces_cell",
+    "palette": {
+      "bg": "#FFF8E1",
+      "accent": "#F2B01E"
+    }
+  },
+  "ambient": "ambient_faces",
+  "mergeEffect": "emoji_hearts",
+  "music": "music_faces",
+  "sfxSet": "sfx_faces"
+}

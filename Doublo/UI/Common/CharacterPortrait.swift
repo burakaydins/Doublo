@@ -17,8 +17,13 @@ struct CharacterPortrait: View {
             }
             .aspectRatio(1, contentMode: .fit)
         } else {
-            Text(character.placeholder)
-                .font(.system(size: 96))
+            // Yer tutucu emoji, bulunduğu alana sığacak boyutta.
+            GeometryReader { geometry in
+                Text(character.placeholder)
+                    .font(.system(size: min(geometry.size.width, geometry.size.height) * 0.8))
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+            }
+            .aspectRatio(1, contentMode: .fit)
         }
     }
 

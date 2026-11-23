@@ -1,0 +1,96 @@
+{
+  "id": "witches",
+  "order": 19,
+  "nameKey": "world.witches.name",
+  "characters": [
+    {
+      "id": "witches_01",
+      "nameKey": "char.witches_01.name",
+      "asset": "witches_01",
+      "placeholder": "🍬",
+      "effectColor": "#FF7043"
+    },
+    {
+      "id": "witches_02",
+      "nameKey": "char.witches_02.name",
+      "asset": "witches_02",
+      "placeholder": "🕯️",
+      "effectColor": "#FFE0B2"
+    },
+    {
+      "id": "witches_03",
+      "nameKey": "char.witches_03.name",
+      "asset": "witches_03",
+      "placeholder": "🦇",
+      "effectColor": "#5E35B1"
+    },
+    {
+      "id": "witches_04",
+      "nameKey": "char.witches_04.name",
+      "asset": "witches_04",
+      "placeholder": "🕷️",
+      "effectColor": "#424242"
+    },
+    {
+      "id": "witches_05",
+      "nameKey": "char.witches_05.name",
+      "asset": "witches_05",
+      "placeholder": "🕸️",
+      "effectColor": "#CFD8DC"
+    },
+    {
+      "id": "witches_06",
+      "nameKey": "char.witches_06.name",
+      "asset": "witches_06",
+      "placeholder": "🎃",
+      "effectColor": "#FB8C00"
+    },
+    {
+      "id": "witches_07",
+      "nameKey": "char.witches_07.name",
+      "asset": "witches_07",
+      "placeholder": "👻",
+      "effectColor": "#F5F5F5"
+    },
+    {
+      "id": "witches_08",
+      "nameKey": "char.witches_08.name",
+      "asset": "witches_08",
+      "placeholder": "💀",
+      "effectColor": "#EEEEEE"
+    },
+    {
+      "id": "witches_09",
+      "nameKey": "char.witches_09.name",
+      "asset": "witches_09",
+      "placeholder": "🧙",
+      "effectColor": "#7E57C2"
+    },
+    {
+      "id": "witches_10",
+      "nameKey": "char.witches_10.name",
+      "asset": "witches_10",
+      "placeholder": "🧛",
+      "effectColor": "#C62828"
+    },
+    {
+      "id": "witches_11",
+      "nameKey": "char.witches_11.name",
+      "asset": "witches_11",
+      "placeholder": "🧟",
+      "effectColor": "#7CB342"
+    }
+  ],
+  "board": {
+    "background": "board_witches",
+    "cellStyle": "board_witches_cell",
+    "palette": {
+      "bg": "#2A2140",
+      "accent": "#9B6BD6"
+    }
+  },
+  "ambient": "ambient_witches",
+  "mergeEffect": "purple_smoke",
+  "music": "music_witches",
+  "sfxSet": "sfx_witches"
+}

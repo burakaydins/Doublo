@@ -1,0 +1,63 @@
+import SwiftUI
+
+/// Üstten kayan kısa duyuru: yeni dünya açıldı ya da altın tahta kazanıldı. Birkaç saniye sonra kendiliğinden kalkar.
+struct AnnouncementBanner: View {
+    let announcement: AppModel.Announcement
+    let app: AppModel
+
+    var body: some View {
+        HStack(spacing: 12) {
+            icon
+                .frame(width: 52, height: 52)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                title
+                    .font(.system(.headline, design: .rounded, weight: .bold))
+                subtitle
+                    .font(.system(.subheadline, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
+        .padding(.horizontal, 20)
+        .accessibilityElement(children: .combine)
+        .onTapGesture { app.dismissAnnouncement() }
+        .task(id: announcement.id) {
+            try? await Task.sleep(for: .seconds(app.config.celebration.announcementSec))
+            app.dismissAnnouncement()
+        }
+    }
+
+    @ViewBuilder private var icon: some View {
+        switch announcement {
+        case .worldUnlocked(let id):
+            if let character = app.world(id: id)?.characters.last {
+                CharacterPortrait(character: character, expression: .joy)
+            }
+        case .goldenBoard:
+            Image(systemName: "crown.fill")
+                .font(.system(size: 34))
+                .foregroundStyle(.yellow)
+        }
+    }
+
+    @ViewBuilder private var title: some View {
+        switch announcement {
+        case .worldUnlocked: Text("unlock.title")
+        case .goldenBoard: Text("golden.title")
+        }
+    }
+
+    @ViewBuilder private var subtitle: some View {
+        switch announcement {
+        case .worldUnlocked(let id):
+            Text(LocalizedStringKey(app.world(id: id)?.nameKey ?? ""))
+        case .goldenBoard:
+            Text("golden.subtitle")
+        }
+    }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "treasure",
+  "order": 14,
+  "nameKey": "world.treasure.name",
+  "characters": [
+    {
+      "id": "treasure_01",
+      "nameKey": "char.treasure_01.name",
+      "asset": "treasure_01",
+      "placeholder": "🪨",
+      "effectColor": "#9E9E9E"
+    },
+    {
+      "id": "treasure_02",
+      "nameKey": "char.treasure_02.name",
+      "asset": "treasure_02",
+      "placeholder": "🪙",
+      "effectColor": "#FFC107"
+    },
+    {
+      "id": "treasure_03",
+      "nameKey": "char.treasure_03.name",
+      "asset": "treasure_03",
+      "placeholder": "💵",
+      "effectColor": "#81C784"
+    },
+    {
+      "id": "treasure_04",
+      "nameKey": "char.treasure_04.name",
+      "asset": "treasure_04",
+      "placeholder": "💴",
+      "effectColor": "#BCAAA4"
+    },
+    {
+      "id": "treasure_05",
+      "nameKey": "char.treasure_05.name",
+      "asset": "treasure_05",
+      "placeholder": "💰",
+      "effectColor": "#D4A017"
+    },
+    {
+      "id": "treasure_06",
+      "nameKey": "char.treasure_06.name",
+      "asset": "treasure_06",
+      "placeholder": "💳",
+      "effectColor": "#64B5F6"
+    },
+    {
+      "id": "treasure_07",
+      "nameKey": "char.treasure_07.name",
+      "asset": "treasure_07",
+      "placeholder": "💎",
+      "effectColor": "#4FC3F7"
+    },
+    {
+      "id": "treasure_08",
+      "nameKey": "char.treasure_08.name",
+      "asset": "treasure_08",
+      "placeholder": "💍",
+      "effectColor": "#FFD54F"
+    },
+    {
+      "id": "treasure_09",
+      "nameKey": "char.treasure_09.name",
+      "asset": "treasure_09",
+      "placeholder": "📿",
+      "effectColor": "#A1887F"
+    },
+    {
+      "id": "treasure_10",
+      "nameKey": "char.treasure_10.name",
+      "asset": "treasure_10",
+      "placeholder": "👑",
+      "effectColor": "#FFD700"
+    },
+    {
+      "id": "treasure_11",
+      "nameKey": "char.treasure_11.name",
+      "asset": "treasure_11",
+      "placeholder": "🏰",
+      "effectColor": "#B0BEC5"
+    }
+  ],
+  "board": {
+    "background": "board_treasure",
+    "cellStyle": "board_treasure_cell",
+    "palette": {
+      "bg": "#FBF3E0",
+      "accent": "#C9A227"
+    }
+  },
+  "ambient": "ambient_treasure",
+  "mergeEffect": "gold_glitter",
+  "music": "music_treasure",
+  "sfxSet": "sfx_treasure"
+}

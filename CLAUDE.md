@@ -12,6 +12,8 @@ iOS birleştirme bulmacası (2048 kuralları, sayı yerine karakter).
 - `Doublo.xcodeproj`: uygulama hedefi. `Doublo/` klasörü Xcode'a otomatik bağlı (synchronized group). Yeni dosyayı klasöre koymak yeterli.
 - `Packages/GameCore`: saf Swift oyun mantığı (yerel Swift paketi). UIKit/SpriteKit içe aktarılmaz.
 - `Doublo/Resources/GameConfig.json`: eşikler, süreler, reklam aralıkları, ödüller. Kodda sihirli sayı yok.
+- Kayıt: `Doublo/Services/ProgressStore.swift` bütün dünyaların tek kaydıdır (devam eden oyunlar + `PlayerProgress`). Oyun ekranları ve harita buradan okur/yazar.
+- Ortam efektleri Core Animation ile yapılır; ikinci bir SpriteKit görünümü açılmaz (telefonda takılmaya yol açtı).
 - `Doublo/Resources/Localizable.xcstrings`: ekrandaki her metin buradan gelir.
 - `art/gen.py`: karakter üretici (SVG). Çalıştırma: `cd art && STYLE=H OUT=0 python3 gen.py`
 - `docs/DOUBLO.md`: tasarım belgesi.

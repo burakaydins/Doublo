@@ -1,0 +1,96 @@
+{
+  "id": "buildings",
+  "order": 15,
+  "nameKey": "world.buildings.name",
+  "characters": [
+    {
+      "id": "buildings_01",
+      "nameKey": "char.buildings_01.name",
+      "asset": "buildings_01",
+      "placeholder": "🧱",
+      "effectColor": "#C0603F"
+    },
+    {
+      "id": "buildings_02",
+      "nameKey": "char.buildings_02.name",
+      "asset": "buildings_02",
+      "placeholder": "🛖",
+      "effectColor": "#A1887F"
+    },
+    {
+      "id": "buildings_03",
+      "nameKey": "char.buildings_03.name",
+      "asset": "buildings_03",
+      "placeholder": "⛺",
+      "effectColor": "#FF8A65"
+    },
+    {
+      "id": "buildings_04",
+      "nameKey": "char.buildings_04.name",
+      "asset": "buildings_04",
+      "placeholder": "🏠",
+      "effectColor": "#EF5350"
+    },
+    {
+      "id": "buildings_05",
+      "nameKey": "char.buildings_05.name",
+      "asset": "buildings_05",
+      "placeholder": "🏡",
+      "effectColor": "#66BB6A"
+    },
+    {
+      "id": "buildings_06",
+      "nameKey": "char.buildings_06.name",
+      "asset": "buildings_06",
+      "placeholder": "🏘️",
+      "effectColor": "#FFB74D"
+    },
+    {
+      "id": "buildings_07",
+      "nameKey": "char.buildings_07.name",
+      "asset": "buildings_07",
+      "placeholder": "🏢",
+      "effectColor": "#78909C"
+    },
+    {
+      "id": "buildings_08",
+      "nameKey": "char.buildings_08.name",
+      "asset": "buildings_08",
+      "placeholder": "🏬",
+      "effectColor": "#90CAF9"
+    },
+    {
+      "id": "buildings_09",
+      "nameKey": "char.buildings_09.name",
+      "asset": "buildings_09",
+      "placeholder": "🏯",
+      "effectColor": "#D84315"
+    },
+    {
+      "id": "buildings_10",
+      "nameKey": "char.buildings_10.name",
+      "asset": "buildings_10",
+      "placeholder": "🏰",
+      "effectColor": "#B0BEC5"
+    },
+    {
+      "id": "buildings_11",
+      "nameKey": "char.buildings_11.name",
+      "asset": "buildings_11",
+      "placeholder": "🏙️",
+      "effectColor": "#5C6BC0"
+    }
+  ],
+  "board": {
+    "background": "board_buildings",
+    "cellStyle": "board_buildings_cell",
+    "palette": {
+      "bg": "#F6ECE6",
+      "accent": "#B5654A"
+    }
+  },
+  "ambient": "ambient_buildings",
+  "mergeEffect": "brick_dust",
+  "music": "music_buildings",
+  "sfxSet": "sfx_buildings"
+}

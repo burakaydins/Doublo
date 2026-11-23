@@ -1,0 +1,96 @@
+{
+  "id": "tech",
+  "order": 20,
+  "nameKey": "world.tech.name",
+  "characters": [
+    {
+      "id": "tech_01",
+      "nameKey": "char.tech_01.name",
+      "asset": "tech_01",
+      "placeholder": "🔋",
+      "effectColor": "#7CB342"
+    },
+    {
+      "id": "tech_02",
+      "nameKey": "char.tech_02.name",
+      "asset": "tech_02",
+      "placeholder": "💡",
+      "effectColor": "#FFEB3B"
+    },
+    {
+      "id": "tech_03",
+      "nameKey": "char.tech_03.name",
+      "asset": "tech_03",
+      "placeholder": "📟",
+      "effectColor": "#90A4AE"
+    },
+    {
+      "id": "tech_04",
+      "nameKey": "char.tech_04.name",
+      "asset": "tech_04",
+      "placeholder": "📞",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "tech_05",
+      "nameKey": "char.tech_05.name",
+      "asset": "tech_05",
+      "placeholder": "📱",
+      "effectColor": "#42A5F5"
+    },
+    {
+      "id": "tech_06",
+      "nameKey": "char.tech_06.name",
+      "asset": "tech_06",
+      "placeholder": "⌚",
+      "effectColor": "#607D8B"
+    },
+    {
+      "id": "tech_07",
+      "nameKey": "char.tech_07.name",
+      "asset": "tech_07",
+      "placeholder": "💻",
+      "effectColor": "#B0BEC5"
+    },
+    {
+      "id": "tech_08",
+      "nameKey": "char.tech_08.name",
+      "asset": "tech_08",
+      "placeholder": "🖥️",
+      "effectColor": "#26C6DA"
+    },
+    {
+      "id": "tech_09",
+      "nameKey": "char.tech_09.name",
+      "asset": "tech_09",
+      "placeholder": "📡",
+      "effectColor": "#78909C"
+    },
+    {
+      "id": "tech_10",
+      "nameKey": "char.tech_10.name",
+      "asset": "tech_10",
+      "placeholder": "🛰️",
+      "effectColor": "#FFB300"
+    },
+    {
+      "id": "tech_11",
+      "nameKey": "char.tech_11.name",
+      "asset": "tech_11",
+      "placeholder": "🤖",
+      "effectColor": "#9E9E9E"
+    }
+  ],
+  "board": {
+    "background": "board_tech",
+    "cellStyle": "board_tech_cell",
+    "palette": {
+      "bg": "#E8F4EE",
+      "accent": "#2E9E6B"
+    }
+  },
+  "ambient": "ambient_tech",
+  "mergeEffect": "electric_pixels",
+  "music": "music_tech",
+  "sfxSet": "sfx_tech"
+}

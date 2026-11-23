@@ -1,0 +1,242 @@
+import SwiftUI
+
+/// Ana ekran: dünyalar kıvrımlı bir yol üzerinde, yukarıdan aşağı sırayla.
+/// Açık dünyaya dokununca oyun açılır; kilitliye dokununca nasıl açılacağı söylenir.
+struct WorldMapView: View {
+    let app: AppModel
+    @Binding var path: [String]
+    @State private var isShowingSettings = false
+    @State private var lockedHint: String?
+
+    /// Durakların dikey aralığı ve yolun sağa sola salınımı (genişliğe oranla).
+    private static let rowHeight: CGFloat = 168
+    private static let swayRatio: CGFloat = 0.22
+    private static let stopSize: CGFloat = 112
+    /// Dairenin altındaki ad ve yıldızların yaklaşık yüksekliği.
+    private static let labelHeight: CGFloat = 44
+
+    private var store: ProgressStore { app.store }
+    private var palette: WorldDefinition.Palette? { app.worlds.first?.board.palette }
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            Color(hex: palette?.bg ?? "#FFFFFF").ignoresSafeArea()
+
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 0) {
+                        header
+                        stops
+                    }
+                    .padding(.bottom, 40)
+                }
+                .onAppear {
+                    if let current = lastUnlockedID { proxy.scrollTo(current, anchor: .center) }
+                }
+            }
+
+            if let lockedHint {
+                Text(LocalizedStringKey(lockedHint))
+                    .font(.system(.subheadline, design: .rounded, weight: .semibold))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .background(.regularMaterial, in: Capsule())
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .task(id: lockedHint) {
+                        try? await Task.sleep(for: .seconds(app.config.celebration.announcementSec))
+                        self.lockedHint = nil
+                    }
+            }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: lockedHint)
+        .toolbar(.hidden, for: .navigationBar)
+        .sheet(isPresented: $isShowingSettings) {
+            SettingsView(settings: app.settings)
+                .presentationDetents([.medium])
+        }
+    }
+
+    private var lastUnlockedID: String? {
+        app.worlds.last { store.isUnlocked($0.id) }?.id
+    }
+
+    private var header: some View {
+        VStack(spacing: 10) {
+            Text("app.title")
+                .font(.system(size: 40, weight: .heavy, design: .rounded))
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .trailing) {
+                    Button {
+                        isShowingSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                            .font(.title2)
+                            .frame(width: 44, height: 44)
+                    }
+                    .tint(Color(hex: palette?.accent ?? "#888888"))
+                    .accessibilityLabel(Text("settings.title"))
+                }
+            HStack(spacing: 6) {
+                Image(systemName: store.goldenBoardEarned ? "crown.fill" : "star.fill")
+                    .foregroundStyle(.yellow)
+                Text(verbatim: "\(store.totalStars)/\(store.maxStars)")
+                    .monospacedDigit()
+            }
+            .font(.system(.title3, design: .rounded, weight: .bold))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(.background.opacity(0.7), in: Capsule())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("map.stars.a11y \(store.totalStars) \(store.maxStars)"))
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 8)
+    }
+
+    /// Her durak kendi satırında (kaydırma hedefi olabilsin diye), yatayda yol boyunca kaydırılır.
+    private var stops: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(app.worlds.enumerated()), id: \.element.id) { index, world in
+                WorldStop(
+                    world: world,
+                    stars: store.stars(in: world.id),
+                    maxStars: store.starsPerWorld,
+                    isUnlocked: store.isUnlocked(world.id),
+                    isNew: app.newlyUnlocked.contains(world.id),
+                    size: Self.stopSize
+                ) {
+                    if store.isUnlocked(world.id) {
+                        path.append(world.id)
+                    } else {
+                        lockedHint = "map.locked.hint"
+                    }
+                }
+                .frame(maxWidth: .infinity, minHeight: Self.rowHeight, maxHeight: Self.rowHeight)
+                .visualEffect { content, proxy in
+                    content.offset(x: Self.sway(index: index, width: proxy.size.width))
+                }
+                .id(world.id)
+            }
+        }
+        .background {
+            GeometryReader { geometry in
+                trail(width: geometry.size.width)
+            }
+        }
+    }
+
+    private static func sway(index: Int, width: CGFloat) -> CGFloat {
+        sin(CGFloat(index) * 1.15) * width * swayRatio
+    }
+
+    /// Durağın dairesinin merkezi (yol çizimi için). Daire satırın üst kısmında durur.
+    private func center(of index: Int, width: CGFloat) -> CGPoint {
+        CGPoint(
+            x: width / 2 + Self.sway(index: index, width: width),
+            y: Self.rowHeight * CGFloat(index) + (Self.rowHeight - Self.labelHeight) / 2
+        )
+    }
+
+    /// Durakları birleştiren kesik çizgili yol.
+    private func trail(width: CGFloat) -> some View {
+        Path { path in
+            guard !app.worlds.isEmpty else { return }
+            path.move(to: center(of: 0, width: width))
+            for index in 1..<app.worlds.count {
+                let from = center(of: index - 1, width: width)
+                let to = center(of: index, width: width)
+                let midY = (from.y + to.y) / 2
+                path.addCurve(to: to, control1: CGPoint(x: from.x, y: midY), control2: CGPoint(x: to.x, y: midY))
+            }
+        }
+        .stroke(
+            Color(hex: palette?.accent ?? "#888888").opacity(0.35),
+            style: StrokeStyle(lineWidth: 8, lineCap: .round, dash: [2, 16])
+        )
+        .accessibilityHidden(true)
+    }
+}
+
+/// Haritadaki bir dünya durağı.
+private struct WorldStop: View {
+    let world: WorldDefinition
+    let stars: Int
+    let maxStars: Int
+    let isUnlocked: Bool
+    let isNew: Bool
+    let size: CGFloat
+    let action: () -> Void
+    @State private var bounce = false
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                ZStack {
+                    Circle()
+                        .fill(Color(hex: world.board.palette.bg))
+                        .overlay(Circle().strokeBorder(Color(hex: world.board.palette.accent), lineWidth: 5))
+                        .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+                    if let crowned = world.characters.last {
+                        CharacterPortrait(character: crowned)
+                            .padding(size * 0.14)
+                            .grayscale(isUnlocked ? 0 : 1)
+                            .opacity(isUnlocked ? 1 : 0.35)
+                    }
+                    if !isUnlocked {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: size * 0.26, weight: .bold))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .frame(width: size, height: size)
+                .overlay(alignment: .topTrailing) {
+                    if isNew {
+                        Text("map.new")
+                            .font(.system(.caption, design: .rounded, weight: .heavy))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Color.pink, in: Capsule())
+                            .offset(x: 6, y: -4)
+                    }
+                }
+                .scaleEffect(bounce ? 1.08 : 1)
+
+                // Ad ve yıldızlar yolun üstünde okunaklı kalsın diye zeminli.
+                VStack(spacing: 2) {
+                    Text(LocalizedStringKey(world.nameKey))
+                        .font(.system(.subheadline, design: .rounded, weight: .bold))
+                        .foregroundStyle(isUnlocked ? .primary : .secondary)
+                    HStack(spacing: 2) {
+                        ForEach(0..<maxStars, id: \.self) { index in
+                            Image(systemName: index < stars ? "star.fill" : "star")
+                                .foregroundStyle(index < stars ? Color.yellow : Color.secondary.opacity(0.4))
+                        }
+                    }
+                    .font(.caption)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 4)
+                .background(.background.opacity(0.85), in: Capsule())
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText)
+        .accessibilityAddTraits(.isButton)
+        .onAppear {
+            guard isNew else { return }
+            withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { bounce = true }
+        }
+    }
+
+    private var accessibilityText: Text {
+        let name = Text(LocalizedStringKey(world.nameKey))
+        return isUnlocked
+            ? Text("map.world.a11y \(name) \(stars) \(maxStars)")
+            : Text("map.locked.a11y \(name)")
+    }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "sports",
+  "order": 13,
+  "nameKey": "world.sports.name",
+  "characters": [
+    {
+      "id": "sports_01",
+      "nameKey": "char.sports_01.name",
+      "asset": "sports_01",
+      "placeholder": "🏓",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "sports_02",
+      "nameKey": "char.sports_02.name",
+      "asset": "sports_02",
+      "placeholder": "⚾",
+      "effectColor": "#F5F5F5"
+    },
+    {
+      "id": "sports_03",
+      "nameKey": "char.sports_03.name",
+      "asset": "sports_03",
+      "placeholder": "🎾",
+      "effectColor": "#D4E157"
+    },
+    {
+      "id": "sports_04",
+      "nameKey": "char.sports_04.name",
+      "asset": "sports_04",
+      "placeholder": "🏐",
+      "effectColor": "#FFF59D"
+    },
+    {
+      "id": "sports_05",
+      "nameKey": "char.sports_05.name",
+      "asset": "sports_05",
+      "placeholder": "⚽",
+      "effectColor": "#FAFAFA"
+    },
+    {
+      "id": "sports_06",
+      "nameKey": "char.sports_06.name",
+      "asset": "sports_06",
+      "placeholder": "🏈",
+      "effectColor": "#8D5524"
+    },
+    {
+      "id": "sports_07",
+      "nameKey": "char.sports_07.name",
+      "asset": "sports_07",
+      "placeholder": "🏀",
+      "effectColor": "#FB8C00"
+    },
+    {
+      "id": "sports_08",
+      "nameKey": "char.sports_08.name",
+      "asset": "sports_08",
+      "placeholder": "🥉",
+      "effectColor": "#CD7F32"
+    },
+    {
+      "id": "sports_09",
+      "nameKey": "char.sports_09.name",
+      "asset": "sports_09",
+      "placeholder": "🥈",
+      "effectColor": "#C0C0C0"
+    },
+    {
+      "id": "sports_10",
+      "nameKey": "char.sports_10.name",
+      "asset": "sports_10",
+      "placeholder": "🥇",
+      "effectColor": "#FFD700"
+    },
+    {
+      "id": "sports_11",
+      "nameKey": "char.sports_11.name",
+      "asset": "sports_11",
+      "placeholder": "🏆",
+      "effectColor": "#FFC107"
+    }
+  ],
+  "board": {
+    "background": "board_sports",
+    "cellStyle": "board_sports_cell",
+    "palette": {
+      "bg": "#EAF6EA",
+      "accent": "#3E9B4F"
+    }
+  },
+  "ambient": "ambient_sports",
+  "mergeEffect": "confetti",
+  "music": "music_sports",
+  "sfxSet": "sfx_sports"
+}

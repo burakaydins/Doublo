@@ -1,0 +1,96 @@
+{
+  "id": "sweets",
+  "order": 8,
+  "nameKey": "world.sweets.name",
+  "characters": [
+    {
+      "id": "sweets_01",
+      "nameKey": "char.sweets_01.name",
+      "asset": "sweets_01",
+      "placeholder": "🍬",
+      "effectColor": "#FF6FA5"
+    },
+    {
+      "id": "sweets_02",
+      "nameKey": "char.sweets_02.name",
+      "asset": "sweets_02",
+      "placeholder": "🍭",
+      "effectColor": "#FF4F9A"
+    },
+    {
+      "id": "sweets_03",
+      "nameKey": "char.sweets_03.name",
+      "asset": "sweets_03",
+      "placeholder": "🍪",
+      "effectColor": "#C68B59"
+    },
+    {
+      "id": "sweets_04",
+      "nameKey": "char.sweets_04.name",
+      "asset": "sweets_04",
+      "placeholder": "🍩",
+      "effectColor": "#F48FB1"
+    },
+    {
+      "id": "sweets_05",
+      "nameKey": "char.sweets_05.name",
+      "asset": "sweets_05",
+      "placeholder": "🧁",
+      "effectColor": "#CE93D8"
+    },
+    {
+      "id": "sweets_06",
+      "nameKey": "char.sweets_06.name",
+      "asset": "sweets_06",
+      "placeholder": "🍮",
+      "effectColor": "#F7C35F"
+    },
+    {
+      "id": "sweets_07",
+      "nameKey": "char.sweets_07.name",
+      "asset": "sweets_07",
+      "placeholder": "🍦",
+      "effectColor": "#FFF3E0"
+    },
+    {
+      "id": "sweets_08",
+      "nameKey": "char.sweets_08.name",
+      "asset": "sweets_08",
+      "placeholder": "🍫",
+      "effectColor": "#6D4C41"
+    },
+    {
+      "id": "sweets_09",
+      "nameKey": "char.sweets_09.name",
+      "asset": "sweets_09",
+      "placeholder": "🥧",
+      "effectColor": "#D08B4C"
+    },
+    {
+      "id": "sweets_10",
+      "nameKey": "char.sweets_10.name",
+      "asset": "sweets_10",
+      "placeholder": "🍰",
+      "effectColor": "#F8BBD0"
+    },
+    {
+      "id": "sweets_11",
+      "nameKey": "char.sweets_11.name",
+      "asset": "sweets_11",
+      "placeholder": "🎂",
+      "effectColor": "#FFD1E0"
+    }
+  ],
+  "board": {
+    "background": "board_sweets",
+    "cellStyle": "board_sweets_cell",
+    "palette": {
+      "bg": "#FFF0F5",
+      "accent": "#E87AA4"
+    }
+  },
+  "ambient": "ambient_sweets",
+  "mergeEffect": "sprinkles",
+  "music": "music_sweets",
+  "sfxSet": "sfx_sweets"
+}

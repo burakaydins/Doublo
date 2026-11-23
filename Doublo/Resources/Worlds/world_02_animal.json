@@ -1,0 +1,96 @@
+{
+  "id": "animal",
+  "order": 2,
+  "nameKey": "world.animal.name",
+  "characters": [
+    {
+      "id": "animal_01",
+      "nameKey": "char.animal_01.name",
+      "asset": "animal_01",
+      "placeholder": "🐜",
+      "effectColor": "#5A3A2A"
+    },
+    {
+      "id": "animal_02",
+      "nameKey": "char.animal_02.name",
+      "asset": "animal_02",
+      "placeholder": "🐝",
+      "effectColor": "#F5C518"
+    },
+    {
+      "id": "animal_03",
+      "nameKey": "char.animal_03.name",
+      "asset": "animal_03",
+      "placeholder": "🐭",
+      "effectColor": "#B0A8A0"
+    },
+    {
+      "id": "animal_04",
+      "nameKey": "char.animal_04.name",
+      "asset": "animal_04",
+      "placeholder": "🐰",
+      "effectColor": "#F3D6E0"
+    },
+    {
+      "id": "animal_05",
+      "nameKey": "char.animal_05.name",
+      "asset": "animal_05",
+      "placeholder": "🐱",
+      "effectColor": "#F2A65A"
+    },
+    {
+      "id": "animal_06",
+      "nameKey": "char.animal_06.name",
+      "asset": "animal_06",
+      "placeholder": "🐶",
+      "effectColor": "#C98B4E"
+    },
+    {
+      "id": "animal_07",
+      "nameKey": "char.animal_07.name",
+      "asset": "animal_07",
+      "placeholder": "🐑",
+      "effectColor": "#F4F1EA"
+    },
+    {
+      "id": "animal_08",
+      "nameKey": "char.animal_08.name",
+      "asset": "animal_08",
+      "placeholder": "🐷",
+      "effectColor": "#F7A8B8"
+    },
+    {
+      "id": "animal_09",
+      "nameKey": "char.animal_09.name",
+      "asset": "animal_09",
+      "placeholder": "🐴",
+      "effectColor": "#8B5A2B"
+    },
+    {
+      "id": "animal_10",
+      "nameKey": "char.animal_10.name",
+      "asset": "animal_10",
+      "placeholder": "🐻",
+      "effectColor": "#7A4E2D"
+    },
+    {
+      "id": "animal_11",
+      "nameKey": "char.animal_11.name",
+      "asset": "animal_11",
+      "placeholder": "🐘",
+      "effectColor": "#9AA5B1"
+    }
+  ],
+  "board": {
+    "background": "board_animal",
+    "cellStyle": "board_animal_cell",
+    "palette": {
+      "bg": "#F1F8E6",
+      "accent": "#7FB24A"
+    }
+  },
+  "ambient": "ambient_animal",
+  "mergeEffect": "feathers_hearts",
+  "music": "music_animal",
+  "sfxSet": "sfx_animal"
+}

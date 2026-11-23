@@ -1,0 +1,96 @@
+{
+  "id": "music",
+  "order": 16,
+  "nameKey": "world.music.name",
+  "characters": [
+    {
+      "id": "music_01",
+      "nameKey": "char.music_01.name",
+      "asset": "music_01",
+      "placeholder": "🎵",
+      "effectColor": "#7E57C2"
+    },
+    {
+      "id": "music_02",
+      "nameKey": "char.music_02.name",
+      "asset": "music_02",
+      "placeholder": "🎶",
+      "effectColor": "#9575CD"
+    },
+    {
+      "id": "music_03",
+      "nameKey": "char.music_03.name",
+      "asset": "music_03",
+      "placeholder": "🥁",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "music_04",
+      "nameKey": "char.music_04.name",
+      "asset": "music_04",
+      "placeholder": "🎷",
+      "effectColor": "#FFC107"
+    },
+    {
+      "id": "music_05",
+      "nameKey": "char.music_05.name",
+      "asset": "music_05",
+      "placeholder": "🎺",
+      "effectColor": "#FFB300"
+    },
+    {
+      "id": "music_06",
+      "nameKey": "char.music_06.name",
+      "asset": "music_06",
+      "placeholder": "🎸",
+      "effectColor": "#D84315"
+    },
+    {
+      "id": "music_07",
+      "nameKey": "char.music_07.name",
+      "asset": "music_07",
+      "placeholder": "🎻",
+      "effectColor": "#8D5524"
+    },
+    {
+      "id": "music_08",
+      "nameKey": "char.music_08.name",
+      "asset": "music_08",
+      "placeholder": "🎹",
+      "effectColor": "#424242"
+    },
+    {
+      "id": "music_09",
+      "nameKey": "char.music_09.name",
+      "asset": "music_09",
+      "placeholder": "🪗",
+      "effectColor": "#E57373"
+    },
+    {
+      "id": "music_10",
+      "nameKey": "char.music_10.name",
+      "asset": "music_10",
+      "placeholder": "🎤",
+      "effectColor": "#90A4AE"
+    },
+    {
+      "id": "music_11",
+      "nameKey": "char.music_11.name",
+      "asset": "music_11",
+      "placeholder": "🎼",
+      "effectColor": "#5E35B1"
+    }
+  ],
+  "board": {
+    "background": "board_music",
+    "cellStyle": "board_music_cell",
+    "palette": {
+      "bg": "#F3EEFA",
+      "accent": "#7E57C2"
+    }
+  },
+  "ambient": "ambient_music",
+  "mergeEffect": "notes",
+  "music": "music_music",
+  "sfxSet": "sfx_music"
+}

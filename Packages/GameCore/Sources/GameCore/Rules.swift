@@ -11,6 +11,8 @@ public struct Rules: Equatable, Sendable {
     public let level2SpawnChance: Double
     public let maxLevel: Int
     public let starThresholds: [Int]
+    /// Bir dünyada bu kadar yıldız kazanılınca sıradaki dünya açılır.
+    public let unlockNextWorldAt: Int
     public let secondChanceRemoveCount: Int
 
     public init(
@@ -19,6 +21,7 @@ public struct Rules: Equatable, Sendable {
         level2SpawnChance: Double,
         maxLevel: Int,
         starThresholds: [Int],
+        unlockNextWorldAt: Int,
         secondChanceRemoveCount: Int
     ) throws {
         guard boardSize >= 2 else { throw RulesError.invalid("board.size") }
@@ -29,12 +32,16 @@ public struct Rules: Equatable, Sendable {
               starThresholds.allSatisfy({ (1...maxLevel).contains($0) }) else {
             throw RulesError.invalid("stars.thresholds")
         }
+        guard (1...max(starThresholds.count, 1)).contains(unlockNextWorldAt) else {
+            throw RulesError.invalid("stars.unlockNextWorldAt")
+        }
         guard secondChanceRemoveCount >= 1 else { throw RulesError.invalid("rewards.secondChanceRemovesSmallest") }
         self.boardSize = boardSize
         self.startTiles = startTiles
         self.level2SpawnChance = level2SpawnChance
         self.maxLevel = maxLevel
         self.starThresholds = starThresholds
+        self.unlockNextWorldAt = unlockNextWorldAt
         self.secondChanceRemoveCount = secondChanceRemoveCount
     }
 
@@ -47,6 +54,7 @@ public struct Rules: Equatable, Sendable {
             level2SpawnChance: file.spawn.level2Chance,
             maxLevel: file.levels.max,
             starThresholds: file.stars.thresholds,
+            unlockNextWorldAt: file.stars.unlockNextWorldAt,
             secondChanceRemoveCount: file.rewards.secondChanceRemovesSmallest
         )
     }
@@ -56,7 +64,7 @@ private struct ConfigFile: Decodable {
     struct BoardSection: Decodable { let size: Int; let startTiles: Int }
     struct SpawnSection: Decodable { let level2Chance: Double }
     struct LevelsSection: Decodable { let max: Int }
-    struct StarsSection: Decodable { let thresholds: [Int] }
+    struct StarsSection: Decodable { let thresholds: [Int]; let unlockNextWorldAt: Int }
     struct RewardsSection: Decodable { let secondChanceRemovesSmallest: Int }
 
     let board: BoardSection

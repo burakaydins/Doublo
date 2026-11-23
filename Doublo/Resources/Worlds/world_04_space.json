@@ -1,0 +1,96 @@
+{
+  "id": "space",
+  "order": 4,
+  "nameKey": "world.space.name",
+  "characters": [
+    {
+      "id": "space_01",
+      "nameKey": "char.space_01.name",
+      "asset": "space_01",
+      "placeholder": "✨",
+      "effectColor": "#FFF3B0"
+    },
+    {
+      "id": "space_02",
+      "nameKey": "char.space_02.name",
+      "asset": "space_02",
+      "placeholder": "🪨",
+      "effectColor": "#9E9E9E"
+    },
+    {
+      "id": "space_03",
+      "nameKey": "char.space_03.name",
+      "asset": "space_03",
+      "placeholder": "☄️",
+      "effectColor": "#FF8C42"
+    },
+    {
+      "id": "space_04",
+      "nameKey": "char.space_04.name",
+      "asset": "space_04",
+      "placeholder": "🌑",
+      "effectColor": "#5C5C6E"
+    },
+    {
+      "id": "space_05",
+      "nameKey": "char.space_05.name",
+      "asset": "space_05",
+      "placeholder": "🌘",
+      "effectColor": "#BDBDBD"
+    },
+    {
+      "id": "space_06",
+      "nameKey": "char.space_06.name",
+      "asset": "space_06",
+      "placeholder": "🌕",
+      "effectColor": "#F5E6A8"
+    },
+    {
+      "id": "space_07",
+      "nameKey": "char.space_07.name",
+      "asset": "space_07",
+      "placeholder": "🌍",
+      "effectColor": "#3FA7D6"
+    },
+    {
+      "id": "space_08",
+      "nameKey": "char.space_08.name",
+      "asset": "space_08",
+      "placeholder": "🪐",
+      "effectColor": "#E0B872"
+    },
+    {
+      "id": "space_09",
+      "nameKey": "char.space_09.name",
+      "asset": "space_09",
+      "placeholder": "☀️",
+      "effectColor": "#FFC93C"
+    },
+    {
+      "id": "space_10",
+      "nameKey": "char.space_10.name",
+      "asset": "space_10",
+      "placeholder": "🌠",
+      "effectColor": "#FFE38A"
+    },
+    {
+      "id": "space_11",
+      "nameKey": "char.space_11.name",
+      "asset": "space_11",
+      "placeholder": "🌌",
+      "effectColor": "#9D7BF0"
+    }
+  ],
+  "board": {
+    "background": "board_space",
+    "cellStyle": "board_space_cell",
+    "palette": {
+      "bg": "#211B3A",
+      "accent": "#8C6FE0"
+    }
+  },
+  "ambient": "ambient_space",
+  "mergeEffect": "stardust",
+  "music": "music_space",
+  "sfxSet": "sfx_space"
+}

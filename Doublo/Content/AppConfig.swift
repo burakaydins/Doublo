@@ -86,6 +86,8 @@ struct AppConfig: Sendable {
         let sparkleDurationSec: Double
         /// Kutlama bitmeden "Taç takıldı" penceresi açılmasın.
         let promptDelaySec: Double
+        /// Yeni dünya / altın tahta duyurusunun ekranda kalma süresi.
+        let announcementSec: Double
 
         var shakeStep: TimeInterval { shakeStepMs / 1000 }
     }

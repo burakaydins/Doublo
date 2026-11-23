@@ -1,0 +1,96 @@
+{
+  "id": "stoneage",
+  "order": 6,
+  "nameKey": "world.stoneage.name",
+  "characters": [
+    {
+      "id": "stoneage_01",
+      "nameKey": "char.stoneage_01.name",
+      "asset": "stoneage_01",
+      "placeholder": "🪨",
+      "effectColor": "#9E9E9E"
+    },
+    {
+      "id": "stoneage_02",
+      "nameKey": "char.stoneage_02.name",
+      "asset": "stoneage_02",
+      "placeholder": "🦴",
+      "effectColor": "#F1EBDD"
+    },
+    {
+      "id": "stoneage_03",
+      "nameKey": "char.stoneage_03.name",
+      "asset": "stoneage_03",
+      "placeholder": "🔥",
+      "effectColor": "#FF7A1A"
+    },
+    {
+      "id": "stoneage_04",
+      "nameKey": "char.stoneage_04.name",
+      "asset": "stoneage_04",
+      "placeholder": "🍖",
+      "effectColor": "#C1553B"
+    },
+    {
+      "id": "stoneage_05",
+      "nameKey": "char.stoneage_05.name",
+      "asset": "stoneage_05",
+      "placeholder": "🪓",
+      "effectColor": "#8D6E63"
+    },
+    {
+      "id": "stoneage_06",
+      "nameKey": "char.stoneage_06.name",
+      "asset": "stoneage_06",
+      "placeholder": "🛖",
+      "effectColor": "#A1887F"
+    },
+    {
+      "id": "stoneage_07",
+      "nameKey": "char.stoneage_07.name",
+      "asset": "stoneage_07",
+      "placeholder": "🦣",
+      "effectColor": "#8B5E3C"
+    },
+    {
+      "id": "stoneage_08",
+      "nameKey": "char.stoneage_08.name",
+      "asset": "stoneage_08",
+      "placeholder": "🦕",
+      "effectColor": "#6DAF6B"
+    },
+    {
+      "id": "stoneage_09",
+      "nameKey": "char.stoneage_09.name",
+      "asset": "stoneage_09",
+      "placeholder": "🦖",
+      "effectColor": "#4C9A5A"
+    },
+    {
+      "id": "stoneage_10",
+      "nameKey": "char.stoneage_10.name",
+      "asset": "stoneage_10",
+      "placeholder": "🌋",
+      "effectColor": "#E2582B"
+    },
+    {
+      "id": "stoneage_11",
+      "nameKey": "char.stoneage_11.name",
+      "asset": "stoneage_11",
+      "placeholder": "☄️",
+      "effectColor": "#FF8C42"
+    }
+  ],
+  "board": {
+    "background": "board_stoneage",
+    "cellStyle": "board_stoneage_cell",
+    "palette": {
+      "bg": "#EFE7DC",
+      "accent": "#8A7560"
+    }
+  },
+  "ambient": "ambient_stoneage",
+  "mergeEffect": "spark_dust",
+  "music": "music_stoneage",
+  "sfxSet": "sfx_stoneage"
+}

@@ -18,4 +18,12 @@ extension Color {
     init(hex: String) {
         self.init(uiColor: UIColor(hex: hex))
     }
+
+    /// Koyu arka planlarda (uzay, cadılar) yazılar açık renk olsun diye.
+    static func isDark(hex: String) -> Bool {
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        UIColor(hex: hex).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        let luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+        return luminance < 0.5
+    }
 }

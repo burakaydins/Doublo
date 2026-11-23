@@ -14,7 +14,9 @@ struct AmbientBackground: View {
             Color(hex: world.board.palette.bg)
             if !reduceMotion {
                 switch world.ambient {
-                default: FallingLeavesView(config: config)
+                case "ambient_fruit": FallingLeavesView(config: config)
+                // Diğer dünyaların ortam animasyonları M5'te gelecek.
+                default: EmptyView()
                 }
             }
         }

@@ -1,0 +1,96 @@
+{
+  "id": "birds",
+  "order": 11,
+  "nameKey": "world.birds.name",
+  "characters": [
+    {
+      "id": "birds_01",
+      "nameKey": "char.birds_01.name",
+      "asset": "birds_01",
+      "placeholder": "🥚",
+      "effectColor": "#F5EBDD"
+    },
+    {
+      "id": "birds_02",
+      "nameKey": "char.birds_02.name",
+      "asset": "birds_02",
+      "placeholder": "🐣",
+      "effectColor": "#FFE082"
+    },
+    {
+      "id": "birds_03",
+      "nameKey": "char.birds_03.name",
+      "asset": "birds_03",
+      "placeholder": "🐤",
+      "effectColor": "#FFD54F"
+    },
+    {
+      "id": "birds_04",
+      "nameKey": "char.birds_04.name",
+      "asset": "birds_04",
+      "placeholder": "🐥",
+      "effectColor": "#FFCA28"
+    },
+    {
+      "id": "birds_05",
+      "nameKey": "char.birds_05.name",
+      "asset": "birds_05",
+      "placeholder": "🐦",
+      "effectColor": "#64B5F6"
+    },
+    {
+      "id": "birds_06",
+      "nameKey": "char.birds_06.name",
+      "asset": "birds_06",
+      "placeholder": "🐧",
+      "effectColor": "#37474F"
+    },
+    {
+      "id": "birds_07",
+      "nameKey": "char.birds_07.name",
+      "asset": "birds_07",
+      "placeholder": "🦜",
+      "effectColor": "#43A047"
+    },
+    {
+      "id": "birds_08",
+      "nameKey": "char.birds_08.name",
+      "asset": "birds_08",
+      "placeholder": "🦆",
+      "effectColor": "#6D8B3A"
+    },
+    {
+      "id": "birds_09",
+      "nameKey": "char.birds_09.name",
+      "asset": "birds_09",
+      "placeholder": "🦢",
+      "effectColor": "#FAFAFA"
+    },
+    {
+      "id": "birds_10",
+      "nameKey": "char.birds_10.name",
+      "asset": "birds_10",
+      "placeholder": "🦩",
+      "effectColor": "#F48FB1"
+    },
+    {
+      "id": "birds_11",
+      "nameKey": "char.birds_11.name",
+      "asset": "birds_11",
+      "placeholder": "🦅",
+      "effectColor": "#8D6E63"
+    }
+  ],
+  "board": {
+    "background": "board_birds",
+    "cellStyle": "board_birds_cell",
+    "palette": {
+      "bg": "#EAF4FC",
+      "accent": "#5B9BD5"
+    }
+  },
+  "ambient": "ambient_birds",
+  "mergeEffect": "feathers",
+  "music": "music_birds",
+  "sfxSet": "sfx_birds"
+}

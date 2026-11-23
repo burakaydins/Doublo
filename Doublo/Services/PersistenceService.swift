@@ -1,10 +1,19 @@
 import Foundation
 import GameCore
 
-/// Kalıcı oyuncu verisi. M2: devam eden oyunlar ve en iyi skorlar. Yıldızlar ve dünya ilerlemesi M4'te eklenecek.
+/// Kalıcı oyuncu verisi: devam eden oyunlar ve ilerleme (yıldızlar, en iyi skorlar, altın tahta).
 struct SaveData: Codable, Sendable {
     var currentGames: [String: GameState] = [:]
-    var bestScores: [String: Int] = [:]
+    /// M4'ten önce `nil`: açılışta `legacyBestScores` ve oyunlardan çıkarılır.
+    var progress: PlayerProgress?
+    /// M2/M3 kayıtlarındaki en iyi skorlar. Sadece eski kayıtları okumak için; yeni kayıtta yazılmaz.
+    var legacyBestScores: [String: Int]?
+
+    private enum CodingKeys: String, CodingKey {
+        case currentGames
+        case progress
+        case legacyBestScores = "bestScores"
+    }
 }
 
 protocol PersistenceService: Sendable {

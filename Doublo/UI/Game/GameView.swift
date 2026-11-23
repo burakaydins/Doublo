@@ -1,10 +1,33 @@
 import SpriteKit
 import SwiftUI
 
+/// Haritadan açılan oyun ekranı: denetleyiciyi bir kez kurar.
+struct GameScreen: View {
+    let world: WorldDefinition
+    let app: AppModel
+    @State private var controller: GameController?
+
+    var body: some View {
+        ZStack {
+            Color(hex: world.board.palette.bg).ignoresSafeArea()
+            if let controller {
+                GameView(controller: controller, app: app)
+            }
+        }
+        .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            if controller == nil { controller = app.makeController(for: world) }
+        }
+    }
+}
+
 /// Oyun ekranı: üstte skor alanı, ortada SpriteKit tahtası, oyun sonu ve "Devam et" pencereleri.
 struct GameView: View {
-    @State private var controller: GameController
-    @State private var scene: GameScene
+    let controller: GameController
+    let app: AppModel
+    /// Sahne bir kez kurulur (görünüm her yeniden çizildiğinde yeni sahne oluşmasın).
+    @State private var scene: GameScene?
+    @Environment(\.dismiss) private var dismiss
     @State private var isConfirmingNewGame = false
     @State private var isShowingSettings = false
 
@@ -18,11 +41,6 @@ struct GameView: View {
         return []
     }
 
-    init(controller: GameController) {
-        _controller = State(initialValue: controller)
-        _scene = State(initialValue: GameScene(controller: controller))
-    }
-
     var body: some View {
         ZStack {
             // Ortam animasyonu tahtanın arkasında kalır (belge 6.1).
@@ -30,15 +48,29 @@ struct GameView: View {
 
             VStack(spacing: 20) {
                 header
-                SpriteView(scene: scene, debugOptions: Self.sceneDebugOptions)
-                    .aspectRatio(1, contentMode: .fit)
-                    .frame(maxWidth: Self.maxBoardWidth)
-                    .accessibilityLabel(Text("game.board.a11y"))
+                Group {
+                    if let scene {
+                        SpriteView(scene: scene, debugOptions: Self.sceneDebugOptions)
+                    } else {
+                        Color.clear
+                    }
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: Self.maxBoardWidth)
+                .accessibilityLabel(Text("game.board.a11y"))
                 controls
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
+
+            if let announcement = app.announcements.first {
+                AnnouncementBanner(announcement: announcement, app: app)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .id(announcement.id)
+            }
 
             if controller.isGameOver {
                 GameOverView(
@@ -57,6 +89,11 @@ struct GameView: View {
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
             }
         }
+        .environment(\.colorScheme, Color.isDark(hex: controller.world.board.palette.bg) ? .dark : .light)
+        .onAppear {
+            if scene == nil { scene = GameScene(controller: controller) }
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: app.announcements.first)
         .animation(.spring(response: 0.4, dampingFraction: 0.75), value: controller.isGameOver)
         .animation(.spring(response: 0.4, dampingFraction: 0.75), value: controller.isShowingWinPrompt)
         .confirmationDialog(Text("game.newGame.confirm"), isPresented: $isConfirmingNewGame, titleVisibility: .visible) {
@@ -73,6 +110,17 @@ struct GameView: View {
             Text(LocalizedStringKey(controller.world.nameKey))
                 .font(.system(.title, design: .rounded, weight: .bold))
                 .frame(maxWidth: .infinity)
+                .overlay(alignment: .leading) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "chevron.backward")
+                            .font(.title2.weight(.bold))
+                            .frame(width: 44, height: 44)
+                    }
+                    .tint(Color(hex: controller.world.board.palette.accent))
+                    .accessibilityLabel(Text("game.back.a11y"))
+                }
                 .overlay(alignment: .trailing) {
                     Button {
                         isShowingSettings = true

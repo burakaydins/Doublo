@@ -1,0 +1,96 @@
+{
+  "id": "winter",
+  "order": 18,
+  "nameKey": "world.winter.name",
+  "characters": [
+    {
+      "id": "winter_01",
+      "nameKey": "char.winter_01.name",
+      "asset": "winter_01",
+      "placeholder": "❄️",
+      "effectColor": "#B3E5FC"
+    },
+    {
+      "id": "winter_02",
+      "nameKey": "char.winter_02.name",
+      "asset": "winter_02",
+      "placeholder": "⛄",
+      "effectColor": "#E1F5FE"
+    },
+    {
+      "id": "winter_03",
+      "nameKey": "char.winter_03.name",
+      "asset": "winter_03",
+      "placeholder": "☃️",
+      "effectColor": "#F5F5F5"
+    },
+    {
+      "id": "winter_04",
+      "nameKey": "char.winter_04.name",
+      "asset": "winter_04",
+      "placeholder": "🧤",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "winter_05",
+      "nameKey": "char.winter_05.name",
+      "asset": "winter_05",
+      "placeholder": "🧣",
+      "effectColor": "#43A047"
+    },
+    {
+      "id": "winter_06",
+      "nameKey": "char.winter_06.name",
+      "asset": "winter_06",
+      "placeholder": "🎿",
+      "effectColor": "#1E88E5"
+    },
+    {
+      "id": "winter_07",
+      "nameKey": "char.winter_07.name",
+      "asset": "winter_07",
+      "placeholder": "⛸️",
+      "effectColor": "#B0BEC5"
+    },
+    {
+      "id": "winter_08",
+      "nameKey": "char.winter_08.name",
+      "asset": "winter_08",
+      "placeholder": "🛷",
+      "effectColor": "#8D6E63"
+    },
+    {
+      "id": "winter_09",
+      "nameKey": "char.winter_09.name",
+      "asset": "winter_09",
+      "placeholder": "🎄",
+      "effectColor": "#2E7D32"
+    },
+    {
+      "id": "winter_10",
+      "nameKey": "char.winter_10.name",
+      "asset": "winter_10",
+      "placeholder": "🎁",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "winter_11",
+      "nameKey": "char.winter_11.name",
+      "asset": "winter_11",
+      "placeholder": "🎅",
+      "effectColor": "#D32F2F"
+    }
+  ],
+  "board": {
+    "background": "board_winter",
+    "cellStyle": "board_winter_cell",
+    "palette": {
+      "bg": "#EAF4FB",
+      "accent": "#5AA0D8"
+    }
+  },
+  "ambient": "ambient_winter",
+  "mergeEffect": "snowflakes",
+  "music": "music_winter",
+  "sfxSet": "sfx_winter"
+}

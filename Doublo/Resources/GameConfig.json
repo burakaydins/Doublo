@@ -111,7 +111,8 @@
     ],
     "sparkleCount": 10,
     "sparkleDurationSec": 1.2,
-    "promptDelaySec": 1.6
+    "promptDelaySec": 1.6,
+    "announcementSec": 3.0
   },
   "haptics": {
     "swipe": {

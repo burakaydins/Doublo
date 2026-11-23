@@ -1,0 +1,96 @@
+{
+  "id": "sea",
+  "order": 3,
+  "nameKey": "world.sea.name",
+  "characters": [
+    {
+      "id": "sea_01",
+      "nameKey": "char.sea_01.name",
+      "asset": "sea_01",
+      "placeholder": "🦐",
+      "effectColor": "#FF8A65"
+    },
+    {
+      "id": "sea_02",
+      "nameKey": "char.sea_02.name",
+      "asset": "sea_02",
+      "placeholder": "🦀",
+      "effectColor": "#E5533D"
+    },
+    {
+      "id": "sea_03",
+      "nameKey": "char.sea_03.name",
+      "asset": "sea_03",
+      "placeholder": "🐚",
+      "effectColor": "#F8D7C4"
+    },
+    {
+      "id": "sea_04",
+      "nameKey": "char.sea_04.name",
+      "asset": "sea_04",
+      "placeholder": "🐠",
+      "effectColor": "#FFB627"
+    },
+    {
+      "id": "sea_05",
+      "nameKey": "char.sea_05.name",
+      "asset": "sea_05",
+      "placeholder": "🐟",
+      "effectColor": "#4FA3E0"
+    },
+    {
+      "id": "sea_06",
+      "nameKey": "char.sea_06.name",
+      "asset": "sea_06",
+      "placeholder": "🐡",
+      "effectColor": "#F2C14E"
+    },
+    {
+      "id": "sea_07",
+      "nameKey": "char.sea_07.name",
+      "asset": "sea_07",
+      "placeholder": "🐙",
+      "effectColor": "#C46BAE"
+    },
+    {
+      "id": "sea_08",
+      "nameKey": "char.sea_08.name",
+      "asset": "sea_08",
+      "placeholder": "🦭",
+      "effectColor": "#8C8C8C"
+    },
+    {
+      "id": "sea_09",
+      "nameKey": "char.sea_09.name",
+      "asset": "sea_09",
+      "placeholder": "🦈",
+      "effectColor": "#7F9BB0"
+    },
+    {
+      "id": "sea_10",
+      "nameKey": "char.sea_10.name",
+      "asset": "sea_10",
+      "placeholder": "🐬",
+      "effectColor": "#5DB7E8"
+    },
+    {
+      "id": "sea_11",
+      "nameKey": "char.sea_11.name",
+      "asset": "sea_11",
+      "placeholder": "🐋",
+      "effectColor": "#3C6FB6"
+    }
+  ],
+  "board": {
+    "background": "board_sea",
+    "cellStyle": "board_sea_cell",
+    "palette": {
+      "bg": "#E8F6FB",
+      "accent": "#3E9CC4"
+    }
+  },
+  "ambient": "ambient_sea",
+  "mergeEffect": "splash_bubbles",
+  "music": "music_sea",
+  "sfxSet": "sfx_sea"
+}

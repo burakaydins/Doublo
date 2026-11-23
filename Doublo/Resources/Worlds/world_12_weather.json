@@ -1,0 +1,96 @@
+{
+  "id": "weather",
+  "order": 12,
+  "nameKey": "world.weather.name",
+  "characters": [
+    {
+      "id": "weather_01",
+      "nameKey": "char.weather_01.name",
+      "asset": "weather_01",
+      "placeholder": "💧",
+      "effectColor": "#4FC3F7"
+    },
+    {
+      "id": "weather_02",
+      "nameKey": "char.weather_02.name",
+      "asset": "weather_02",
+      "placeholder": "🌧️",
+      "effectColor": "#78909C"
+    },
+    {
+      "id": "weather_03",
+      "nameKey": "char.weather_03.name",
+      "asset": "weather_03",
+      "placeholder": "☁️",
+      "effectColor": "#ECEFF1"
+    },
+    {
+      "id": "weather_04",
+      "nameKey": "char.weather_04.name",
+      "asset": "weather_04",
+      "placeholder": "⛅",
+      "effectColor": "#B0BEC5"
+    },
+    {
+      "id": "weather_05",
+      "nameKey": "char.weather_05.name",
+      "asset": "weather_05",
+      "placeholder": "🌤️",
+      "effectColor": "#FFD54F"
+    },
+    {
+      "id": "weather_06",
+      "nameKey": "char.weather_06.name",
+      "asset": "weather_06",
+      "placeholder": "☀️",
+      "effectColor": "#FFC107"
+    },
+    {
+      "id": "weather_07",
+      "nameKey": "char.weather_07.name",
+      "asset": "weather_07",
+      "placeholder": "🌈",
+      "effectColor": "#BA68C8"
+    },
+    {
+      "id": "weather_08",
+      "nameKey": "char.weather_08.name",
+      "asset": "weather_08",
+      "placeholder": "🌩️",
+      "effectColor": "#FFEB3B"
+    },
+    {
+      "id": "weather_09",
+      "nameKey": "char.weather_09.name",
+      "asset": "weather_09",
+      "placeholder": "⛈️",
+      "effectColor": "#607D8B"
+    },
+    {
+      "id": "weather_10",
+      "nameKey": "char.weather_10.name",
+      "asset": "weather_10",
+      "placeholder": "🌪️",
+      "effectColor": "#9E9E9E"
+    },
+    {
+      "id": "weather_11",
+      "nameKey": "char.weather_11.name",
+      "asset": "weather_11",
+      "placeholder": "🌀",
+      "effectColor": "#4FA3E0"
+    }
+  ],
+  "board": {
+    "background": "board_weather",
+    "cellStyle": "board_weather_cell",
+    "palette": {
+      "bg": "#FDF0E6",
+      "accent": "#E8875A"
+    }
+  },
+  "ambient": "ambient_weather",
+  "mergeEffect": "rain_lightning",
+  "music": "music_weather",
+  "sfxSet": "sfx_weather"
+}

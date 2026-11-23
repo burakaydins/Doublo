@@ -26,37 +26,30 @@ final class GameController {
     @ObservationIgnored var onEvent: ((BoardEvent) -> Void)?
 
     let settings: SettingsStore
+    @ObservationIgnored private let app: AppModel
     @ObservationIgnored private let haptics: HapticsService
     @ObservationIgnored private let audio: AudioService
     /// Son seviyeye ulaşıldı; kutlama bitince "Taç takıldı" penceresi açılacak.
     @ObservationIgnored private var winPending = false
 
     @ObservationIgnored private var queue: MoveQueue
-    @ObservationIgnored private let persistence: PersistenceService
-    @ObservationIgnored private var saveData: SaveData
+    @ObservationIgnored private let store: ProgressStore
 
     private var rules: Rules { config.rules }
 
-    init(
-        world: WorldDefinition,
-        config: AppConfig,
-        persistence: PersistenceService,
-        settings: SettingsStore,
-        haptics: HapticsService,
-        audio: AudioService
-    ) {
+    init(world: WorldDefinition, app: AppModel) {
         self.world = world
-        self.config = config
-        self.persistence = persistence
-        self.settings = settings
-        self.haptics = haptics
-        self.audio = audio
+        self.app = app
+        self.config = app.config
+        self.store = app.store
+        self.settings = app.settings
+        self.haptics = app.haptics
+        self.audio = app.audio
         self.queue = MoveQueue(capacity: config.input.queuedSwipesMax)
-        let saved = persistence.load()
-        self.saveData = saved
-        self.state = saved.currentGames[world.id] ?? GameState.new(seed: .random(in: .min ... .max), rules: config.rules)
-        self.bestScore = saved.bestScores[world.id] ?? 0
-        self.isGameOver = state.isOver(rules: config.rules)
+        self.state = app.store.game(for: world.id)
+            ?? GameState.new(seed: .random(in: .min ... .max), rules: app.config.rules)
+        self.bestScore = app.store.bestScore(in: world.id)
+        self.isGameOver = state.isOver(rules: app.config.rules)
     }
 
     var stars: Int { state.stars(rules: rules) }
@@ -159,8 +152,7 @@ final class GameController {
     }
 
     private func persist() {
-        saveData.currentGames[world.id] = state
-        saveData.bestScores[world.id] = bestScore
-        persistence.save(saveData)
+        let update = store.save(state, for: world.id)
+        app.announce(update)
     }
 }

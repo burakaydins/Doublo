@@ -1,0 +1,96 @@
+{
+  "id": "transport",
+  "order": 7,
+  "nameKey": "world.transport.name",
+  "characters": [
+    {
+      "id": "transport_01",
+      "nameKey": "char.transport_01.name",
+      "asset": "transport_01",
+      "placeholder": "🛴",
+      "effectColor": "#3FA7D6"
+    },
+    {
+      "id": "transport_02",
+      "nameKey": "char.transport_02.name",
+      "asset": "transport_02",
+      "placeholder": "🚲",
+      "effectColor": "#E5533D"
+    },
+    {
+      "id": "transport_03",
+      "nameKey": "char.transport_03.name",
+      "asset": "transport_03",
+      "placeholder": "🛵",
+      "effectColor": "#7BC67E"
+    },
+    {
+      "id": "transport_04",
+      "nameKey": "char.transport_04.name",
+      "asset": "transport_04",
+      "placeholder": "🏍️",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "transport_05",
+      "nameKey": "char.transport_05.name",
+      "asset": "transport_05",
+      "placeholder": "🚗",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "transport_06",
+      "nameKey": "char.transport_06.name",
+      "asset": "transport_06",
+      "placeholder": "🚙",
+      "effectColor": "#1E88E5"
+    },
+    {
+      "id": "transport_07",
+      "nameKey": "char.transport_07.name",
+      "asset": "transport_07",
+      "placeholder": "🚌",
+      "effectColor": "#FBC02D"
+    },
+    {
+      "id": "transport_08",
+      "nameKey": "char.transport_08.name",
+      "asset": "transport_08",
+      "placeholder": "🚚",
+      "effectColor": "#FB8C00"
+    },
+    {
+      "id": "transport_09",
+      "nameKey": "char.transport_09.name",
+      "asset": "transport_09",
+      "placeholder": "🚂",
+      "effectColor": "#6D4C41"
+    },
+    {
+      "id": "transport_10",
+      "nameKey": "char.transport_10.name",
+      "asset": "transport_10",
+      "placeholder": "✈️",
+      "effectColor": "#90A4AE"
+    },
+    {
+      "id": "transport_11",
+      "nameKey": "char.transport_11.name",
+      "asset": "transport_11",
+      "placeholder": "🚀",
+      "effectColor": "#ECEFF1"
+    }
+  ],
+  "board": {
+    "background": "board_transport",
+    "cellStyle": "board_transport_cell",
+    "palette": {
+      "bg": "#EDEFF2",
+      "accent": "#5D6B7A"
+    }
+  },
+  "ambient": "ambient_transport",
+  "mergeEffect": "exhaust_speed",
+  "music": "music_transport",
+  "sfxSet": "sfx_transport"
+}

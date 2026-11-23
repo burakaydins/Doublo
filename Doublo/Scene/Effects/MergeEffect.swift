@@ -12,7 +12,9 @@ protocol MergeEffect {
 enum MergeEffects {
     static func make(id: String, config: AppConfig.MergeEffect) -> MergeEffect {
         switch id {
-        default: JuiceDropsEffect(config: config)
+        case "juice": JuiceDropsEffect(config: config, dropShaped: true)
+        // Diğer dünyaların kendi efektleri M5'te gelecek; o zamana kadar karakter renginde yuvarlak parçacıklar.
+        default: JuiceDropsEffect(config: config, dropShaped: false)
         }
     }
 }
@@ -20,6 +22,8 @@ enum MergeEffects {
 /// Meyve dünyası: meyve suyu damlaları dışa sıçrar, hafifçe düşer ve kaybolur.
 struct JuiceDropsEffect: MergeEffect {
     let config: AppConfig.MergeEffect
+    /// Damla biçimi (meyve suyu) ya da yuvarlak parçacık.
+    let dropShaped: Bool
 
     func play(in layer: SKNode, at point: CGPoint, level: Int, color: UIColor, cellSize: CGFloat) {
         let step = max(level - 2, 0)
@@ -34,7 +38,7 @@ struct JuiceDropsEffect: MergeEffect {
             let isHighlight = config.highlightEvery > 0 && index % config.highlightEvery == 0
             let size = CGFloat.random(in: minSize...max(minSize, maxSize))
             let drop = SKSpriteNode.tinted(
-                isHighlight ? EffectTextures.dot : EffectTextures.drop,
+                isHighlight || !dropShaped ? EffectTextures.dot : EffectTextures.drop,
                 color: isHighlight ? .white : color,
                 size: isHighlight ? size * 0.7 : size
             )

@@ -1,0 +1,96 @@
+{
+  "id": "fastfood",
+  "order": 9,
+  "nameKey": "world.fastfood.name",
+  "characters": [
+    {
+      "id": "fastfood_01",
+      "nameKey": "char.fastfood_01.name",
+      "asset": "fastfood_01",
+      "placeholder": "🍟",
+      "effectColor": "#FFC93C"
+    },
+    {
+      "id": "fastfood_02",
+      "nameKey": "char.fastfood_02.name",
+      "asset": "fastfood_02",
+      "placeholder": "🌭",
+      "effectColor": "#E57373"
+    },
+    {
+      "id": "fastfood_03",
+      "nameKey": "char.fastfood_03.name",
+      "asset": "fastfood_03",
+      "placeholder": "🥪",
+      "effectColor": "#F2D49B"
+    },
+    {
+      "id": "fastfood_04",
+      "nameKey": "char.fastfood_04.name",
+      "asset": "fastfood_04",
+      "placeholder": "🌮",
+      "effectColor": "#F6B93B"
+    },
+    {
+      "id": "fastfood_05",
+      "nameKey": "char.fastfood_05.name",
+      "asset": "fastfood_05",
+      "placeholder": "🌯",
+      "effectColor": "#E8C27A"
+    },
+    {
+      "id": "fastfood_06",
+      "nameKey": "char.fastfood_06.name",
+      "asset": "fastfood_06",
+      "placeholder": "🍔",
+      "effectColor": "#B5651D"
+    },
+    {
+      "id": "fastfood_07",
+      "nameKey": "char.fastfood_07.name",
+      "asset": "fastfood_07",
+      "placeholder": "🍕",
+      "effectColor": "#F4A261"
+    },
+    {
+      "id": "fastfood_08",
+      "nameKey": "char.fastfood_08.name",
+      "asset": "fastfood_08",
+      "placeholder": "🥗",
+      "effectColor": "#7CB342"
+    },
+    {
+      "id": "fastfood_09",
+      "nameKey": "char.fastfood_09.name",
+      "asset": "fastfood_09",
+      "placeholder": "🍝",
+      "effectColor": "#E9A84C"
+    },
+    {
+      "id": "fastfood_10",
+      "nameKey": "char.fastfood_10.name",
+      "asset": "fastfood_10",
+      "placeholder": "🍱",
+      "effectColor": "#E53935"
+    },
+    {
+      "id": "fastfood_11",
+      "nameKey": "char.fastfood_11.name",
+      "asset": "fastfood_11",
+      "placeholder": "🍣",
+      "effectColor": "#FF8A65"
+    }
+  ],
+  "board": {
+    "background": "board_fastfood",
+    "cellStyle": "board_fastfood_cell",
+    "palette": {
+      "bg": "#FFF6E5",
+      "accent": "#D9534F"
+    }
+  },
+  "ambient": "ambient_fastfood",
+  "mergeEffect": "sesame_sauce",
+  "music": "music_fastfood",
+  "sfxSet": "sfx_fastfood"
+}
