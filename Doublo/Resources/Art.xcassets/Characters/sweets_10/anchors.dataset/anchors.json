@@ -1,0 +1,20 @@
+{
+  "canvas": 256,
+  "eyes": {
+    "pivot": [
+      110.0,
+      160.0
+    ]
+  },
+  "extras": [
+    {
+      "name": "extra_leaf1",
+      "kind": "leaf",
+      "pivot": [
+        150.0,
+        84.0
+      ],
+      "z": "front"
+    }
+  ]
+}

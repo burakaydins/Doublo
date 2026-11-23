@@ -132,7 +132,8 @@
       1.4
     ],
     "laneDashPt": 28,
-    "laneFlowSec": 1.2
+    "laneFlowSec": 1.2,
+    "pinwheelPeriodSec": 60
   },
   "mergeEffect": {
     "baseDrops": 8,

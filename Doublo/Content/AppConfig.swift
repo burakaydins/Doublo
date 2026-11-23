@@ -90,6 +90,8 @@ struct AppConfig: Sendable {
         /// Ulaşım: şerit çizgisinin kesik uzunluğu ve bir kesiğin akma süresi.
         let laneDashPt: Double
         let laneFlowSec: Double
+        /// Tatlılar: köşedeki şeker çizgili disklerin bir tur dönme süresi.
+        let pinwheelPeriodSec: Double
     }
 
     /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.

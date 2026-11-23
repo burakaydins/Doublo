@@ -136,6 +136,39 @@ def transport():
     return frame(''.join(parts), '#3b4049')
 
 
+def sweets():
+    """Pembe şeker çizgileri: çapraz pastel şeritler."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#f8c6d8"/>']
+    for i, x in enumerate(range(-SIDE, SIDE * 2, 40)):
+        col = ['#ffffff', '#fbd3e2', '#ffe8c9', '#fbd3e2'][i % 4]
+        parts.append(f'<path d="M{x} 0 L{x + 20} 0 L{x + 20 - SIDE} {SIDE} L{x - SIDE} {SIDE}Z" fill="{col}" opacity=".7"/>')
+    return frame(''.join(parts), '#e87aa4')
+
+
+def fastfood():
+    """Kareli piknik örtüsü: kırmızı-beyaz kareler, yarı saydam şeritler."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#fff4ea"/>']
+    step = 50
+    parts += [f'<rect x="{x}" y="0" width="{step / 2:.0f}" height="{SIDE}" fill="#e0574f" opacity=".45"/>' for x in range(0, SIDE, step)]
+    parts += [f'<rect x="0" y="{y}" width="{SIDE}" height="{step / 2:.0f}" fill="#e0574f" opacity=".45"/>' for y in range(0, SIDE, step)]
+    return frame(''.join(parts), '#c2453d')
+
+
+def plants():
+    """Bahçe toprağı: koyu toprak, dağınık küçük yapraklar ve çakıllar."""
+    rnd = random.Random(9)
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6b48"/><stop offset="1" stop-color="#7d5338"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>']
+    for _ in range(40):
+        x, y = rnd.uniform(0, SIDE), rnd.uniform(0, SIDE)
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(2, 4):.1f}" fill="#b98a62" opacity=".6"/>')
+    for _ in range(18):
+        x, y, r = rnd.uniform(10, SIDE - 10), rnd.uniform(10, SIDE - 10), rnd.uniform(0, 360)
+        col = rnd.choice(['#6fae4f', '#8bc34a', '#5e9b4a'])
+        parts.append(f'<path d="M{x:.0f} {y:.0f} q10 -12 22 0 q-12 12 -22 0Z" fill="{col}" opacity=".8" transform="rotate({r:.0f} {x:.0f} {y:.0f})"/>')
+    return frame(''.join(parts), '#5e4029')
+
+
 def golden():
     """Altın tahta (bütün yıldızların ödülü, belge 3.3): parlak altın geçiş ve yıldızcıklar."""
     rnd = random.Random(5)
@@ -150,7 +183,8 @@ def golden():
 
 
 BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'evolution': evolution,
-          'stoneage': stoneage, 'transport': transport, 'golden': golden}
+          'stoneage': stoneage, 'transport': transport, 'sweets': sweets, 'fastfood': fastfood, 'plants': plants,
+          'golden': golden}
 
 
 def render(svg_text, png_path, px):

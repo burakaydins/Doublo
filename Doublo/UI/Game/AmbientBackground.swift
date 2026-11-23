@@ -41,6 +41,14 @@ private struct AmbientLayerView: UIViewRepresentable {
             FireGlowView(config: config)
         case "ambient_transport":
             LanesView(config: config)
+        case "ambient_sweets":
+            PinwheelView(config: config)
+        case "ambient_fastfood":
+            // Buhar tütmesi: aşağıdan yavaşça yükselen soluk buğu.
+            DriftingView(config: config, sprites: [(EffectTextures.dotImage, UIColor(hex: "#D9CFC2"))], direction: .up,
+                         spins: false, sizeScale: 1.8)
+        case "ambient_plants":
+            FrondsView(config: config)
         case "ambient_space":
             NightSkyView(config: config)
         default:
@@ -538,6 +546,116 @@ private final class LanesView: UIView {
             flow.repeatCount = .infinity
             lane.add(flow, forKey: "flow")
             layer.addSublayer(lane)
+        }
+    }
+}
+
+// MARK: - Tatlılar: dönen şeker çizgileri
+
+/// Ekranın iki köşesinde, yarısı dışarıda kalan pastel dilimli diskler; çok yavaş döner.
+private final class PinwheelView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        layer.sublayers?.forEach { $0.removeFromSuperlayer() }
+        let radius = bounds.width * 0.55
+        for (center, clockwise) in [(CGPoint(x: 0, y: bounds.height * 0.08), true), (CGPoint(x: bounds.width, y: bounds.height * 0.95), false)] {
+            let disc = CALayer()
+            disc.bounds = CGRect(x: 0, y: 0, width: radius * 2, height: radius * 2)
+            disc.position = center
+            disc.opacity = Float(config.alpha.min() ?? 0.2)
+            let colors = ["#F8BBD0", "#FFFFFF", "#FFE0B2", "#FFFFFF", "#E1BEE7", "#FFFFFF"]
+            let slices = 12
+            for index in 0..<slices {
+                let wedge = CAShapeLayer()
+                let path = UIBezierPath()
+                let start = CGFloat(index) * 2 * .pi / CGFloat(slices)
+                path.move(to: CGPoint(x: radius, y: radius))
+                path.addArc(withCenter: CGPoint(x: radius, y: radius), radius: radius, startAngle: start,
+                            endAngle: start + 2 * .pi / CGFloat(slices), clockwise: true)
+                path.close()
+                wedge.path = path.cgPath
+                wedge.fillColor = UIColor(hex: colors[index % colors.count]).cgColor
+                disc.addSublayer(wedge)
+            }
+            let spin = CABasicAnimation(keyPath: "transform.rotation.z")
+            spin.fromValue = 0
+            spin.toValue = clockwise ? 2 * Double.pi : -2 * Double.pi
+            spin.duration = config.pinwheelPeriodSec
+            spin.repeatCount = .infinity
+            disc.add(spin, forKey: "spin")
+            layer.addSublayer(disc)
+        }
+    }
+}
+
+// MARK: - Bitkiler: sallanan büyük yapraklar
+
+/// Alt köşelerden ekrana uzanan yaprak demetleri; tabanlarından yavaşça sallanır.
+private final class FrondsView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        layer.sublayers?.forEach { $0.removeFromSuperlayer() }
+        let alpha = CGFloat(random(config.alpha, fallback: 0.3))
+        let corners: [(CGPoint, [CGFloat])] = [
+            (CGPoint(x: 0, y: bounds.height), [-0.35, -0.75, -1.15]),
+            (CGPoint(x: bounds.width, y: bounds.height), [-2.0, -2.4, -2.8]),
+        ]
+        for (base, angles) in corners {
+            for (index, angle) in angles.enumerated() {
+                let length = CGFloat.random(in: 120...170)
+                let leafLayer = CAShapeLayer()
+                leafLayer.bounds = CGRect(x: 0, y: 0, width: length, height: length * 0.36)
+                leafLayer.anchorPoint = CGPoint(x: 0, y: 0.5)
+                leafLayer.position = base
+                let w = length, h = length * 0.36
+                let path = UIBezierPath()
+                path.move(to: CGPoint(x: 0, y: h / 2))
+                path.addQuadCurve(to: CGPoint(x: w, y: h / 2), controlPoint: CGPoint(x: w * 0.5, y: -h * 0.3))
+                path.addQuadCurve(to: CGPoint(x: 0, y: h / 2), controlPoint: CGPoint(x: w * 0.5, y: h * 1.3))
+                leafLayer.path = path.cgPath
+                leafLayer.fillColor = UIColor(hex: index.isMultiple(of: 2) ? "#66BB6A" : "#8BC34A").withAlphaComponent(alpha).cgColor
+                leafLayer.transform = CATransform3DMakeRotation(angle, 0, 0, 1)
+                let sway = CABasicAnimation(keyPath: "transform.rotation.z")
+                sway.fromValue = angle - 0.06
+                sway.toValue = angle + 0.06
+                sway.duration = config.swayCycleSec * Double.random(in: 0.9...1.3)
+                sway.autoreverses = true
+                sway.repeatCount = .infinity
+                sway.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                sway.timeOffset = Double.random(in: 0..<sway.duration)
+                leafLayer.add(sway, forKey: "sway")
+                layer.addSublayer(leafLayer)
+            }
         }
     }
 }
