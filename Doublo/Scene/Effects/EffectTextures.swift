@@ -25,7 +25,10 @@ enum EffectTextures {
     }
 
     /// Yaprak: iki yay ve ortada açık renkli damar.
-    static let leaf: SKTexture = draw { rect in
+    static let leaf = SKTexture(image: leafImage)
+
+    /// Ortam animasyonu (Core Animation) da aynı yaprağı kullanır.
+    static let leafImage: UIImage = drawImage { rect in
         let r = rect.insetBy(dx: 6, dy: 3)
         let path = UIBezierPath()
         path.move(to: CGPoint(x: r.midX, y: r.minY))
@@ -63,12 +66,15 @@ enum EffectTextures {
     }
 
     private static func draw(_ shape: (CGRect) -> Void) -> SKTexture {
+        SKTexture(image: drawImage(shape))
+    }
+
+    private static func drawImage(_ shape: (CGRect) -> Void) -> UIImage {
         let size = CGSize(width: side, height: side)
-        let image = UIGraphicsImageRenderer(size: size).image { _ in
+        return UIGraphicsImageRenderer(size: size).image { _ in
             UIColor.white.setFill()
             shape(CGRect(origin: .zero, size: size))
         }
-        return SKTexture(image: image)
     }
 }
 

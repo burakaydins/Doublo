@@ -7,7 +7,8 @@ import UIKit
 final class GameScene: SKScene {
     private let controller: GameController
     private let boardNode = SKNode()
-    private var cellNodes: [SKShapeNode] = []
+    /// Tahta zemini ve hücreler. Tek dokuya pişirilir: 17 ayrı şekil her karede ayrı çizilmesin.
+    private var boardBackground: SKNode?
     private var tileNodes: [Int: TileNode] = [:]
     private var currentBoard: Board?
     private var touchStart: CGPoint?
@@ -51,6 +52,7 @@ final class GameScene: SKScene {
     }
 
     override func didMove(to view: SKView) {
+        layoutBoard()
         controller.attach { [weak self] event in self?.handle(event) }
     }
 
@@ -180,17 +182,16 @@ final class GameScene: SKScene {
         spacing = cellSize * Self.spacingRatio
         boardNode.position = CGPoint(x: size.width / 2, y: size.height / 2)
 
-        cellNodes.forEach { $0.removeFromParent() }
+        boardBackground?.removeFromParent()
         let palette = controller.world.board.palette
+        let shapes = SKNode()
         let background = SKShapeNode(
             rect: CGRect(x: -side / 2, y: -side / 2, width: side, height: side),
             cornerRadius: cellSize * Self.cornerRatio
         )
         background.fillColor = UIColor(hex: palette.accent).withAlphaComponent(0.45)
         background.strokeColor = .clear
-        background.zPosition = -2
-        boardNode.addChild(background)
-        cellNodes = [background]
+        shapes.addChild(background)
 
         for row in 0..<gridSize {
             for col in 0..<gridSize {
@@ -201,11 +202,19 @@ final class GameScene: SKScene {
                 cell.fillColor = UIColor(hex: palette.bg)
                 cell.strokeColor = .clear
                 cell.position = point(for: Position(row: row, col: col))
-                cell.zPosition = -1
-                boardNode.addChild(cell)
-                cellNodes.append(cell)
+                shapes.addChild(cell)
             }
         }
+        // Görünüm hazırsa şekiller tek bir dokuya çevrilir (zemin simetrik, merkezi tahtanın merkezi).
+        let baked: SKNode
+        if let view, let texture = view.texture(from: shapes) {
+            baked = SKSpriteNode(texture: texture, size: CGSize(width: side, height: side))
+        } else {
+            baked = shapes
+        }
+        baked.zPosition = -2
+        boardNode.addChild(baked)
+        boardBackground = baked
 
         for (id, node) in tileNodes {
             node.resize(cellSize: cellSize)

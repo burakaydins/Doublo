@@ -82,8 +82,11 @@
     ],
     "swayPt": 22.0,
     "swayCycleSec": 2.4,
-    "maxCount": 6,
-    "framesPerSecond": 30
+    "spinRadPerSec": [
+      0.3,
+      1.0
+    ],
+    "maxCount": 6
   },
   "mergeEffect": {
     "baseDrops": 8,

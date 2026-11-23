@@ -53,10 +53,12 @@ struct AppConfig: Sendable {
         let fallDurationSec: [Double]
         let alpha: [Double]
         let sizePt: [Double]
+        /// Sağa sola salınım genişliği ve bir tam salınımın süresi.
         let swayPt: Double
         let swayCycleSec: Double
+        /// Dönme hızı aralığı (radyan/sn).
+        let spinRadPerSec: [Double]
         let maxCount: Int
-        let framesPerSecond: Int
     }
 
     /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.

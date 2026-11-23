@@ -5,7 +5,6 @@ import SwiftUI
 struct GameView: View {
     @State private var controller: GameController
     @State private var scene: GameScene
-    @State private var ambientScene: AmbientScene
     @State private var isConfirmingNewGame = false
     @State private var isShowingSettings = false
 
@@ -22,16 +21,12 @@ struct GameView: View {
     init(controller: GameController) {
         _controller = State(initialValue: controller)
         _scene = State(initialValue: GameScene(controller: controller))
-        _ambientScene = State(initialValue: AmbientScene(world: controller.world, config: controller.config.ambient))
     }
 
     var body: some View {
         ZStack {
             // Ortam animasyonu tahtanın arkasında kalır (belge 6.1).
-            SpriteView(scene: ambientScene, preferredFramesPerSecond: controller.config.ambient.framesPerSecond)
-                .ignoresSafeArea()
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+            AmbientBackground(world: controller.world, config: controller.config.ambient)
 
             VStack(spacing: 20) {
                 header
