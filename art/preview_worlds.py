@@ -22,6 +22,11 @@ NAMES_TR = {'animal': 'Hayvanlar', 'sea': 'Deniz', 'space': 'Uzay', 'evolution':
 NOTES = {
     'stoneage': 'Soru: Belge 🦖 (T-rex) için Evrim ile Taş Devri\'nde tekrar ettiğini söylüyor. Taş Devri\'nin 9. seviyesine '
                 'onun yerine kılıç dişli kaplan çizdim. Uygun mu, yoksa T-rex mi kalsın?',
+    'treasure': 'Soru: Belgede 9. seviye 📿 (tespih). Dini bir eşya olduğu için yerine inci kolye çizdim; uygun mu? '
+                'Ayrıca 🪨 Taş Devri\'nde de var, burada altın damarlı cevher taşı oldu. Para ve kartlarda gerçek para birimi '
+                'ya da marka yok, simge yerine yıldız var.',
+    'buildings': 'Not: 🛖 Taş Devri\'nde, 🏰 Hazine\'de de var. Burada kulübe yerine kütük ev, şato yerine gri taş kale çizdim; '
+                 'Hazine\'nin şatosu altın çatılı masal şatosu.',
     'weather': 'Not: ☀️ Uzay dünyasında da var. Buradaki güneşi aynısı olmasın diye yumuşak dalgalı ışınlı ve daha sıcak '
                'turuncu tonda çizdim; ışınlar yavaşça döner.',
     'birds': 'Not: Kuşlarda gaga ağzın yerini tutuyor; ağız gaganın üstüne oturduğu için sevinçte gaga açılmış gibi görünür.',
