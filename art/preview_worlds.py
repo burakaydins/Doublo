@@ -22,6 +22,14 @@ NAMES_TR = {'animal': 'Hayvanlar', 'sea': 'Deniz', 'space': 'Uzay', 'evolution':
 NOTES = {
     'stoneage': 'Soru: Belge 🦖 (T-rex) için Evrim ile Taş Devri\'nde tekrar ettiğini söylüyor. Taş Devri\'nin 9. seviyesine '
                 'onun yerine kılıç dişli kaplan çizdim. Uygun mu, yoksa T-rex mi kalsın?',
+    'faces': 'Not: Oyundaki yüz katmanı (4 ifade) herkeste aynı. Bu yüzden karakterleri yüzle değil ayrıntılarla ayırdım: '
+             'renk seviyeyle soluk sarıdan altına koyulaşıyor, sonra yanak, kaş, çil, gözyaşı, parti şapkası, yıldızlar, '
+             'güneş gözlüğü geliyor. Havalı\'nın gözleri koyu camın arkasında kalıyor, ağzı görünüyor.',
+    'winter': 'Soru: Belge 🎄 ve 🎅\'nin kültürel olarak nötr kalmasını istiyor. 🎄 yerine süssüz karlı çam, 🎅 yerine taçlı '
+              'kutup ayısı çizdim; uygun mu?',
+    'witches': 'Not: Kafatası ve zombi belgedeki gibi sevimli (pembe yanak, fiyonk, yara bandı), korkutucu değil. '
+               '🍬 Tatlılar\'da da var; burada mısır şekeri.',
+    'tech': 'Not: Telefon, saat ve bilgisayarlarda logo yok, hiçbir markaya benzemiyorlar.',
     'treasure': 'Soru: Belgede 9. seviye 📿 (tespih). Dini bir eşya olduğu için yerine inci kolye çizdim; uygun mu? '
                 'Ayrıca 🪨 Taş Devri\'nde de var, burada altın damarlı cevher taşı oldu. Para ve kartlarda gerçek para birimi '
                 'ya da marka yok, simge yerine yıldız var.',
