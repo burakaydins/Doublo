@@ -30,11 +30,15 @@ def neutral(expr):
 
 
 def slight(expr):
-    return base(1, expr, extras_front=cheeks(.25))
+    # Başın üstünde kıvrık bir perçem (düz yüzden ve utangaçtan ayrışsın).
+    curl = extra('leaf', 128, 48, line('M124 50 C 110 14, 156 0, 164 26 C 170 48, 140 52, 140 34', '#e0a82e', 10))
+    return base(1, expr) + curl
 
 
 def blush(expr):
-    return base(2, expr, extras_front=cheeks(.6))
+    # Belirgin pembe yanaklar ve üstlerinde utangaçlık çizgileri.
+    shy = ''.join(line(f'M{x} 154 l-6 14', '#e57390', 3, .8) for x in (72, 82, 92, 166, 176, 186))
+    return base(2, expr, extras_front=cheeks(.8) + shy)
 
 
 def grin(expr):
