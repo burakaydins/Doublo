@@ -236,6 +236,52 @@ def music():
     return frame(''.join(parts), '#7e57c2')
 
 
+def faces():
+    """Güneş sarısı ışınlar: ortadan yayılan açık-koyu sarı dilimler."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#ffe082"/>']
+    for k in range(0, 24, 2):
+        a1, a2 = math.radians(k * 15), math.radians((k + 1) * 15)
+        parts.append(f'<path d="M200 200 L{200 + 400 * math.cos(a1):.0f} {200 + 400 * math.sin(a1):.0f} '
+                     f'L{200 + 400 * math.cos(a2):.0f} {200 + 400 * math.sin(a2):.0f}Z" fill="#fff3c4" opacity=".7"/>')
+    return frame(''.join(parts), '#f2b01e')
+
+
+def winter():
+    """Karlı mavi: buz mavisi geçiş, altta kar tepeleri, dağınık kar taneleri."""
+    rnd = random.Random(12)
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d2f0"/><stop offset="1" stop-color="#dcedf9"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>',
+             '<path d="M0 330 Q100 290 200 330 T400 320 L400 400 L0 400Z" fill="#ffffff" opacity=".85"/>']
+    for _ in range(40):
+        x, y, r = rnd.uniform(0, SIDE), rnd.uniform(0, SIDE), rnd.uniform(1.5, 4)
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="#ffffff" opacity=".8"/>')
+    return frame(''.join(parts), '#5aa0d8')
+
+
+def witches():
+    """Mor gece ve dolunay: koyu mor geçiş, köşede ay, küçük yıldızlar."""
+    rnd = random.Random(13)
+    parts = ['<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d63"/><stop offset="1" stop-color="#241b3d"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#g)"/>',
+             '<circle cx="310" cy="90" r="70" fill="#fff3c4" opacity=".18"/><circle cx="310" cy="90" r="46" fill="#fff3c4" opacity=".55"/>']
+    for _ in range(45):
+        x, y = rnd.uniform(0, SIDE), rnd.uniform(0, SIDE)
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice([1, 1.4, 2])}" fill="#ffffff" opacity="{rnd.uniform(.3, .8):.2f}"/>')
+    return frame(''.join(parts), '#9b6bd6')
+
+
+def tech():
+    """Devre kartı: koyu yeşil zemin, dik açılı açık yeşil hatlar ve lehim noktaları."""
+    rnd = random.Random(14)
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#1f6b4a"/>']
+    for _ in range(14):
+        x, y = rnd.choice(range(20, SIDE, 40)), rnd.choice(range(20, SIDE, 40))
+        x2, y2 = x + rnd.choice([-80, -40, 40, 80]), y + rnd.choice([-80, -40, 40, 80])
+        parts.append(f'<path d="M{x} {y} L{x2} {y} L{x2} {y2}" stroke="#58d39a" stroke-width="4" fill="none" opacity=".55" stroke-linejoin="round"/>')
+        parts.append(f'<circle cx="{x}" cy="{y}" r="6" fill="#c8f0dc" opacity=".7"/><circle cx="{x2}" cy="{y2}" r="6" fill="#c8f0dc" opacity=".7"/>')
+    return frame(''.join(parts), '#14553a')
+
+
 def golden():
     """Altın tahta (bütün yıldızların ödülü, belge 3.3): parlak altın geçiş ve yıldızcıklar."""
     rnd = random.Random(5)
@@ -252,7 +298,8 @@ def golden():
 BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'evolution': evolution,
           'stoneage': stoneage, 'transport': transport, 'sweets': sweets, 'fastfood': fastfood, 'plants': plants,
           'birds': birds, 'weather': weather, 'sports': sports,
-          'treasure': treasure, 'buildings': buildings, 'music': music, 'golden': golden}
+          'treasure': treasure, 'buildings': buildings, 'music': music,
+          'faces': faces, 'winter': winter, 'witches': witches, 'tech': tech, 'golden': golden}
 
 
 def render(svg_text, png_path, px):
@@ -286,7 +333,7 @@ def sheet():
     page = os.path.join(HERE, 'out', 'boards.html')
     open(page, 'w').write(f'<html><body style="margin:0;background:#eee">{cells}</body></html>')
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([CHROME, '--headless=new', f'--user-data-dir={tmp}', '--hide-scrollbars', '--window-size=1250,800',
+        subprocess.run([CHROME, '--headless=new', f'--user-data-dir={tmp}', '--hide-scrollbars', '--window-size=1250,1060',
                         f'--screenshot={os.path.join(HERE, "out", "boards.png")}', 'file://' + page],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
     print(os.path.join(HERE, 'out', 'boards.png'))

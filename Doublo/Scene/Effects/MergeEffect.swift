@@ -20,6 +20,9 @@ enum MergeEffects {
         let sesame = UIColor(red: 1, green: 0.96, blue: 0.85, alpha: 1)
         let sauce = UIColor(red: 0.85, green: 0.2, blue: 0.16, alpha: 1)
         let leafGreen = UIColor(red: 0.36, green: 0.72, blue: 0.3, alpha: 1)
+        let violet = UIColor(red: 0.55, green: 0.36, blue: 0.85, alpha: 1)
+        let lilac = UIColor(red: 0.8, green: 0.68, blue: 0.95, alpha: 1)
+        let neon = UIColor(red: 0.3, green: 0.95, blue: 0.6, alpha: 1)
         switch id {
         case "juice": // Meyve: meyve suyu damlaları
             return BurstEffect(config: config, particles: [
@@ -118,6 +121,30 @@ enum MergeEffects {
                 .init(texture: EffectTextures.musicNote, tint: .character, size: 1.8, motion: .rise),
                 .init(texture: EffectTextures.musicNote, tint: .fixed(pink), size: 1.5, motion: .rise),
                 .init(texture: EffectTextures.sparkle, tint: .fixed(gold), size: 0.9, spins: true),
+            ])
+        case "emoji_hearts": // Suratlar: kalpler
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.heart, tint: .fixed(pink), size: 1.4, motion: .rise),
+                .init(texture: EffectTextures.heart, tint: .fixed(.red), size: 1.1, motion: .rise),
+                .init(texture: EffectTextures.sparkle, tint: .fixed(gold), size: 0.9, spins: true),
+            ])
+        case "snowflakes": // Kış: kar taneleri
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.snowflake, tint: .fixed(.white), size: 1.6, motion: .drift, spins: true),
+                .init(texture: EffectTextures.snowflake, tint: .fixed(foam), size: 1.3, motion: .drift, spins: true),
+                .init(texture: EffectTextures.dot, tint: .fixed(.white), size: 0.6),
+            ])
+        case "purple_smoke": // Cadılar: mor duman
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.dot, tint: .fixed(violet), size: 2.0, motion: .rise),
+                .init(texture: EffectTextures.dot, tint: .fixed(lilac), size: 1.6, motion: .rise),
+                .init(texture: EffectTextures.sparkle, tint: .fixed(.white), size: 0.8, spins: true),
+            ])
+        case "electric_pixels": // Teknoloji: elektrik kıvılcımı, piksel
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.pixel, tint: .fixed(neon), size: 0.9),
+                .init(texture: EffectTextures.pixel, tint: .character, size: 0.9),
+                .init(texture: EffectTextures.streak, tint: .fixed(gold), size: 1.3, pointsOutward: true),
             ])
         default: // Kendi efekti henüz çizilmemiş dünyalar: karakter renginde yuvarlak parçacıklar.
             return BurstEffect(config: config, particles: [

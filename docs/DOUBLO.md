@@ -570,6 +570,10 @@ art/
 - Hazine: 1. seviye altın damarlı cevher taşı (🪨 Taş Devri'nde de var), 9. seviye 📿 yerine inci kolye (dini eşya; kullanıcı onayladı). Para ve kartlarda gerçek para birimi ya da marka yok.
 - Binalar: 2. seviye 🛖 yerine kütük ev, 10. seviye 🏰 gri taş kale (Hazine'deki altın çatılı masal şatosundan ayrı).
 - Hava: ☀️ Uzay'daki güneşten ayrı, dalgalı ışınlı ve daha sıcak tonda.
+- Suratlar: oyundaki yüz katmanı herkeste aynı olduğu için karakterler ayrıntılarla ayrışır (renk koyulaşır; perçem, utangaç yanak, kaş, çil, gözyaşı, parti şapkası, yıldızlar, güneş gözlüğü).
+- Kış: 🎄 yerine süssüz karlı çam, 🎅 yerine taçlı kutup ayısı (kültürel olarak nötr; kullanıcı onayladı).
+- Cadılar: 🍬 yerine mısır şekeri; kafatası ve zombi sevimli. Teknoloji: cihazlarda logo ya da marka yok.
+- **M5 tamamlandı:** 20 dünyanın 220 karakteri, 20 tahta + altın tahta, her dünyanın birleşme efekti ve ortam animasyonu oyunda.
 
 ---
 

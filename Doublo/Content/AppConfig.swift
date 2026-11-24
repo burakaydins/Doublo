@@ -99,6 +99,9 @@ struct AppConfig: Sendable {
         /// Binalar: bir pencerenin yanıp sönme süresi. Müzik: tuşların nabız ritmi (dakikada vuruş).
         let windowBlinkSec: [Double]
         let beatsPerMinute: Double
+        /// Kış: kar yağışı sıklık çarpanı. Teknoloji: devre ışığının bir hattı geçme süresi.
+        let snowRate: Double
+        let circuitFlowSec: Double
     }
 
     /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.

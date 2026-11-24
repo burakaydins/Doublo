@@ -133,6 +133,35 @@ enum EffectTextures {
         flag.fill()
     }
 
+    /// Kar tanesi: altı kollu, uçlarda küçük dallar. Ortam animasyonu (yağan kar) da kullanır.
+    static let snowflake = SKTexture(image: snowflakeImage)
+
+    static let snowflakeImage: UIImage = drawImage { rect in
+        let c = CGPoint(x: rect.midX, y: rect.midY)
+        let r = rect.width / 2 - 3
+        let path = UIBezierPath()
+        for k in 0..<6 {
+            let a = CGFloat(k) * .pi / 3
+            let tip = CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a))
+            path.move(to: c)
+            path.addLine(to: tip)
+            let mid = CGPoint(x: c.x + r * 0.6 * cos(a), y: c.y + r * 0.6 * sin(a))
+            for s in [CGFloat(-1), 1] {
+                path.move(to: mid)
+                path.addLine(to: CGPoint(x: mid.x + r * 0.3 * cos(a + s * 0.8), y: mid.y + r * 0.3 * sin(a + s * 0.8)))
+            }
+        }
+        path.lineWidth = 4
+        path.lineCapStyle = .round
+        UIColor.white.setStroke()
+        path.stroke()
+    }
+
+    /// Piksel: küçük kare (Teknoloji).
+    static let pixel: SKTexture = draw { rect in
+        UIBezierPath(rect: rect.insetBy(dx: 12, dy: 12)).fill()
+    }
+
     private static func draw(_ shape: (CGRect) -> Void) -> SKTexture {
         SKTexture(image: drawImage(shape))
     }
