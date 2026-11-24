@@ -55,8 +55,15 @@ private struct AmbientLayerView: UIViewRepresentable {
             ShiftingSkyView(config: config)
         case "ambient_sports":
             SpotlightView(config: config)
+        case "ambient_treasure":
+            // Altın parıltısı: Uzay'ın yanıp sönen yıldızları, altın renginde ve kayan yıldız olmadan.
+            NightSkyView(config: config, tint: UIColor(hex: "#E0A800"), comets: false)
+        case "ambient_buildings":
+            SkylineView(config: config)
+        case "ambient_music":
+            KeysView(config: config)
         case "ambient_space":
-            NightSkyView(config: config)
+            NightSkyView(config: config, tint: .white, comets: true)
         default:
             UIView() // Bu dünyanın ortam animasyonu henüz yok.
         }
@@ -396,12 +403,16 @@ private final class BandsView: UIView {
 
 private final class NightSkyView: UIView {
     private let config: AppConfig.Ambient
+    private let tint: UIColor
+    private let comets: Bool
     private var laidOut: CGSize = .zero
     private let stars = CALayer()
     private lazy var ticker = RandomTicker(interval: config.cometIntervalSec) { [weak self] in self?.shootComet() }
 
-    init(config: AppConfig.Ambient) {
+    init(config: AppConfig.Ambient, tint: UIColor, comets: Bool) {
         self.config = config
+        self.tint = tint
+        self.comets = comets
         super.init(frame: .zero)
         isUserInteractionEnabled = false
         clipsToBounds = true
@@ -413,6 +424,7 @@ private final class NightSkyView: UIView {
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
+        guard comets else { return }
         window == nil ? ticker.stop() : ticker.start(after: 3)
     }
 
@@ -424,7 +436,7 @@ private final class NightSkyView: UIView {
         stars.frame = bounds
         for _ in 0..<config.starCount {
             let side = CGFloat.random(in: 6...14)
-            let star = imageLayer(EffectTextures.sparkleImage, side: side, tint: .white)
+            let star = imageLayer(EffectTextures.sparkleImage, side: side, tint: tint)
             star.position = CGPoint(x: .random(in: 0...bounds.width), y: .random(in: 0...bounds.height))
             let twinkle = CABasicAnimation(keyPath: "opacity")
             twinkle.fromValue = 0.1
@@ -784,6 +796,113 @@ private final class SpotlightView: UIView {
         tour.duration = config.spotlightTourSec
         tour.repeatCount = .infinity
         light.add(tour, forKey: "tour")
+    }
+}
+
+// MARK: - Binalar: yanıp sönen pencere ışıkları
+
+/// Altta soluk bir şehir silueti; pencereler farklı zamanlarda yanıp söner.
+private final class SkylineView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        layer.sublayers?.forEach { $0.removeFromSuperlayer() }
+        let alpha = CGFloat(config.alpha.max() ?? 0.35)
+        var x: CGFloat = 0
+        while x < bounds.width {
+            let width = CGFloat.random(in: 40...70)
+            let height = CGFloat.random(in: 70...170)
+            let building = CALayer()
+            building.frame = CGRect(x: x, y: bounds.height - height, width: width - 4, height: height)
+            building.backgroundColor = UIColor(hex: "#B5654A").withAlphaComponent(alpha * 0.7).cgColor
+            building.cornerRadius = 4
+            for row in stride(from: CGFloat(12), to: height - 14, by: 22) {
+                for col in stride(from: CGFloat(8), to: width - 16, by: 16) {
+                    let window = CALayer()
+                    window.frame = CGRect(x: col, y: row, width: 8, height: 10)
+                    window.backgroundColor = UIColor(hex: "#FFE082").cgColor
+                    window.cornerRadius = 2
+                    window.opacity = 0
+                    let blink = CABasicAnimation(keyPath: "opacity")
+                    blink.fromValue = 0
+                    blink.toValue = 0.9
+                    blink.duration = random(config.windowBlinkSec, fallback: 3)
+                    blink.autoreverses = true
+                    blink.repeatCount = .infinity
+                    blink.timeOffset = Double.random(in: 0..<(blink.duration * 2))
+                    window.add(blink, forKey: "blink")
+                    building.addSublayer(window)
+                }
+            }
+            layer.addSublayer(building)
+            x += width
+        }
+    }
+}
+
+// MARK: - Müzik: ritimle nabız atan tuşlar
+
+/// Altta soluk bir piyano tuşu şeridi; tuşlar ritimle sırayla hafifçe kararıp açılır.
+private final class KeysView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        layer.sublayers?.forEach { $0.removeFromSuperlayer() }
+        let keyWidth: CGFloat = 34
+        let keyHeight: CGFloat = 110
+        let count = Int(ceil(bounds.width / keyWidth))
+        let beat = 60 / config.beatsPerMinute
+        for index in 0..<count {
+            let key = CALayer()
+            key.frame = CGRect(x: CGFloat(index) * keyWidth, y: bounds.height - keyHeight, width: keyWidth - 3, height: keyHeight)
+            key.backgroundColor = UIColor(hex: "#B39DDB").withAlphaComponent(CGFloat(config.alpha.min() ?? 0.2)).cgColor
+            key.cornerRadius = 5
+            // Sırayla yayılan nabız: her tuş bir vuruş sonra.
+            let pulse = CAKeyframeAnimation(keyPath: "opacity")
+            key.opacity = 0.45
+            pulse.values = [0.45, 1, 0.45]
+            pulse.keyTimes = [0, 0.08, 0.35]
+            pulse.duration = beat * Double(count)
+            pulse.beginTime = CACurrentMediaTime() + beat * Double(index)
+            pulse.repeatCount = .infinity
+            key.add(pulse, forKey: "pulse")
+            layer.addSublayer(key)
+            if index % 7 != 2, index % 7 != 6 {
+                let black = CALayer()
+                black.frame = CGRect(x: CGFloat(index + 1) * keyWidth - 10, y: bounds.height - keyHeight, width: 18, height: keyHeight * 0.6)
+                black.backgroundColor = UIColor(hex: "#5E35B1").withAlphaComponent(CGFloat(config.alpha.min() ?? 0.2)).cgColor
+                black.cornerRadius = 3
+                layer.addSublayer(black)
+            }
+        }
     }
 }
 

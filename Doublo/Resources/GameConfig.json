@@ -136,7 +136,12 @@
     "pinwheelPeriodSec": 60,
     "cloudCrossSec": 55,
     "skyCycleSec": 40,
-    "spotlightTourSec": 24
+    "spotlightTourSec": 24,
+    "windowBlinkSec": [
+      2.0,
+      5.0
+    ],
+    "beatsPerMinute": 72
   },
   "mergeEffect": {
     "baseDrops": 8,

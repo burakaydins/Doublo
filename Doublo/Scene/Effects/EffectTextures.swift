@@ -120,6 +120,19 @@ enum EffectTextures {
         UIBezierPath(roundedRect: CGRect(x: rect.midX - 3, y: rect.minY + 2, width: 6, height: rect.height - 4), cornerRadius: 3).fill()
     }
 
+    /// Sekizlik nota: yuvarlak baş, sap ve bayrak (Müzik dünyası).
+    static let musicNote: SKTexture = draw { rect in
+        let w = rect.width
+        UIBezierPath(ovalIn: CGRect(x: w * 0.12, y: w * 0.6, width: w * 0.42, height: w * 0.32)).fill()
+        UIBezierPath(rect: CGRect(x: w * 0.46, y: w * 0.12, width: w * 0.08, height: w * 0.62)).fill()
+        let flag = UIBezierPath()
+        flag.move(to: CGPoint(x: w * 0.54, y: w * 0.12))
+        flag.addQuadCurve(to: CGPoint(x: w * 0.86, y: w * 0.46), controlPoint: CGPoint(x: w * 0.9, y: w * 0.2))
+        flag.addQuadCurve(to: CGPoint(x: w * 0.54, y: w * 0.3), controlPoint: CGPoint(x: w * 0.76, y: w * 0.3))
+        flag.close()
+        flag.fill()
+    }
+
     private static func draw(_ shape: (CGRect) -> Void) -> SKTexture {
         SKTexture(image: drawImage(shape))
     }

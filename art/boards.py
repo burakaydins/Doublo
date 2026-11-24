@@ -202,6 +202,40 @@ def sports():
     return frame(''.join(parts), '#3e8e45')
 
 
+def treasure():
+    """Ahşap sandık, altın kenar: koyu ahşap tahtalar, altın köşe bantları ve perçinler."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#8d5a32"/>']
+    parts += [f'<rect x="0" y="{y}" width="{SIDE}" height="4" fill="#6b4226" opacity=".7"/>' for y in range(66, SIDE, 66)]
+    gold = '#e0b23a'
+    for x, y in [(0, 0), (SIDE - 70, 0), (0, SIDE - 70), (SIDE - 70, SIDE - 70)]:
+        parts.append(f'<rect x="{x}" y="{y}" width="70" height="70" fill="{gold}" opacity=".85"/>')
+        parts.append(f'<circle cx="{x + 35}" cy="{y + 35}" r="6" fill="#fff3c4"/>')
+    parts += [f'<rect x="0" y="{SIDE / 2 - 10:.0f}" width="{SIDE}" height="20" fill="{gold}" opacity=".8"/>']
+    return frame(''.join(parts), '#b07a12')
+
+
+def buildings():
+    """Tuğla duvar: düşük karşıtlık (taş zemindeki gibi hücrelerin altında karışık durmasın)."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#b9705a"/>']
+    rnd = random.Random(11)
+    for row, y in enumerate(range(0, SIDE, 32)):
+        offset = 30 if row % 2 else 0
+        for x in range(-offset, SIDE, 60):
+            col = rnd.choice(['#c98068', '#c47a61', '#cd866e', '#c27459'])
+            parts.append(f'<rect x="{x + 3}" y="{y + 3}" width="54" height="26" rx="4" fill="{col}"/>')
+    return frame(''.join(parts), '#8a3f2a')
+
+
+def music():
+    """Piyano tuşları: beyaz tuşlar ve aralarında siyah tuşlar, yatay iki sıra."""
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#e9e2f5"/>']
+    for band_y in (0, SIDE / 2):
+        parts += [f'<rect x="{x + 2}" y="{band_y + 2:.0f}" width="36" height="{SIDE / 2 - 4:.0f}" rx="5" fill="#ffffff"/>' for x in range(0, SIDE, 40)]
+        parts += [f'<rect x="{x + 28}" y="{band_y + 2:.0f}" width="24" height="{SIDE / 4:.0f}" rx="4" fill="#5e35b1" opacity=".85"/>'
+                  for i, x in enumerate(range(0, SIDE - 40, 40)) if i % 7 not in (2, 6)]
+    return frame(''.join(parts), '#7e57c2')
+
+
 def golden():
     """Altın tahta (bütün yıldızların ödülü, belge 3.3): parlak altın geçiş ve yıldızcıklar."""
     rnd = random.Random(5)
@@ -217,7 +251,8 @@ def golden():
 
 BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'evolution': evolution,
           'stoneage': stoneage, 'transport': transport, 'sweets': sweets, 'fastfood': fastfood, 'plants': plants,
-          'birds': birds, 'weather': weather, 'sports': sports, 'golden': golden}
+          'birds': birds, 'weather': weather, 'sports': sports,
+          'treasure': treasure, 'buildings': buildings, 'music': music, 'golden': golden}
 
 
 def render(svg_text, png_path, px):

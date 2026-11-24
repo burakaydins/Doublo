@@ -101,6 +101,24 @@ enum MergeEffects {
                 .init(texture: EffectTextures.confetti, tint: .fixed(foam), size: 1.2, motion: .drift, spins: true),
                 .init(texture: EffectTextures.confetti, tint: .character, size: 1.2, motion: .drift, spins: true),
             ])
+        case "gold_glitter": // Hazine: altın parıltısı
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.sparkle, tint: .fixed(gold), size: 1.5, spins: true),
+                .init(texture: EffectTextures.sparkle, tint: .fixed(.white), size: 1.1, spins: true),
+                .init(texture: EffectTextures.dot, tint: .fixed(gold), size: 0.6, motion: .rise),
+            ])
+        case "brick_dust": // Binalar: tuğla tozu
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.confetti, tint: .character, size: 0.8, spins: true),
+                .init(texture: EffectTextures.dot, tint: .fixed(dust), size: 1.6, motion: .rise),
+                .init(texture: EffectTextures.dot, tint: .fixed(dust), size: 1.0),
+            ])
+        case "notes": // Müzik: notalar
+            return BurstEffect(config: config, particles: [
+                .init(texture: EffectTextures.musicNote, tint: .character, size: 1.8, motion: .rise),
+                .init(texture: EffectTextures.musicNote, tint: .fixed(pink), size: 1.5, motion: .rise),
+                .init(texture: EffectTextures.sparkle, tint: .fixed(gold), size: 0.9, spins: true),
+            ])
         default: // Kendi efekti henüz çizilmemiş dünyalar: karakter renginde yuvarlak parçacıklar.
             return BurstEffect(config: config, particles: [
                 .init(texture: EffectTextures.dot, tint: .fixed(.white), size: 0.7),

@@ -96,6 +96,9 @@ struct AppConfig: Sendable {
         let cloudCrossSec: Double
         let skyCycleSec: Double
         let spotlightTourSec: Double
+        /// Binalar: bir pencerenin yanıp sönme süresi. Müzik: tuşların nabız ritmi (dakikada vuruş).
+        let windowBlinkSec: [Double]
+        let beatsPerMinute: Double
     }
 
     /// Birleşme efekti (belge 6.2). Seviye arttıkça damla sayısı ve yayılma büyür.

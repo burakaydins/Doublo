@@ -567,6 +567,9 @@ art/
 - Taş Devri 9. seviye: T-rex kalır (kullanıcı kararı); Evrim'deki çizimle aynı, pas turuncusu renkte. Kılıç dişli kaplan çizimi dosyada yedek olarak durur.
 - Lokomotifin yüzü önde değil kabin yanındadır (bilinen bir çizgi film karakterini andırmasın).
 - Öndeki hareketli parçalar gövdenin üstünde ama yüzün altında çizilir; yüz her zaman en üsttedir.
+- Hazine: 1. seviye altın damarlı cevher taşı (🪨 Taş Devri'nde de var), 9. seviye 📿 yerine inci kolye (dini eşya; kullanıcı onayladı). Para ve kartlarda gerçek para birimi ya da marka yok.
+- Binalar: 2. seviye 🛖 yerine kütük ev, 10. seviye 🏰 gri taş kale (Hazine'deki altın çatılı masal şatosundan ayrı).
+- Hava: ☀️ Uzay'daki güneşten ayrı, dalgalı ışınlı ve daha sıcak tonda.
 
 ---
 
