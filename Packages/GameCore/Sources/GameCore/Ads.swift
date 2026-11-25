@@ -10,7 +10,7 @@ public struct AdRules: Sendable {
     public let attPromptAfterGames: Int
 
     public init(gameConfigJSON data: Data) throws {
-        let ads = try JSONDecoder().decode(File.self, from: data).ads
+        let ads = try JSONDecoder().decode(AdsFile.self, from: data).ads
         guard ads.interstitialMinIntervalSec >= 0, ads.interstitialFreeGamesAfterInstall >= 0, ads.attPromptAfterGames >= 0 else {
             throw RulesError.invalid("ads")
         }
@@ -19,15 +19,16 @@ public struct AdRules: Sendable {
         attPromptAfterGames = ads.attPromptAfterGames
     }
 
-    private struct File: Decodable {
-        struct Ads: Decodable {
-            let interstitialMinIntervalSec: Double
-            let interstitialFreeGamesAfterInstall: Int
-            let attPromptAfterGames: Int
-        }
+}
 
-        let ads: Ads
+private struct AdsFile: Decodable {
+    struct Section: Decodable {
+        let interstitialMinIntervalSec: Double
+        let interstitialFreeGamesAfterInstall: Int
+        let attPromptAfterGames: Int
     }
+
+    let ads: Section
 }
 
 /// Biten oyun sayısı ve son geçiş reklamının zamanı (kayda yazılır).

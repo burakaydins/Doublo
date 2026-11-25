@@ -61,9 +61,9 @@ struct SettingsView: View {
                 Section {
                     Toggle(isOn: Binding(
                         get: { settings.parentalGateEnabled },
-                        set: { on in
+                        set: { isOn in
                             // Kapatmak da kilitli: çocuk kendi kendine kapatamasın.
-                            if on { settings.parentalGateEnabled = true } else { guardThen(.disableGate) }
+                            if isOn { settings.parentalGateEnabled = true } else { guardThen(.disableGate) }
                         }
                     )) {
                         Label("settings.parentalGate", systemImage: "lock.fill")

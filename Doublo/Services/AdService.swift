@@ -41,14 +41,14 @@ final class NoAdService: AdService {
 @MainActor
 @Observable
 final class GoogleAdService: NSObject, AdService {
-    @ObservationIgnored private let units: AppConfig.Ads.Units
+    @ObservationIgnored private let units: AppConfig.AdUnits
     @ObservationIgnored private var rewarded: RewardedAd?
     @ObservationIgnored private var interstitial: InterstitialAd?
     @ObservationIgnored private var started = false
     @ObservationIgnored private var dismissal: CheckedContinuation<Void, Never>?
     private(set) var privacyOptionsRequired = false
 
-    init(units: AppConfig.Ads.Units) {
+    init(units: AppConfig.AdUnits) {
         self.units = units
     }
 
@@ -72,21 +72,21 @@ final class GoogleAdService: NSObject, AdService {
 
     func showRewarded() async -> RewardedOutcome {
         if rewarded == nil { await start(); await loadRewarded() }
-        guard let ad = rewarded else { return .unavailable }
+        guard let loaded = rewarded else { return .unavailable }
         rewarded = nil
         var earned = false
-        await present { ad.present(from: Self.topViewController()) { earned = true } }
+        await present { loaded.present(from: Self.topViewController()) { earned = true } }
         await loadRewarded()
         return earned ? .earned : .notEarned
     }
 
     func showInterstitial() async -> Bool {
-        guard let ad = interstitial else {
+        guard let loaded = interstitial else {
             await loadInterstitial()
             return false
         }
         interstitial = nil
-        await present { ad.present(from: Self.topViewController()) }
+        await present { loaded.present(from: Self.topViewController()) }
         await loadInterstitial()
         return true
     }
@@ -104,16 +104,16 @@ final class GoogleAdService: NSObject, AdService {
 
     private func loadRewarded() async {
         guard started, rewarded == nil else { return }
-        let ad = try? await RewardedAd.load(with: units.rewarded, request: Request())
-        ad?.fullScreenContentDelegate = self
-        rewarded = ad
+        let loaded = try? await RewardedAd.load(with: units.rewarded, request: Request())
+        loaded?.fullScreenContentDelegate = self
+        rewarded = loaded
     }
 
     private func loadInterstitial() async {
         guard started, interstitial == nil else { return }
-        let ad = try? await InterstitialAd.load(with: units.interstitial, request: Request())
-        ad?.fullScreenContentDelegate = self
-        interstitial = ad
+        let loaded = try? await InterstitialAd.load(with: units.interstitial, request: Request())
+        loaded?.fullScreenContentDelegate = self
+        interstitial = loaded
     }
 
     /// Reklamı gösterir, kapatılana kadar bekler.
@@ -140,11 +140,11 @@ final class GoogleAdService: NSObject, AdService {
 }
 
 extension GoogleAdService: FullScreenContentDelegate {
-    nonisolated func adDidDismissFullScreenContent(_ ad: any FullScreenPresentingAd) {
+    nonisolated func adDidDismissFullScreenContent(_ presented: any FullScreenPresentingAd) {
         MainActor.assumeIsolated { finishPresentation() }
     }
 
-    nonisolated func ad(_ ad: any FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: any Error) {
+    nonisolated func ad(_ presented: any FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: any Error) {
         MainActor.assumeIsolated { finishPresentation() }
     }
 }

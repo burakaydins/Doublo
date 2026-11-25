@@ -59,8 +59,9 @@ struct ParentalGateView: View {
     }
 
     private func newQuestion() {
-        let a = config.factorA, b = config.factorB
-        question = (Int.random(in: (a.min() ?? 2)...(a.max() ?? 9)), Int.random(in: (b.min() ?? 2)...(b.max() ?? 9)))
+        let first = config.factorA, second = config.factorB
+        question = (Int.random(in: (first.min() ?? 2)...(first.max() ?? 9)),
+                    Int.random(in: (second.min() ?? 2)...(second.max() ?? 9)))
         answer = ""
     }
 

@@ -193,16 +193,16 @@ struct AppConfig: Sendable {
     }
 
     /// Reklam birimleri (belge 8.3). Geliştirmede Google'ın test kimlikleri; gerçek kimlikler sadece yayın sürümünde.
+    struct AdUnits: Decodable, Sendable {
+        let interstitial: String
+        let rewarded: String
+    }
+
     struct Ads: Decodable, Sendable {
-        struct Units: Decodable, Sendable {
-            let interstitial: String
-            let rewarded: String
-        }
+        let testUnits: AdUnits
+        let releaseUnits: AdUnits
 
-        let testUnits: Units
-        let releaseUnits: Units
-
-        var units: Units {
+        var units: AdUnits {
             #if DEBUG
             testUnits
             #else
