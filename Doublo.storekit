@@ -1,0 +1,43 @@
+{
+  "identifier" : "6A1B7C2D",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "199.99",
+      "familyShareable" : false,
+      "internalID" : "6A1B7C2E",
+      "localizations" : [
+        {
+          "description" : "Removes ads between games.",
+          "displayName" : "Remove Ads",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Oyun aralarındaki reklamları kaldırır.",
+          "displayName" : "Reklamları Kaldır",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "com.burakaydin.doublo.removeads",
+      "referenceName" : "Remove Ads",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "tr",
+    "_storefront" : "TUR",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

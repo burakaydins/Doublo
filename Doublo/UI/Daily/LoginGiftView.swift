@@ -2,11 +2,14 @@ import GameCore
 import SwiftUI
 
 /// Günlük giriş hediyesi (belge 9.2): 7 günlük seri, bugünün ödülü vurgulu, 7. gün büyük ödül.
-/// "Reklamla ikiye katla" M7'de (reklamlar) eklenecek.
+/// Alınan ödül ödüllü reklamla bir kez ikiye katlanabilir.
 struct LoginGiftView: View {
     let app: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var claimed: Reward?
+    @State private var doubled = false
+    @State private var isWatchingAd = false
+    @State private var adUnavailable = false
 
     private var rewards: [Reward] { app.config.engagement.loginRewards }
 
@@ -28,10 +31,26 @@ struct LoginGiftView: View {
 
             if let claimed {
                 VStack(spacing: 6) {
-                    RewardLabel(reward: claimed).font(.title2)
-                    Text("gift.claimed").foregroundStyle(.secondary)
+                    RewardLabel(reward: doubled ? claimed + claimed : claimed).font(.title2)
+                    Text(doubled ? "gift.doubled" : "gift.claimed").foregroundStyle(.secondary)
                 }
                 .transition(.scale.combined(with: .opacity))
+                .id(doubled)
+                if !doubled && app.store.canDoubleLoginGift {
+                    Button {
+                        Task { await watchAdToDouble() }
+                    } label: {
+                        Label("gift.double", systemImage: "play.rectangle.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .disabled(isWatchingAd)
+                    if adUnavailable {
+                        Text("ad.unavailable.subtitle")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 Button("common.close") { dismiss() }
                     .buttonStyle(.bordered)
                     .controlSize(.large)
@@ -51,6 +70,20 @@ struct LoginGiftView: View {
         }
         .font(.system(.body, design: .rounded))
         .padding(24)
+    }
+
+    private func watchAdToDouble() async {
+        isWatchingAd = true
+        defer { isWatchingAd = false }
+        switch await app.ads.showRewarded() {
+        case .earned:
+            if app.store.doubleLoginGift() != nil {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { doubled = true }
+                app.haptics.starEarned()
+            }
+        case .unavailable: adUnavailable = true
+        case .notEarned: break
+        }
     }
 
     private func dayCell(index: Int, reward: Reward) -> some View {

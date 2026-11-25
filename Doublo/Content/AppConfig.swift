@@ -192,6 +192,42 @@ struct AppConfig: Sendable {
         let achievements: [Achievement]
     }
 
+    /// Reklam birimleri (belge 8.3). Geliştirmede Google'ın test kimlikleri; gerçek kimlikler sadece yayın sürümünde.
+    struct Ads: Decodable, Sendable {
+        struct Units: Decodable, Sendable {
+            let interstitial: String
+            let rewarded: String
+        }
+
+        let testUnits: Units
+        let releaseUnits: Units
+
+        var units: Units {
+            #if DEBUG
+            testUnits
+            #else
+            // Gerçek kimlikler girilene kadar (M9) yayın sürümü de test reklamı gösterir.
+            releaseUnits.rewarded.isEmpty ? testUnits : releaseUnits
+            #endif
+        }
+    }
+
+    /// Ödüllü reklamın verdiği haklar (belge 8.1).
+    struct Rewards: Decodable, Sendable {
+        let undoPerRewardedAd: Int
+        let secondChancePerRewardedAd: Int
+    }
+
+    struct Store: Decodable, Sendable {
+        let removeAdsProductID: String
+    }
+
+    /// Ebeveyn kilidi sorusu (belge 8.3): iki çarpanın [en az, en çok] aralıkları.
+    struct ParentalGate: Decodable, Sendable {
+        let factorA: [Int]
+        let factorB: [Int]
+    }
+
     let rules: Rules
     /// Ek modlar (belge 9): envanter, günlük görevler, giriş hediyesi.
     let engagement: EngagementRules
@@ -204,6 +240,11 @@ struct AppConfig: Sendable {
     let haptics: Haptics
     let audio: Audio
     let gameCenter: GameCenter
+    let adRules: AdRules
+    let ads: Ads
+    let rewards: Rewards
+    let store: Store
+    let parentalGate: ParentalGate
 
     private struct File: Decodable {
         let input: Input
@@ -215,6 +256,10 @@ struct AppConfig: Sendable {
         let haptics: Haptics
         let audio: Audio
         let gameCenter: GameCenter
+        let ads: Ads
+        let rewards: Rewards
+        let store: Store
+        let parentalGate: ParentalGate
     }
 
     init(data: Data) throws {
@@ -230,6 +275,11 @@ struct AppConfig: Sendable {
         haptics = file.haptics
         audio = file.audio
         gameCenter = file.gameCenter
+        adRules = try AdRules(gameConfigJSON: data)
+        ads = file.ads
+        rewards = file.rewards
+        store = file.store
+        parentalGate = file.parentalGate
     }
 
     static func loadFromBundle() throws -> AppConfig {

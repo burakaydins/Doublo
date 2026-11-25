@@ -32,7 +32,9 @@ struct RootView: View {
                     loadFailed = true
                     return
                 }
-                app = AppModel(config: config, worlds: worlds)
+                let model = AppModel(config: config, worlds: worlds)
+                app = model
+                await model.startMonetization()
             } catch {
                 loadFailed = true
             }

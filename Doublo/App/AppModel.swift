@@ -13,6 +13,8 @@ final class AppModel {
         case taskCompleted(TaskGoal, Reward)
         case dailyBonus(Reward)
         case newCharacter(world: String, level: Int)
+        /// Ödüllü reklam şu an yok.
+        case adUnavailable
 
         var id: String {
             switch self {
@@ -21,6 +23,7 @@ final class AppModel {
             case .taskCompleted(let goal, _): "task.\(goal)"
             case .dailyBonus: "bonus"
             case .newCharacter(let world, let level): "char.\(world).\(level)"
+            case .adUnavailable: "ad.unavailable"
             }
         }
     }
@@ -32,6 +35,9 @@ final class AppModel {
     @ObservationIgnored let haptics: HapticsService
     @ObservationIgnored let audio: AudioService
     @ObservationIgnored let gameCenter: GameCenterService
+    /// Reklam ve satın alma (belge 8). Ekranlar bunları gözlemler (fiyat, reklamsız durum).
+    let ads: AdService
+    let purchases: PurchaseService
     /// Bu oturumda en az bir birleşme yapıldı mı (ilk birleşme başarımı için).
     @ObservationIgnored private var hasMerged = false
 
@@ -50,6 +56,37 @@ final class AppModel {
         audio = SynthAudioService(config: config.audio, settings: settings)
         gameCenter = config.gameCenter.enabled ? GameKitService(config: config.gameCenter) : DisabledGameCenterService()
         gameCenter.authenticate()
+        ads = GoogleAdService(units: config.ads.units)
+        purchases = StoreKitPurchaseService(productID: config.store.removeAdsProductID)
+    }
+
+    /// Açılışta: satın alımlar, rıza formu (UMP) ve reklam SDK'sı.
+    func startMonetization() async {
+        await purchases.start()
+        await ads.start()
+    }
+
+    /// Oyun bitti (oyun başına bir kez): oyun sonu ekranına geçerken geçiş reklamı, sonra gerekirse izleme izni.
+    func gameDidFinish() {
+        store.recordGameFinished()
+        Task {
+            let pacing = store.adPacing
+            let now = Date().timeIntervalSince1970
+            if pacing.canShowInterstitial(now: now, adsRemoved: purchases.adsRemoved, rules: config.adRules),
+               await ads.showInterstitial() {
+                store.recordInterstitialShown()
+            } else if pacing.shouldAskTracking(rules: config.adRules) {
+                store.recordTrackingAsked()
+                await ads.requestTracking()
+            }
+        }
+    }
+
+    /// Oyun içinde ödüllü reklam: ödül hak edildiyse `true`; reklam yoksa üstten duyuru gösterir.
+    func watchRewardedAdInGame() async -> Bool {
+        let outcome = await ads.showRewarded()
+        if outcome == .unavailable { announcements.append(.adUnavailable) }
+        return outcome == .earned
     }
 
     /// Hamleden sonra: skor tablosu ve başarımlar (belge 9.4). Eşikler yapılandırmada.

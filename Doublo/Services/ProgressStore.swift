@@ -17,6 +17,7 @@ final class ProgressStore {
     private(set) var dailyTasks: DailyTaskBoard
     private(set) var loginStreak: LoginStreak
     private(set) var collection: CharacterCollection
+    private(set) var adPacing: AdPacing
 
     init(persistence: PersistenceService, worlds: [WorldDefinition], rules: Rules, engagement: EngagementRules) {
         self.persistence = persistence
@@ -28,6 +29,7 @@ final class ProgressStore {
         inventory = saved.inventory ?? Inventory(rules: engagement)
         loginStreak = saved.loginStreak ?? LoginStreak()
         collection = saved.collection ?? CharacterCollection.seeded(from: saved.currentGames)
+        adPacing = saved.adPacing ?? AdPacing()
         // Geçici değer; aşağıda ilerleme belli olunca bugünün görevleriyle değiştirilir.
         dailyTasks = saved.dailyTasks ?? DailyTaskBoard(day: -1, tasks: [])
         if let progress = saved.progress {
@@ -101,6 +103,29 @@ final class ProgressStore {
         return spent
     }
 
+    /// Ödüllü reklamdan gelen haklar.
+    func add(_ reward: Reward) {
+        inventory.add(reward)
+        write()
+    }
+
+    // MARK: - Reklam sıklığı (belge 8.1)
+
+    func recordGameFinished() {
+        adPacing.recordGameFinished()
+        write()
+    }
+
+    func recordInterstitialShown(at now: Date = Date()) {
+        adPacing.recordInterstitialShown(at: now.timeIntervalSince1970)
+        write()
+    }
+
+    func recordTrackingAsked() {
+        adPacing.recordTrackingAsked()
+        write()
+    }
+
     // MARK: - Günlük giriş hediyesi
 
     var canClaimLoginGift: Bool { loginStreak.canClaim(today: Self.dayNumber()) }
@@ -108,6 +133,16 @@ final class ProgressStore {
 
     func claimLoginGift() -> Reward? {
         guard let reward = loginStreak.claim(today: Self.dayNumber(), rules: engagement) else { return nil }
+        inventory.add(reward)
+        write()
+        return reward
+    }
+
+    var canDoubleLoginGift: Bool { loginStreak.canDouble(today: Self.dayNumber()) }
+
+    /// Ödüllü reklamdan sonra bugünün hediyesini bir kez daha verir.
+    func doubleLoginGift() -> Reward? {
+        guard let reward = loginStreak.double(today: Self.dayNumber(), rules: engagement) else { return nil }
         inventory.add(reward)
         write()
         return reward
@@ -139,6 +174,7 @@ final class ProgressStore {
 
     private func write() {
         persistence.save(SaveData(currentGames: games, progress: progress, legacyBestScores: nil, inventory: inventory,
-                                  dailyTasks: dailyTasks, loginStreak: loginStreak, collection: collection))
+                                  dailyTasks: dailyTasks, loginStreak: loginStreak, collection: collection,
+                                  adPacing: adPacing))
     }
 }

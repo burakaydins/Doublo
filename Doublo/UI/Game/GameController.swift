@@ -31,6 +31,10 @@ final class GameController {
     @ObservationIgnored private let audio: AudioService
     /// Son seviyeye ulaşıldı; kutlama bitince "Taç takıldı" penceresi açılacak.
     @ObservationIgnored private var winPending = false
+    /// Bu oyunun bitişi reklam sayacına işlendi mi (ikinci şanstan sonra tekrar bitince sayılmaz).
+    @ObservationIgnored private var finishReported = false
+    /// Ödüllü reklam gösterilirken düğmeler kilitli.
+    private(set) var isWatchingAd = false
 
     @ObservationIgnored private var queue: MoveQueue
     @ObservationIgnored private let store: ProgressStore
@@ -50,6 +54,7 @@ final class GameController {
             ?? GameState.new(seed: .random(in: .min ... .max), rules: app.config.rules)
         self.bestScore = app.store.bestScore(in: world.id)
         self.isGameOver = state.isOver(rules: app.config.rules)
+        self.finishReported = isGameOver
     }
 
     var stars: Int { state.stars(rules: rules) }
@@ -78,6 +83,7 @@ final class GameController {
             let over = state.isOver(rules: rules)
             if over && !isGameOver { haptics.gameOver() }
             isGameOver = over
+            if over { reportFinish() }
         }
     }
 
@@ -113,6 +119,7 @@ final class GameController {
         isGameOver = false
         isShowingWinPrompt = false
         winPending = false
+        finishReported = false
         persist()
         onEvent?(.reset(state.board))
     }
@@ -127,10 +134,45 @@ final class GameController {
         onEvent?(.reset(state.board))
     }
 
-    var canUndo: Bool { state.canUndo && store.inventory.undos > 0 }
+    /// Geri alınacak hamle var mı (hak yoksa düğme reklamla çalışır).
+    var canUndo: Bool { state.canUndo && !isShowingWinPrompt && !isWatchingAd }
     var undosLeft: Int { store.inventory.undos }
     var secondChancesLeft: Int { store.inventory.secondChances }
-    var canUseSecondChance: Bool { isGameOver && !state.secondChanceUsed && store.inventory.secondChances > 0 }
+    /// Bu oyunda ikinci şans kullanılabilir mi (hak yoksa düğme reklamla çalışır).
+    var canUseSecondChance: Bool { isGameOver && !state.secondChanceUsed && !isWatchingAd }
+
+    /// Geri al düğmesi: hak varsa harcar, yoksa ödüllü reklamdan sonra +1 hak ekleyip hemen kullanır (belge 3.5, 8.1).
+    func undoTapped() {
+        guard canUndo else { return }
+        if undosLeft > 0 { undo(); return }
+        watchAd(Reward(undos: config.rewards.undoPerRewardedAd)) { $0.undo() }
+    }
+
+    /// İkinci şans düğmesi: hak varsa harcar, yoksa ödüllü reklamdan sonra +1 hak ekleyip hemen kullanır.
+    func secondChanceTapped() {
+        guard canUseSecondChance else { return }
+        if secondChancesLeft > 0 { useSecondChance(); return }
+        watchAd(Reward(secondChances: config.rewards.secondChancePerRewardedAd)) { $0.useSecondChance() }
+    }
+
+    private func watchAd(_ reward: Reward, then use: @escaping (GameController) -> Void) {
+        queue.reset()
+        isWatchingAd = true
+        Task {
+            let earned = await app.watchRewardedAdInGame()
+            isWatchingAd = false
+            guard earned else { return }
+            store.add(reward)
+            use(self)
+        }
+    }
+
+    /// Oyun bitti: geçiş reklamı ve izleme izni kararı (oyun başına bir kez).
+    private func reportFinish() {
+        guard !finishReported else { return }
+        finishReported = true
+        app.gameDidFinish()
+    }
 
     /// İkinci şans (belge 3.5): oyun bitince en düşük seviyeli karakterleri siler, oyun sürer. Oyun başına bir kez.
     func useSecondChance() {
@@ -151,6 +193,7 @@ final class GameController {
         if state.isOver(rules: rules) {
             haptics.gameOver()
             isGameOver = true
+            reportFinish()
         }
     }
 

@@ -80,7 +80,8 @@ struct GameView: View {
                     maxStars: controller.maxStars,
                     secondChances: controller.secondChancesLeft,
                     canUseSecondChance: controller.canUseSecondChance,
-                    onSecondChance: controller.useSecondChance,
+                    needsAd: controller.secondChancesLeft == 0,
+                    onSecondChance: controller.secondChanceTapped,
                     onPlayAgain: controller.newGame
                 )
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
@@ -103,7 +104,7 @@ struct GameView: View {
             Button("game.newGame", role: .destructive, action: controller.newGame)
         }
         .sheet(isPresented: $isShowingSettings) {
-            SettingsView(settings: controller.settings, goldenBoardAvailable: app.store.goldenBoardEarned)
+            SettingsView(app: app)
                 .presentationDetents([.medium])
         }
     }
@@ -153,13 +154,18 @@ struct GameView: View {
             .buttonStyle(.borderedProminent)
 
             Button {
-                controller.undo()
+                controller.undoTapped()
             } label: {
-                Label("game.undo \(controller.undosLeft)", systemImage: "arrow.uturn.backward")
+                if controller.undosLeft > 0 {
+                    Label("game.undo \(controller.undosLeft)", systemImage: "arrow.uturn.backward")
+                } else {
+                    // Hak bitti: reklam izleyince +1 geri al.
+                    Label("game.undo.ad", systemImage: "play.rectangle.fill")
+                }
             }
             .buttonStyle(.bordered)
             .disabled(!controller.canUndo)
-            .accessibilityLabel(Text("game.undo.a11y \(controller.undosLeft)"))
+            .accessibilityLabel(controller.undosLeft > 0 ? Text("game.undo.a11y \(controller.undosLeft)") : Text("game.undo.ad.a11y"))
         }
         .font(.system(.body, design: .rounded, weight: .semibold))
         .controlSize(.large)

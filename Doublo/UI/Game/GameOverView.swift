@@ -9,6 +9,8 @@ struct GameOverView: View {
     /// İkinci şans hakkı ve kullanılabilirliği (oyun başına bir kez).
     let secondChances: Int
     let canUseSecondChance: Bool
+    /// Hak yok: düğme ödüllü reklamla çalışır.
+    let needsAd: Bool
     let onSecondChance: () -> Void
     let onPlayAgain: () -> Void
 
@@ -30,9 +32,13 @@ struct GameOverView: View {
                 if canUseSecondChance {
                     Button(action: onSecondChance) {
                         Label {
-                            Text("gameOver.secondChance \(secondChances)")
+                            if needsAd {
+                                Text("gameOver.secondChance.ad")
+                            } else {
+                                Text("gameOver.secondChance \(secondChances)")
+                            }
                         } icon: {
-                            Image(systemName: "heart.fill")
+                            Image(systemName: needsAd ? "play.rectangle.fill" : "heart.fill")
                         }
                         .frame(maxWidth: .infinity)
                     }

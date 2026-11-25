@@ -348,7 +348,7 @@ Oyun **ücretsiz**. Gelir üç kaynaktan gelir:
 - Oyun ortasında, hamle sırasında **asla** gösterilmez.
 
 **3. Reklamsız paket (uygulama içi satın alma).**
-- Ürün: `com.burakaydin.doublo.removeads`, **tüketilmeyen (non-consumable)**, ~3,99 $.
+- Ürün: `com.burakaydin.doublo.removeads`, **tüketilmeyen (non-consumable)**, 4,99 $ (Türkiye: 199,99 TL).
 - Geçiş reklamlarını tamamen kaldırır.
 - Ödüllü reklamlar **isteğe bağlı olarak kalır** (oyuncu ödül isterse izler).
 - **"Satın alımları geri yükle"** düğmesi ayarlarda zorunludur (Apple kuralı).
@@ -582,6 +582,14 @@ art/
 - Game Center kodu hazır ama kapalı (`gameCenter.enabled=false`): ücretli Apple Developer üyeliği ve App Store Connect'te tanımlanan sıralama/başarımlar gerekiyor (Bölüm 15).
 - Giriş hediyesini reklamla ikiye katlama M7'de (reklamlarla birlikte).
 
+**M7 notları (kullanıcı onayıyla):**
+- Google Mobile Ads SDK (SPM, 13.x) eklendi; Google UMP SDK'sı onunla birlikte geldi. Geliştirmede Google'ın test kimlikleri (`DoubloInfo.plist` ve `GameConfig.json` → `ads.testUnits`). Gerçek kimlikler M9'da `ads.releaseUnits` ve `GADApplicationIdentifier`'a girilecek; o zamana kadar yayın sürümü de test reklamı gösterir. Üçüncü taraf SKAdNetwork listesi de M9'da eklenecek.
+- Geçiş reklamı kararı GameCore'da (`AdPacing`, testli): ilk 3 oyunda yok, iki reklam arasında en az 3 dakika, reklamsız pakette hiç yok. Bir oyunun bitişi bir kez sayılır (ikinci şanstan sonra tekrar bitmesi sayılmaz).
+- Açılışta UMP rıza formu (gerekirse). ATT penceresi 3 oyun bittikten sonra bir kez sorulur. Reklam içerik derecesi "G". AB/İngiltere'de ayarlarda "Gizlilik seçenekleri" düğmesi çıkar.
+- Ödüllü reklam: hak bitince "Geri al +1" ve "İkinci şans (reklam izle)" düğmeleri; izlenince +1 hak eklenip hemen kullanılır. Giriş hediyesi alındıktan sonra günde bir kez reklamla ikiye katlanır. Reklam yoksa "Şu an reklam yok" duyurusu.
+- Reklamsız paket: StoreKit 2, `Doublo.storekit` (yerel test, 199,99 TL, Türkiye vitrini). Yerel satın alma testi Xcode'dan çalıştırınca (Run) çalışır; App Store sandbox'ı ücretli üyelik ve App Store Connect ürünü gerektirir.
+- Ebeveyn kilidi sadece satın almadan önce (çarpma sorusu, çarpan aralıkları `parentalGate`'te). Kilidi kapatmak da soruyu ister, böylece çocuk kendisi kapatamaz.
+
 ---
 
 ## 15. Açık konular
@@ -597,8 +605,12 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [ ] **Gizlilik politikası:** Yayınlanacağı bir web adresi gerekli.
 - [ ] **Destek adresi:** App Store için bir destek URL'si ve e-posta.
 - [ ] **Apple Small Business Program** başvurusu (gelirden Apple payı %15 olsun diye).
-- [ ] **Fiyatlar:** Reklamsız paket fiyatının bölgelere göre ayarlanması.
 - [ ] **Ücretli Apple Developer üyeliği:** Game Center (sıralama, başarımlar), TestFlight ve yayın için gerekli. Üyelik gelince App Store Connect'te kimlikler tanımlanıp `gameCenter.enabled` açılacak.
+- [x] **M7 · SDK eklenmesi:** Google Mobile Ads SDK (Swift Package Manager) ve onun getirdiği Google UMP SDK'sı eklendi (kullanıcı onayı).
+- [x] **M7 · AdMob hesabı:** Geliştirmede Google'ın test kimlikleri. Gerçek uygulama ve reklam birimi kimlikleri yayından önce (M9/M10) AdMob hesabından alınıp girilecek.
+- [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.
+- [x] **M7 · Ebeveyn kilidi kapsamı:** Sadece satın almadan önce. "Satın alımları geri yükle" kilitsiz.
+- [x] **Fiyatlar (reklamsız paket):** 4,99 $, Türkiye 199,99 TL. Diğer bölgeler App Store Connect'te 4,99 $ fiyat basamağına göre.
 
 ---
 

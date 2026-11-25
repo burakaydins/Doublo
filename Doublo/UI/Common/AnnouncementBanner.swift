@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Üstten kayan kısa duyuru: yeni dünya açıldı ya da altın tahta kazanıldı. Birkaç saniye sonra kendiliğinden kalkar.
+/// Üstten kayan kısa duyuru: yeni dünya, altın tahta, görev, yeni karakter ya da "reklam yok". Birkaç saniye sonra kendiliğinden kalkar.
 struct AnnouncementBanner: View {
     let announcement: AppModel.Announcement
     let app: AppModel
@@ -54,6 +54,10 @@ struct AnnouncementBanner: View {
             if let character = app.world(id: worldID)?.character(forLevel: level) {
                 CharacterPortrait(character: character, expression: .wow)
             }
+        case .adUnavailable:
+            Image(systemName: "wifi.exclamationmark")
+                .font(.system(size: 30))
+                .foregroundStyle(.secondary)
         }
     }
 
@@ -64,6 +68,7 @@ struct AnnouncementBanner: View {
         case .taskCompleted: Text("task.completed.title")
         case .dailyBonus: Text("task.bonus.title")
         case .newCharacter: Text("album.new.title")
+        case .adUnavailable: Text("ad.unavailable.title")
         }
     }
 
@@ -82,6 +87,8 @@ struct AnnouncementBanner: View {
             RewardLabel(reward: reward).foregroundStyle(.primary)
         case .newCharacter(let worldID, let level):
             Text(LocalizedStringKey(app.world(id: worldID)?.character(forLevel: level)?.nameKey ?? ""))
+        case .adUnavailable:
+            Text("ad.unavailable.subtitle")
         }
     }
 }

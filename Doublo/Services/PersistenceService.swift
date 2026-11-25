@@ -13,6 +13,8 @@ struct SaveData: Codable, Sendable {
     var dailyTasks: DailyTaskBoard?
     var loginStreak: LoginStreak?
     var collection: CharacterCollection?
+    /// M7: biten oyun sayısı ve son geçiş reklamı; eski kayıtlarda yok.
+    var adPacing: AdPacing?
 
     private enum CodingKeys: String, CodingKey {
         case currentGames
@@ -22,6 +24,7 @@ struct SaveData: Codable, Sendable {
         case dailyTasks
         case loginStreak
         case collection
+        case adPacing
     }
 }
 

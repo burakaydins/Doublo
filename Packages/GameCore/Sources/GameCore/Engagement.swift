@@ -232,6 +232,8 @@ public struct LoginStreak: Hashable, Codable, Sendable {
     public private(set) var lastClaimDay: Int?
     /// Son alınan ödülün sırası (0'dan başlar).
     public private(set) var lastIndex: Int = -1
+    /// Ödülün reklamla ikiye katlandığı gün (günde bir kez).
+    public private(set) var doubledDay: Int?
 
     public init() {}
 
@@ -251,6 +253,18 @@ public struct LoginStreak: Hashable, Codable, Sendable {
         lastClaimDay = today
         lastIndex = index
         return rules.loginRewards[index]
+    }
+
+    /// Bugün alınan ödül henüz ikiye katlanmadı mı?
+    public func canDouble(today: Int) -> Bool {
+        lastClaimDay == today && doubledDay != today && lastIndex >= 0
+    }
+
+    /// Ödüllü reklamdan sonra: bugünün ödülünü bir kez daha verir.
+    public mutating func double(today: Int, rules: EngagementRules) -> Reward? {
+        guard canDouble(today: today), rules.loginRewards.indices.contains(lastIndex) else { return nil }
+        doubledDay = today
+        return rules.loginRewards[lastIndex]
     }
 }
 

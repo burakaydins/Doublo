@@ -75,7 +75,7 @@ struct WorldMapView: View {
             }
         }
         .sheet(isPresented: $isShowingSettings) {
-            SettingsView(settings: app.settings, goldenBoardAvailable: store.goldenBoardEarned)
+            SettingsView(app: app)
                 .presentationDetents([.medium])
         }
     }

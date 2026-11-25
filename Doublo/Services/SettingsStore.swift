@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Oyuncu tercihleri (ses, müzik, titreşim). `UserDefaults`'ta saklanır.
+/// Oyuncu tercihleri (ses, müzik, titreşim, ebeveyn kilidi). `UserDefaults`'ta saklanır.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -10,6 +10,7 @@ final class SettingsStore {
         static let music = "settings.musicEnabled"
         static let haptics = "settings.hapticsEnabled"
         static let goldenBoard = "settings.goldenBoardEnabled"
+        static let parentalGate = "settings.parentalGateEnabled"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -21,12 +22,16 @@ final class SettingsStore {
     /// Altın tahta kazanıldıysa bütün dünyalarda kullanılsın mı (belge 3.3).
     var goldenBoardEnabled: Bool { didSet { defaults.set(goldenBoardEnabled, forKey: Key.goldenBoard) } }
 
+    /// Satın almadan önce ebeveyn kilidi sorusu (belge 8.3). Varsayılan açık.
+    var parentalGateEnabled: Bool { didSet { defaults.set(parentalGateEnabled, forKey: Key.parentalGate) } }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        defaults.register(defaults: [Key.sound: true, Key.music: true, Key.haptics: true, Key.goldenBoard: true])
+        defaults.register(defaults: [Key.sound: true, Key.music: true, Key.haptics: true, Key.goldenBoard: true, Key.parentalGate: true])
         soundEnabled = defaults.bool(forKey: Key.sound)
         musicEnabled = defaults.bool(forKey: Key.music)
         hapticsEnabled = defaults.bool(forKey: Key.haptics)
         goldenBoardEnabled = defaults.bool(forKey: Key.goldenBoard)
+        parentalGateEnabled = defaults.bool(forKey: Key.parentalGate)
     }
 }
