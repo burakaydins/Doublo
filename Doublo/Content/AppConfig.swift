@@ -136,13 +136,13 @@ struct AppConfig: Sendable {
     }
 
     /// Haptik desenleri (belge 7.1). Şiddet ve keskinlik 0–1.
-    struct Haptics: Decodable, Sendable {
-        struct Tap: Decodable, Sendable {
-            let intensity: Double
-            let sharpness: Double
-        }
+    struct HapticTap: Decodable, Sendable {
+        let intensity: Double
+        let sharpness: Double
+    }
 
-        let swipe: Tap
+    struct Haptics: Decodable, Sendable {
+        let swipe: HapticTap
         /// Seviye 2 ve 6 için [en düşük, en yüksek] şiddet; arası doğrusal.
         let mergeIntensity: [Double]
         let mergeSharpness: Double
@@ -176,20 +176,10 @@ struct AppConfig: Sendable {
 
     /// Game Center (belge 9.4). Ücretli Apple Developer üyeliği gelene kadar `enabled: false`.
     struct GameCenter: Decodable, Sendable {
-        struct Achievement: Decodable, Sendable {
-            enum Kind: String, Decodable, Sendable {
-                case merges, stars, worldsUnlocked, crowns, collection, loginStreak
-            }
-
-            let id: String
-            let kind: Kind
-            let threshold: Int
-        }
-
         let enabled: Bool
         let worldLeaderboardPrefix: String
         let starsLeaderboard: String
-        let achievements: [Achievement]
+        let achievements: [GameCenterAchievement]
     }
 
     /// Reklam birimleri (belge 8.3). Geliştirmede Google'ın test kimlikleri; gerçek kimlikler sadece yayın sürümünde.
@@ -288,4 +278,15 @@ struct AppConfig: Sendable {
         }
         return try AppConfig(data: Data(contentsOf: url))
     }
+}
+
+/// Game Center başarımı: hangi değer, hangi eşiğe ulaşınca (belge 9.4).
+struct GameCenterAchievement: Decodable, Sendable {
+    enum Kind: String, Decodable, Sendable {
+        case merges, stars, worldsUnlocked, crowns, collection, loginStreak
+    }
+
+    let id: String
+    let kind: Kind
+    let threshold: Int
 }

@@ -8,4 +8,9 @@ line_length:
   warning: 140
   error: 200
 identifier_name:
-  excluded: [id, x, y, i, j, dx, dy]
+  # Koordinat/geometri adları (r: yarıçap ya da satır, c: sütun ya da merkez, t: 0–1 ilerleme, w/h: en/boy, u/v: doku
+  # koordinatı, k/n: sayaç) ve veri biçiminden gelen adlar (yön .up, hamlede from/to, çizim JSON'undaki z ve bg).
+  excluded: [id, x, y, i, j, dx, dy, x0, r, c, t, w, h, u, v, z, k, n, up, to, bg]
+cyclomatic_complexity:
+  # Dünya kimliğine göre seçim yapan uzun switch'ler (ortam animasyonu) tek karar sayılır.
+  ignores_case_statements: true

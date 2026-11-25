@@ -46,7 +46,7 @@ public enum Mover {
         for line in board.lines(for: direction) {
             var nextSlot = 0
             // Bu satırda en son yerleşen karakter, yeri ve bu hamlede birleşmiş olup olmadığı.
-            var last: (tile: Tile, slot: Int, merged: Bool)?
+            var last: Placed?
 
             for from in line {
                 guard let tile = board[from] else { continue }
@@ -60,12 +60,12 @@ public enum Mover {
                     moves.append(TileMove(tileID: tile.id, from: from, to: target))
                     merges.append(Merge(sourceIDs: [previous.tile.id, tile.id], result: newTile, position: target))
                     score += Scoring.points(forCreatedLevel: newTile.level)
-                    last = (newTile, previous.slot, true)
+                    last = Placed(tile: newTile, slot: previous.slot, merged: true)
                 } else {
                     let target = line[nextSlot]
                     result[target] = tile
                     moves.append(TileMove(tileID: tile.id, from: from, to: target))
-                    last = (tile, nextSlot, false)
+                    last = Placed(tile: tile, slot: nextSlot, merged: false)
                     nextSlot += 1
                 }
             }
@@ -87,4 +87,11 @@ public enum Mover {
         }
         return false
     }
+}
+
+/// Satırda en son yerleşen karakter, yeri ve bu hamlede birleşmiş olup olmadığı.
+private struct Placed {
+    let tile: Tile
+    let slot: Int
+    let merged: Bool
 }

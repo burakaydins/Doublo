@@ -46,7 +46,7 @@ struct MoveTests {
             [1, 0, 0, 2],
             [1, 0, 0, 0],
             [0, 0, 3, 2],
-            [1, 0, 3, 0],
+            [1, 0, 3, 0]
         ])
         var id = 100
         let up = Mover.slide(board, .up, maxLevel: rules.maxLevel, nextTileID: &id)
@@ -54,14 +54,14 @@ struct MoveTests {
             [2, 0, 4, 3],
             [1, 0, 0, 0],
             [0, 0, 0, 0],
-            [0, 0, 0, 0],
+            [0, 0, 0, 0]
         ])
         let down = Mover.slide(board, .down, maxLevel: rules.maxLevel, nextTileID: &id)
         #expect(down?.board.levels == [
             [0, 0, 0, 0],
             [0, 0, 0, 0],
             [1, 0, 0, 0],
-            [2, 0, 4, 3],
+            [2, 0, 4, 3]
         ])
     }
 
@@ -72,17 +72,17 @@ struct MoveTests {
         #expect(Scoring.points(forCreatedLevel: 11) == 2048)
     }
 
-    @Test func birlesmeKayitlariAnimasyonIcinDogru() {
+    @Test func birlesmeKayitlariAnimasyonIcinDogru() throws {
         let (_, outcome) = slideRow([1, 1, 0, 2])
-        let o = try! #require(outcome)
-        #expect(o.merges.count == 1)
-        let merge = o.merges[0]
+        let moved = try #require(outcome)
+        #expect(moved.merges.count == 1)
+        let merge = moved.merges[0]
         #expect(merge.sourceIDs == [1, 2])
         #expect(merge.result.level == 2)
         #expect(merge.result.id == 1000)
         #expect(merge.position == Position(row: 0, col: 0))
         // Seviye 2 karakteri (id 3) 3. sütundan 2. sütuna kaydı
-        #expect(o.moves.contains(TileMove(tileID: 3, from: Position(row: 0, col: 3), to: Position(row: 0, col: 1))))
-        #expect(o.highestCreatedLevel == 2)
+        #expect(moved.moves.contains(TileMove(tileID: 3, from: Position(row: 0, col: 3), to: Position(row: 0, col: 1))))
+        #expect(moved.highestCreatedLevel == 2)
     }
 }

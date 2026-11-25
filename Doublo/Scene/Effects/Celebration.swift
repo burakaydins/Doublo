@@ -44,7 +44,7 @@ struct Celebration {
             let spin = SKAction.rotate(byAngle: .random(in: -6...6), duration: duration)
             // Kâğıt gibi dönme: yatayda daralıp genişler.
             let flutter = SKAction.repeatForever(.sequence([
-                .scaleX(to: 0.2, duration: 0.18), .scaleX(to: 1, duration: 0.18),
+                .scaleX(to: 0.2, duration: 0.18), .scaleX(to: 1, duration: 0.18)
             ]))
             piece.run(flutter)
             piece.run(.sequence([.group([fall, spin]), .removeFromParent()]))
@@ -73,7 +73,7 @@ struct Celebration {
                 .wait(forDuration: delay),
                 .group([.sequence([grow, .wait(forDuration: duration * 0.1), shrink]),
                         .rotate(byAngle: .pi / 2, duration: duration * 0.6)]),
-                .removeFromParent(),
+                .removeFromParent()
             ]))
         }
     }

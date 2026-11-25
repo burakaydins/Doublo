@@ -4,37 +4,37 @@ import Testing
 @Suite("Kaydırma kuyruğu")
 struct MoveQueueTests {
     @Test func bostaykenHemenCalisir() {
-        var q = MoveQueue(capacity: 1)
-        #expect(q.submit(.left) == .left)
-        #expect(q.isBusy)
+        var queue = MoveQueue(capacity: 1)
+        #expect(queue.submit(.left) == .left)
+        #expect(queue.isBusy)
     }
 
     @Test func mesgulkenBirTaneBekletir() {
-        var q = MoveQueue(capacity: 1)
-        _ = q.submit(.left)
-        #expect(q.submit(.up) == nil)
+        var queue = MoveQueue(capacity: 1)
+        _ = queue.submit(.left)
+        #expect(queue.submit(.up) == nil)
         // Kuyruk dolu: fazlası atılır
-        #expect(q.submit(.right) == nil)
-        #expect(q.finish() == .up)
-        #expect(q.isBusy)
-        #expect(q.finish() == nil)
-        #expect(!q.isBusy)
+        #expect(queue.submit(.right) == nil)
+        #expect(queue.finish() == .up)
+        #expect(queue.isBusy)
+        #expect(queue.finish() == nil)
+        #expect(!queue.isBusy)
     }
 
     @Test func kapasiteSifirsaBeklemez() {
-        var q = MoveQueue(capacity: 0)
-        _ = q.submit(.left)
-        #expect(q.submit(.up) == nil)
-        #expect(q.finish() == nil)
-        #expect(q.submit(.down) == .down)
+        var queue = MoveQueue(capacity: 0)
+        _ = queue.submit(.left)
+        #expect(queue.submit(.up) == nil)
+        #expect(queue.finish() == nil)
+        #expect(queue.submit(.down) == .down)
     }
 
     @Test func sifirlaninca() {
-        var q = MoveQueue(capacity: 1)
-        _ = q.submit(.left)
-        _ = q.submit(.up)
-        q.reset()
-        #expect(!q.isBusy)
-        #expect(q.submit(.down) == .down)
+        var queue = MoveQueue(capacity: 1)
+        _ = queue.submit(.left)
+        _ = queue.submit(.up)
+        queue.reset()
+        #expect(!queue.isBusy)
+        #expect(queue.submit(.down) == .down)
     }
 }

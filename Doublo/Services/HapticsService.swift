@@ -82,7 +82,7 @@ final class CoreHapticsService: HapticsService {
                 let top = config.mergeIntensity.last ?? 1
                 return [
                     Self.tap(at: 0, intensity: top, sharpness: config.mergeSharpness),
-                    Self.tap(at: config.doubleGapMs / 1000, intensity: top, sharpness: config.mergeSharpness),
+                    Self.tap(at: config.doubleGapMs / 1000, intensity: top, sharpness: config.mergeSharpness)
                 ]
             }
             return
@@ -114,11 +114,11 @@ final class CoreHapticsService: HapticsService {
                     eventType: .hapticContinuous,
                     parameters: [
                         CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.45),
-                        CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.25),
+                        CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.25)
                     ],
                     relativeTime: 0,
                     duration: duration
-                ),
+                )
             ]
             for index in 0..<taps {
                 let progress = Double(index) / Double(taps)
@@ -135,7 +135,7 @@ final class CoreHapticsService: HapticsService {
                 eventType: .hapticContinuous,
                 parameters: [
                     CHHapticEventParameter(parameterID: .hapticIntensity, value: Float(config.gameOverIntensity)),
-                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.15),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.15)
                 ],
                 relativeTime: 0,
                 duration: duration
@@ -147,7 +147,7 @@ final class CoreHapticsService: HapticsService {
                 parameterID: .hapticIntensityControl,
                 controlPoints: [
                     .init(relativeTime: 0, value: 1),
-                    .init(relativeTime: config.gameOverDurationSec, value: 0),
+                    .init(relativeTime: config.gameOverDurationSec, value: 0)
                 ],
                 relativeTime: 0
             )]
@@ -161,7 +161,7 @@ final class CoreHapticsService: HapticsService {
             eventType: .hapticTransient,
             parameters: [
                 CHHapticEventParameter(parameterID: .hapticIntensity, value: Float(min(max(intensity, 0), 1))),
-                CHHapticEventParameter(parameterID: .hapticSharpness, value: Float(min(max(sharpness, 0), 1))),
+                CHHapticEventParameter(parameterID: .hapticSharpness, value: Float(min(max(sharpness, 0), 1)))
             ],
             relativeTime: time
         )

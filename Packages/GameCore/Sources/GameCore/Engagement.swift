@@ -17,6 +17,8 @@ public struct Reward: Hashable, Codable, Sendable {
         Reward(undos: lhs.undos + rhs.undos, secondChances: lhs.secondChances + rhs.secondChances)
     }
 
+    public static func += (lhs: inout Reward, rhs: Reward) { lhs = lhs + rhs }
+
     public var isEmpty: Bool { undos == 0 && secondChances == 0 }
 }
 
@@ -56,24 +58,24 @@ public struct EngagementRules: Sendable {
     }
 
     private struct File: Decodable {
-        struct InventorySection: Decodable { let startUndos: Int; let startSecondChances: Int }
-        struct DailySection: Decodable {
-            let tasksPerDay: Int
-            let createCountRange: [Int]
-            let createLevelRange: [Int]
-            let createDifficulty: Double
-            let scoreTargets: [Int]
-            let reachLevelOptions: [Int]
-            let taskRewards: [Reward]
-            let bonusReward: Reward
-        }
-        struct LoginGiftSection: Decodable { let rewards: [Reward] }
-
         let inventory: InventorySection
         let daily: DailySection
         let loginGift: LoginGiftSection
     }
 }
+
+private struct InventorySection: Decodable { let startUndos: Int; let startSecondChances: Int }
+private struct DailySection: Decodable {
+    let tasksPerDay: Int
+    let createCountRange: [Int]
+    let createLevelRange: [Int]
+    let createDifficulty: Double
+    let scoreTargets: [Int]
+    let reachLevelOptions: [Int]
+    let taskRewards: [Reward]
+    let bonusReward: Reward
+}
+private struct LoginGiftSection: Decodable { let rewards: [Reward] }
 
 // MARK: - Envanter
 
@@ -211,7 +213,8 @@ public struct DailyTaskBoard: Hashable, Codable, Sendable {
     /// Bir hamlenin sonucunu görevlere işler. Biten görevlerin ve (ilk kez) bonusun ödülünü döndürür.
     public mutating func record(world: String, createdLevels: [Int], score: Int, scoreGained: Int, rules: EngagementRules) -> RecordResult {
         var completed: [DailyTask] = []
-        for index in tasks.indices where tasks[index].record(world: world, createdLevels: createdLevels, score: score, scoreGained: scoreGained) {
+        for index in tasks.indices
+        where tasks[index].record(world: world, createdLevels: createdLevels, score: score, scoreGained: scoreGained) {
             completed.append(tasks[index])
         }
         var reward = completed.reduce(Reward()) { $0 + $1.reward }
@@ -219,7 +222,7 @@ public struct DailyTaskBoard: Hashable, Codable, Sendable {
         if allDone && !bonusClaimed {
             bonusClaimed = true
             bonus = true
-            reward = reward + rules.bonusReward
+            reward += rules.bonusReward
         }
         return RecordResult(completed: completed, bonusEarned: bonus, reward: reward)
     }

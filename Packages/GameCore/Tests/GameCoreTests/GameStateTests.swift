@@ -4,7 +4,7 @@ import Testing
 
 @Suite("Oyun durumu")
 struct GameStateTests {
-    func tileCount(_ g: GameState) -> Int { g.board.tiles.count }
+    func tileCount(_ game: GameState) -> Int { game.board.tiles.count }
 
     @Test func yeniOyunIkiKarakterleBaslar() {
         let game = GameState.new(seed: 1, rules: rules)
@@ -14,13 +14,13 @@ struct GameStateTests {
     }
 
     @Test func ayniTohumAyniOyun() {
-        var a = GameState.new(seed: 99, rules: rules)
-        var b = GameState.new(seed: 99, rules: rules)
-        for d in [Direction.left, .up, .right, .down, .left, .up, .left, .down] {
-            _ = a.move(d, rules: rules)
-            _ = b.move(d, rules: rules)
+        var first = GameState.new(seed: 99, rules: rules)
+        var second = GameState.new(seed: 99, rules: rules)
+        for direction in [Direction.left, .up, .right, .down, .left, .up, .left, .down] {
+            _ = first.move(direction, rules: rules)
+            _ = second.move(direction, rules: rules)
         }
-        #expect(a == b)
+        #expect(first == second)
     }
 
     @Test func hareketsizKaydirmadaKarakterGelmez() {
@@ -28,7 +28,7 @@ struct GameStateTests {
             [1, 2, 0, 0],
             [3, 4, 0, 0],
             [0, 0, 0, 0],
-            [0, 0, 0, 0],
+            [0, 0, 0, 0]
         ]), seed: 5)
         let before = game
         let left = game.move(.left, rules: rules)
@@ -38,15 +38,15 @@ struct GameStateTests {
         #expect(game == before)
     }
 
-    @Test func gecerliHamledeTekKarakterGelir() {
+    @Test func gecerliHamledeTekKarakterGelir() throws {
         var game = GameState(board: Board.make([
             [1, 1, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0],
-            [0, 0, 0, 0],
+            [0, 0, 0, 0]
         ]), seed: 5)
         let resultOpt = game.move(.left, rules: rules)
-        let result = try! #require(resultOpt)
+        let result = try #require(resultOpt)
         #expect(result.spawned != nil)
         #expect(tileCount(game) == 2)
         #expect(game.score == 4)
@@ -73,16 +73,16 @@ struct GameStateTests {
         #expect(!undoneAgain)
     }
 
-    @Test func geriAlinsaBileYildizKalir() {
+    @Test func geriAlinsaBileYildizKalir() throws {
         let max7 = 7
         var game = GameState(board: Board.make([
             [6, 6, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0],
-            [0, 0, 0, 0],
+            [0, 0, 0, 0]
         ]), seed: 11)
         let resultOpt = game.move(.left, rules: rules)
-        let result = try! #require(resultOpt)
+        let result = try #require(resultOpt)
         #expect(result.newStars == 1)
         #expect(game.maxLevelReached == max7)
         let undone = game.undo()
@@ -92,16 +92,16 @@ struct GameStateTests {
         #expect(game.stars(rules: rules) == 1)
     }
 
-    @Test func sonSeviyeIlkKezOlusunca() {
-        let m = rules.maxLevel
+    @Test func sonSeviyeIlkKezOlusunca() throws {
+        let top = rules.maxLevel
         var game = GameState(board: Board.make([
-            [m - 1, m - 1, 0, 0],
+            [top - 1, top - 1, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0],
-            [0, 0, 0, 0],
+            [0, 0, 0, 0]
         ]), seed: 11)
         let resultOpt = game.move(.left, rules: rules)
-        let result = try! #require(resultOpt)
+        let result = try #require(resultOpt)
         #expect(result.reachedMaxLevel)
         // Oyun devam edebilir
         #expect(!game.isOver(rules: rules))
@@ -112,7 +112,7 @@ struct GameStateTests {
             [1, 2, 1, 2],
             [2, 1, 2, 1],
             [1, 2, 1, 2],
-            [2, 1, 2, 1],
+            [2, 1, 2, 1]
         ]), seed: 1)
         #expect(full.isOver(rules: rules))
 
@@ -120,33 +120,33 @@ struct GameStateTests {
             [1, 2, 1, 2],
             [2, 1, 2, 1],
             [1, 2, 1, 2],
-            [2, 1, 2, 2],
+            [2, 1, 2, 2]
         ]), seed: 1)
         #expect(!fullButMergeable.isOver(rules: rules))
 
-        let m = rules.maxLevel
+        let top = rules.maxLevel
         let fullWithMaxPair = GameState(board: Board.make([
-            [m, m, 1, 2],
+            [top, top, 1, 2],
             [2, 1, 2, 1],
             [1, 2, 1, 2],
-            [2, 1, 2, 1],
+            [2, 1, 2, 1]
         ]), seed: 1)
         #expect(fullWithMaxPair.isOver(rules: rules))
 
         #expect(!GameState.new(seed: 1, rules: rules).isOver(rules: rules))
     }
 
-    @Test func ikinciSansEnKucukleriSiler() {
+    @Test func ikinciSansEnKucukleriSiler() throws {
         let board = Board.make([
             [1, 2, 1, 2],
             [2, 1, 2, 1],
             [3, 4, 3, 4],
-            [4, 3, 4, 3],
+            [4, 3, 4, 3]
         ])
         var game = GameState(board: board, seed: 21)
         #expect(game.isOver(rules: rules))
         let removedOpt = game.useSecondChance(rules: rules)
-        let removed = try! #require(removedOpt)
+        let removed = try #require(removedOpt)
         #expect(removed.count == rules.secondChanceRemoveCount)
         #expect(removed.allSatisfy { $0.level == 1 })
         #expect(game.board.tiles.count == 16 - rules.secondChanceRemoveCount)
@@ -160,16 +160,16 @@ struct GameStateTests {
         #expect(removedAgain?.map(\.id) == removed.map(\.id))
     }
 
-    @Test func ikinciSansSeviyeSirasiyla() {
+    @Test func ikinciSansSeviyeSirasiyla() throws {
         // Sadece bir tane seviye 1 var: o ve iki tane seviye 2 silinir
         var game = GameState(board: Board.make([
             [1, 2, 3, 4],
             [3, 4, 2, 3],
             [4, 3, 4, 5],
-            [5, 4, 5, 4],
+            [5, 4, 5, 4]
         ]), seed: 4)
         let removedOpt = game.useSecondChance(rules: rules)
-        let removed = try! #require(removedOpt)
+        let removed = try #require(removedOpt)
         #expect(removed.map(\.level).sorted() == [1, 2, 2])
     }
 
@@ -182,7 +182,7 @@ struct GameStateTests {
             [1, 2, 1, 2],
             [2, 1, 2, 1],
             [1, 2, 1, 2],
-            [2, 1, 2, 1],
+            [2, 1, 2, 1]
         ]), seed: 1)
         let first = game.useSecondChance(rules: rules)
         #expect(first != nil)
@@ -190,7 +190,7 @@ struct GameStateTests {
             [1, 2, 1, 2],
             [2, 1, 2, 1],
             [1, 2, 1, 2],
-            [2, 1, 2, 1],
+            [2, 1, 2, 1]
         ]), seed: 1, secondChanceUsed: true)
         let second = game.useSecondChance(rules: rules)
         #expect(second == nil)
@@ -198,15 +198,15 @@ struct GameStateTests {
 
     @Test func kaydedipGeriYukleyinceAyniDevamEder() throws {
         var game = GameState.new(seed: 77, rules: rules)
-        for d in [Direction.left, .up, .right, .down, .left] { _ = game.move(d, rules: rules) }
+        for direction in [Direction.left, .up, .right, .down, .left] { _ = game.move(direction, rules: rules) }
 
         let data = try JSONEncoder().encode(game)
         var restored = try JSONDecoder().decode(GameState.self, from: data)
         #expect(restored == game)
 
-        for d in [Direction.up, .left, .down, .right, .up, .left] {
-            _ = game.move(d, rules: rules)
-            _ = restored.move(d, rules: rules)
+        for direction in [Direction.up, .left, .down, .right, .up, .left] {
+            _ = game.move(direction, rules: rules)
+            _ = restored.move(direction, rules: rules)
         }
         #expect(restored == game)
     }

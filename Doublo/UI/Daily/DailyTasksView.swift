@@ -82,7 +82,11 @@ struct InventoryRow: View {
     var body: some View {
         HStack(spacing: 20) {
             Label { Text("inventory.undo \(inventory.undos)") } icon: { Image(systemName: "arrow.uturn.backward") }
-            Label { Text("inventory.secondChance \(inventory.secondChances)") } icon: { Image(systemName: "heart.fill").foregroundStyle(.pink) }
+            Label {
+                Text("inventory.secondChance \(inventory.secondChances)")
+            } icon: {
+                Image(systemName: "heart.fill").foregroundStyle(.pink)
+            }
         }
         .font(.system(.body, design: .rounded, weight: .semibold))
     }

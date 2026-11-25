@@ -149,7 +149,7 @@ final class TileNode: SKNode {
             let step = timing.worryTrembleDuration
             let jitter = SKAction.sequence([
                 .rotate(toAngle: angle, duration: step),
-                .rotate(toAngle: -angle, duration: step),
+                .rotate(toAngle: -angle, duration: step)
             ])
             content.run(.repeatForever(jitter), withKey: "tremble")
         } else {
@@ -167,7 +167,7 @@ final class TileNode: SKNode {
             .run { [weak self] in
                 guard let self else { return }
                 self.show(self.baseExpression)
-            },
+            }
         ]), withKey: "joy")
     }
 
@@ -209,7 +209,7 @@ final class TileNode: SKNode {
         let crouch = scaleTo((1 + squash, 1 - squash), duration: total * 0.15)
         let up = SKAction.group([
             .moveBy(x: 0, y: height, duration: total * 0.35),
-            scaleTo((1 - squash / 2, 1 + squash), duration: total * 0.35),
+            scaleTo((1 - squash / 2, 1 + squash), duration: total * 0.35)
         ])
         up.timingMode = .easeOut
         let down = SKAction.moveBy(x: 0, y: -height, duration: total * 0.25)

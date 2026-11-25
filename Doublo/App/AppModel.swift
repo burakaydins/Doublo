@@ -96,9 +96,9 @@ final class AppModel {
         gameCenter.submit(totalStars: store.totalStars)
         let crowns = store.progress.worlds.values.filter { $0.stars >= store.starsPerWorld }.count
         let unlocked = worlds.filter { store.isUnlocked($0.id) }.count
-        let values: [AppConfig.GameCenter.Achievement.Kind: Int] = [
+        let values: [GameCenterAchievement.Kind: Int] = [
             .merges: hasMerged ? 1 : 0, .stars: store.totalStars, .worldsUnlocked: unlocked, .crowns: crowns,
-            .collection: store.collection.count, .loginStreak: store.loginStreak.lastIndex + 1,
+            .collection: store.collection.count, .loginStreak: store.loginStreak.lastIndex + 1
         ]
         let earned = config.gameCenter.achievements.filter { (values[$0.kind] ?? 0) >= $0.threshold }.map(\.id)
         gameCenter.report(achievementIDs: Set(earned))

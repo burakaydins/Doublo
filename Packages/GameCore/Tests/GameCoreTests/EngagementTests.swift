@@ -3,7 +3,11 @@ import Testing
 @testable import GameCore
 
 let engagement: EngagementRules = {
-    do { return try EngagementRules(gameConfigJSON: Data(contentsOf: configURL)) } catch { fatalError("GameConfig.json okunamadı: \(error)") }
+    do {
+        return try EngagementRules(gameConfigJSON: Data(contentsOf: configURL))
+    } catch {
+        fatalError("GameConfig.json okunamadı: \(error)")
+    }
 }()
 
 @Suite("Envanter")
@@ -37,10 +41,10 @@ struct DailyTaskTests {
     let worlds = ["fruit", "animal"]
 
     @Test func herGunAyniGorevlerGelir() {
-        let a = DailyTaskBoard.generate(day: 20_000, unlockedWorlds: worlds, maxLevel: rules.maxLevel, rules: engagement)
-        let b = DailyTaskBoard.generate(day: 20_000, unlockedWorlds: worlds, maxLevel: rules.maxLevel, rules: engagement)
-        #expect(a == b)
-        #expect(a.tasks.count == engagement.tasksPerDay)
+        let first = DailyTaskBoard.generate(day: 20_000, unlockedWorlds: worlds, maxLevel: rules.maxLevel, rules: engagement)
+        let second = DailyTaskBoard.generate(day: 20_000, unlockedWorlds: worlds, maxLevel: rules.maxLevel, rules: engagement)
+        #expect(first == second)
+        #expect(first.tasks.count == engagement.tasksPerDay)
     }
 
     @Test func gorevlerSadeceAcikDunyalardan() {
@@ -63,7 +67,7 @@ struct DailyTaskTests {
         // İkinci görev bitmez: bonus devreye girmesin, sadece görevin ödülü ölçülsün.
         var board = DailyTaskBoard(day: 1, tasks: [
             DailyTask(goal: .create(world: "fruit", level: 3, count: 2), reward: Reward(undos: 1, secondChances: 0)),
-            DailyTask(goal: .score(points: 1_000_000), reward: Reward(undos: 5, secondChances: 0)),
+            DailyTask(goal: .score(points: 1_000_000), reward: Reward(undos: 5, secondChances: 0))
         ])
         var r = board.record(world: "fruit", createdLevels: [3], score: 10, scoreGained: 10, rules: engagement)
         #expect(r.completed.isEmpty)
@@ -79,7 +83,7 @@ struct DailyTaskTests {
     @Test func skorVeSeviyeGorevleri() {
         var board = DailyTaskBoard(day: 1, tasks: [
             DailyTask(goal: .score(points: 1000), reward: Reward(undos: 1, secondChances: 0)),
-            DailyTask(goal: .reachLevel(level: 8), reward: Reward(undos: 0, secondChances: 1)),
+            DailyTask(goal: .reachLevel(level: 8), reward: Reward(undos: 0, secondChances: 1))
         ])
         let first = board.record(world: "sea", createdLevels: [], score: 999, scoreGained: 999, rules: engagement)
         #expect(first.completed.isEmpty)
@@ -90,7 +94,7 @@ struct DailyTaskTests {
     @Test func esikZatenAsilmisOyunSkorGoreviniBitirmez() {
         var board = DailyTaskBoard(day: 1, tasks: [
             DailyTask(goal: .score(points: 2000), reward: Reward(undos: 1)),
-            DailyTask(goal: .score(points: 1_000_000), reward: Reward(undos: 1)),
+            DailyTask(goal: .score(points: 1_000_000), reward: Reward(undos: 1))
         ])
         let old = board.record(world: "fruit", createdLevels: [], score: 3000, scoreGained: 16, rules: engagement)
         #expect(old.completed.isEmpty)
@@ -103,7 +107,7 @@ struct DailyTaskTests {
         // Görev o gün bir birleştirmeyle o seviyeye ulaşınca biter; eski oyundan kalan büyük karakter saymaz.
         var board = DailyTaskBoard(day: 1, tasks: [
             DailyTask(goal: .reachLevel(level: 7), reward: Reward(undos: 1)),
-            DailyTask(goal: .score(points: 1_000_000), reward: Reward(undos: 1)),
+            DailyTask(goal: .score(points: 1_000_000), reward: Reward(undos: 1))
         ])
         let small = board.record(world: "animal", createdLevels: [2], score: 600, scoreGained: 600, rules: engagement)
         #expect(small.completed.isEmpty)
@@ -112,7 +116,8 @@ struct DailyTaskTests {
     }
 
     @Test func ucuBitinceBonus() {
-        var board = DailyTaskBoard(day: 1, tasks: (0..<3).map { _ in DailyTask(goal: .score(points: 10), reward: Reward(undos: 1, secondChances: 0)) })
+        let task = DailyTask(goal: .score(points: 10), reward: Reward(undos: 1, secondChances: 0))
+        var board = DailyTaskBoard(day: 1, tasks: Array(repeating: task, count: 3))
         let result = board.record(world: "fruit", createdLevels: [], score: 10, scoreGained: 10, rules: engagement)
         #expect(result.bonusEarned)
         #expect(result.reward == Reward(undos: 3, secondChances: 0) + engagement.bonusReward)
@@ -132,8 +137,8 @@ struct DailyTaskTests {
         }
         let levels = maxCountByLevel.keys.sorted()
         #expect(levels.count >= 2)
-        for (a, b) in zip(levels, levels.dropFirst()) {
-            #expect(maxCountByLevel[a]! >= maxCountByLevel[b]!)
+        for (lower, higher) in zip(levels, levels.dropFirst()) {
+            #expect(maxCountByLevel[lower]! >= maxCountByLevel[higher]!)
         }
         #expect(maxCountByLevel[engagement.createLevelRange.upperBound] ?? 1 <= 2)
     }

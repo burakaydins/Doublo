@@ -4,26 +4,26 @@ import Testing
 @Suite("Yeni karakter üretimi")
 struct SpawnerTests {
     @Test func ayniTohumAyniSira() {
-        var a = SeededRandom(seed: 42)
-        var b = SeededRandom(seed: 42)
-        let seqA = (0..<20).map { _ in a.next() }
-        let seqB = (0..<20).map { _ in b.next() }
+        var first = SeededRandom(seed: 42)
+        var second = SeededRandom(seed: 42)
+        let seqA = (0..<20).map { _ in first.next() }
+        let seqB = (0..<20).map { _ in second.next() }
         #expect(seqA == seqB)
         var c = SeededRandom(seed: 43)
         #expect((0..<20).map { _ in c.next() } != seqA)
     }
 
-    @Test func sadeceBosHucreyeKoyar() {
+    @Test func sadeceBosHucreyeKoyar() throws {
         let board = Board.make([
             [1, 1, 1, 1],
             [1, 1, 1, 1],
             [1, 1, 0, 1],
-            [1, 1, 1, 1],
+            [1, 1, 1, 1]
         ])
         var rng = SeededRandom(seed: 7)
         var id = 100
         let spawnOpt = Spawner.spawn(on: board, rules: rules, rng: &rng, nextTileID: &id)
-        let spawn = try! #require(spawnOpt)
+        let spawn = try #require(spawnOpt)
         #expect(spawn.position == Position(row: 2, col: 2))
         #expect(spawn.tile.id == 100)
         #expect(id == 101)

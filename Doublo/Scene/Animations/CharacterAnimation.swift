@@ -21,7 +21,7 @@ extension CharacterAnimation {
         let half = timing.breathCycleSec / 2
         let inhale = SKAction.group([
             .scaleX(to: CGFloat(timing.breathScale[0]), duration: half),
-            .scaleY(to: CGFloat(timing.breathScale[1]), duration: half),
+            .scaleY(to: CGFloat(timing.breathScale[1]), duration: half)
         ])
         inhale.timingMode = .easeInEaseOut
         let exhale = SKAction.scale(to: 1, duration: half)

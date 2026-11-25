@@ -64,7 +64,7 @@ enum EffectTextures {
             let angle = CGFloat(index) * .pi / 4 - .pi / 2
             let radius = index.isMultiple(of: 2) ? outer : inner
             let point = CGPoint(x: c.x + cos(angle) * radius, y: c.y + sin(angle) * radius)
-            index == 0 ? path.move(to: point) : path.addLine(to: point)
+            if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
         }
         path.close()
         path.fill()
@@ -112,7 +112,8 @@ enum EffectTextures {
         UIColor.white.setStroke()
         ring.stroke()
         UIColor.white.setFill()
-        UIBezierPath(ovalIn: CGRect(x: r.minX + r.width * 0.22, y: r.minY + r.height * 0.2, width: r.width * 0.22, height: r.height * 0.16)).fill()
+        UIBezierPath(ovalIn: CGRect(x: r.minX + r.width * 0.22, y: r.minY + r.height * 0.2,
+                                    width: r.width * 0.22, height: r.height * 0.16)).fill()
     }
 
     /// Hız çizgisi: ince uzun, uçları yuvarlak (dikey; `pointsOutward` ile geldiği yöne döner).
@@ -141,14 +142,14 @@ enum EffectTextures {
         let r = rect.width / 2 - 3
         let path = UIBezierPath()
         for k in 0..<6 {
-            let a = CGFloat(k) * .pi / 3
-            let tip = CGPoint(x: c.x + r * cos(a), y: c.y + r * sin(a))
+            let angle = CGFloat(k) * .pi / 3
+            let tip = CGPoint(x: c.x + r * cos(angle), y: c.y + r * sin(angle))
             path.move(to: c)
             path.addLine(to: tip)
-            let mid = CGPoint(x: c.x + r * 0.6 * cos(a), y: c.y + r * 0.6 * sin(a))
-            for s in [CGFloat(-1), 1] {
+            let mid = CGPoint(x: c.x + r * 0.6 * cos(angle), y: c.y + r * 0.6 * sin(angle))
+            for side in [CGFloat(-1), 1] {
                 path.move(to: mid)
-                path.addLine(to: CGPoint(x: mid.x + r * 0.3 * cos(a + s * 0.8), y: mid.y + r * 0.3 * sin(a + s * 0.8)))
+                path.addLine(to: CGPoint(x: mid.x + r * 0.3 * cos(angle + side * 0.8), y: mid.y + r * 0.3 * sin(angle + side * 0.8)))
             }
         }
         path.lineWidth = 4

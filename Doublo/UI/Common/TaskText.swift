@@ -11,7 +11,9 @@ struct TaskText: View {
         case .create(let worldID, let level, let count):
             let world = app.world(id: worldID)
             let character = world?.character(forLevel: level)
-            Text("task.create \(count) \(Text(LocalizedStringKey(character?.nameKey ?? ""))) \(Text(LocalizedStringKey(world?.nameKey ?? "")))")
+            let characterName = Text(LocalizedStringKey(character?.nameKey ?? ""))
+            let worldName = Text(LocalizedStringKey(world?.nameKey ?? ""))
+            Text("task.create \(count) \(characterName) \(worldName)")
         case .score(let points):
             Text("task.score \(points)")
         case .reachLevel(let level):

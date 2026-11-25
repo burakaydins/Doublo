@@ -1,0 +1,346 @@
+import SwiftUI
+import UIKit
+
+// Ortam animasyonu sahneleri (belge 6.1): DriftingView, MeadowView, BandsView, NightSkyView.
+// Ortak yardımcılar (RandomTicker, imageLayer, run) AmbientBackground.swift'te.
+
+/// Ekranın bir ucundan diğerine sağa sola salınarak süzülen parçalar.
+final class DriftingView: UIView {
+    enum Direction { case down, up }
+
+    private let config: AppConfig.Ambient
+    private let sprites: [(UIImage, UIColor?)]
+    private let direction: Direction
+    private let spins: Bool
+    private let sizeScale: CGFloat
+    /// Sıklık çarpanı: aralık kısalır, aynı anda daha çok parça olabilir (yağan kar).
+    private let rate: Double
+    private lazy var ticker = RandomTicker(interval: config.spawnIntervalSec.map { $0 / rate }) { [weak self] in self?.spawn() }
+
+    init(config: AppConfig.Ambient, sprites: [(UIImage, UIColor?)], direction: Direction, spins: Bool = true, sizeScale: CGFloat = 1,
+         rate: Double = 1) {
+        self.config = config
+        self.rate = max(rate, 0.1)
+        self.sprites = sprites
+        self.direction = direction
+        self.spins = spins
+        self.sizeScale = sizeScale
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil { ticker.stop() } else { ticker.start(after: 0.5) }
+    }
+
+    private func spawn() {
+        guard bounds.height > 0, Double(layer.sublayers?.count ?? 0) < Double(config.maxCount) * rate,
+              let (image, tint) = sprites.randomElement() else { return }
+        let side = CGFloat(random(config.sizePt, fallback: 18)) * sizeScale
+        let duration = random(config.fallDurationSec, fallback: 11)
+        let item = imageLayer(image, side: side, tint: tint)
+        item.opacity = Float(random(config.alpha, fallback: 0.3))
+
+        let startX = CGFloat.random(in: 0...bounds.width)
+        let (startY, endY) = direction == .down ? (-side, bounds.height + side) : (bounds.height + side, -side)
+        item.position = CGPoint(x: startX, y: endY)
+        layer.addSublayer(item)
+
+        // Sağa sola salınım: noktalar arasında yumuşak eğri.
+        let sway = CGFloat(config.swayPt) * (Bool.random() ? 1 : -1)
+        let steps = max(Int(duration / config.swayCycleSec * 2), 1)
+        let stepY = (endY - startY) / CGFloat(steps)
+        let move = CAKeyframeAnimation(keyPath: "position")
+        move.values = (0...steps).map {
+            NSValue(cgPoint: CGPoint(x: startX + ($0.isMultiple(of: 2) ? 0 : sway), y: startY + stepY * CGFloat($0)))
+        }
+        move.calculationMode = .cubicPaced
+
+        var animations: [CAAnimation] = [move]
+        if spins {
+            let spin = CABasicAnimation(keyPath: "transform.rotation.z")
+            let start = Double.random(in: 0..<(2 * .pi))
+            spin.fromValue = start
+            spin.toValue = start + random(config.spinRadPerSec, fallback: 0.6) * duration * (Bool.random() ? 1 : -1)
+            animations.append(spin)
+        }
+        let group = CAAnimationGroup()
+        group.animations = animations
+        group.duration = duration
+        run(group, on: item)
+    }
+}
+
+// MARK: - Hayvanlar: çimen ve kelebek
+
+final class MeadowView: UIView {
+    private let config: AppConfig.Ambient
+    private var laidOut: CGSize = .zero
+    private let grass = CALayer()
+    private lazy var ticker = RandomTicker(interval: config.butterflyIntervalSec) { [weak self] in self?.flyButterfly() }
+
+    init(config: AppConfig.Ambient) {
+        self.config = config
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+        layer.addSublayer(grass)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil { ticker.stop() } else { ticker.start(after: 2) }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        grass.sublayers?.forEach { $0.removeFromSuperlayer() }
+        grass.frame = bounds
+        let count = max(config.grassTufts, 1)
+        for index in 0..<count {
+            let x = bounds.width * (CGFloat(index) + 0.5) / CGFloat(count) + .random(in: -14...14)
+            grass.addSublayer(tuft(at: CGPoint(x: x, y: bounds.height)))
+        }
+    }
+
+    /// Alttan çıkan bir çimen öbeği; tabanından hafifçe sallanır.
+    private func tuft(at base: CGPoint) -> CALayer {
+        let height = CGFloat.random(in: 38...64)
+        let shape = CAShapeLayer()
+        shape.bounds = CGRect(x: 0, y: 0, width: 50, height: height)
+        shape.anchorPoint = CGPoint(x: 0.5, y: 1)
+        shape.position = base
+        let path = UIBezierPath()
+        for (dx, lean) in [(-14.0, -10.0), (0, 4), (14, 12)] {
+            let foot = CGPoint(x: 25 + dx, y: height)
+            path.move(to: CGPoint(x: foot.x - 5, y: height))
+            path.addQuadCurve(to: CGPoint(x: foot.x + lean, y: CGFloat.random(in: 0...12)),
+                              controlPoint: CGPoint(x: foot.x - 2, y: height * 0.45))
+            path.addQuadCurve(to: CGPoint(x: foot.x + 5, y: height), controlPoint: CGPoint(x: foot.x + 4, y: height * 0.5))
+            path.close()
+        }
+        shape.path = path.cgPath
+        shape.fillColor = UIColor(hex: "#7FB24A").withAlphaComponent(CGFloat(random(config.alpha, fallback: 0.3))).cgColor
+        let sway = CABasicAnimation(keyPath: "transform.rotation.z")
+        sway.fromValue = -0.06
+        sway.toValue = 0.06
+        sway.duration = config.swayCycleSec * Double.random(in: 0.8...1.2)
+        sway.autoreverses = true
+        sway.repeatCount = .infinity
+        sway.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        sway.timeOffset = Double.random(in: 0..<sway.duration)
+        shape.add(sway, forKey: "sway")
+        return shape
+    }
+
+    /// Ekranın bir yanından öbürüne dalgalanarak uçan kelebek; kanatları çırpar.
+    private func flyButterfly() {
+        guard bounds.width > 0 else { return }
+        let size: CGFloat = 30
+        let butterfly = CALayer()
+        butterfly.bounds = CGRect(x: 0, y: 0, width: size, height: size)
+        butterfly.opacity = Float(min((config.alpha.max() ?? 0.35) + 0.25, 0.7))
+        let color = [UIColor(hex: "#F48FB1"), UIColor(hex: "#FFB74D"), UIColor(hex: "#9575CD")].randomElement() ?? .systemPink
+        for side in [-1.0, 1.0] {
+            let wing = CAShapeLayer()
+            wing.frame = butterfly.bounds
+            let path = UIBezierPath(ovalIn: CGRect(x: size / 2 + (side < 0 ? -13 : 1), y: 4, width: 12, height: 14))
+            path.append(UIBezierPath(ovalIn: CGRect(x: size / 2 + (side < 0 ? -10 : 1), y: 15, width: 9, height: 10)))
+            wing.path = path.cgPath
+            wing.fillColor = color.cgColor
+            butterfly.addSublayer(wing)
+        }
+        let flap = CABasicAnimation(keyPath: "transform.scale.x")
+        flap.fromValue = 1
+        flap.toValue = 0.25
+        flap.duration = 0.16
+        flap.autoreverses = true
+        flap.repeatCount = .infinity
+        butterfly.add(flap, forKey: "flap")
+
+        let leftToRight = Bool.random()
+        let startX = leftToRight ? -size : bounds.width + size
+        let endX = leftToRight ? bounds.width + size : -size
+        let baseY = CGFloat.random(in: bounds.height * 0.15...bounds.height * 0.85)
+        butterfly.position = CGPoint(x: endX, y: baseY)
+        layer.addSublayer(butterfly)
+
+        let steps = 8
+        let move = CAKeyframeAnimation(keyPath: "position")
+        move.values = (0...steps).map { step in
+            let t = CGFloat(step) / CGFloat(steps)
+            return NSValue(cgPoint: CGPoint(x: startX + (endX - startX) * t, y: baseY + (step.isMultiple(of: 2) ? -24 : 24)))
+        }
+        move.calculationMode = .cubicPaced
+        move.duration = config.butterflySec
+        run(move, on: butterfly)
+    }
+}
+
+// MARK: - Deniz (dalgalar, kabarcıklar) ve Evrim (kayan toprak katmanları)
+
+/// Altta üst üste kayan dalgalı şeritler; istenirse aşağıdan kabarcık yükselir.
+final class BandsView: UIView {
+    private let config: AppConfig.Ambient
+    private let colors: [String]
+    private let crestScale: CGFloat
+    private let cycleScale: Double
+    private var laidOut: CGSize = .zero
+    private let waves = CALayer()
+    private let bubbles: DriftingView?
+
+    init(config: AppConfig.Ambient, colors: [String], crestScale: CGFloat, cycleScale: Double, bubbles: Bool) {
+        self.config = config
+        self.colors = colors
+        self.crestScale = crestScale
+        self.cycleScale = cycleScale
+        self.bubbles = bubbles
+            ? DriftingView(config: config, sprites: [(EffectTextures.bubbleImage, nil)], direction: .up, spins: false)
+            : nil
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+        if let bubbles = self.bubbles { addSubview(bubbles) }
+        layer.insertSublayer(waves, at: 0)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        bubbles?.frame = bounds
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        waves.sublayers?.forEach { $0.removeFromSuperlayer() }
+        waves.frame = bounds
+        for (index, color) in colors.enumerated() {
+            waves.addSublayer(wave(color: UIColor(hex: color), lift: CGFloat(index) * 18, reversed: !index.isMultiple(of: 2)))
+        }
+    }
+
+    /// Ekranın iki katı genişlikte dalgalı bir şerit; sola kayarak döngü yapar.
+    private func wave(color: UIColor, lift: CGFloat, reversed: Bool) -> CALayer {
+        let width = bounds.width
+        let height = CGFloat(config.waveHeightPt) * crestScale
+        let band: CGFloat = 70
+        let shape = CAShapeLayer()
+        shape.frame = CGRect(x: 0, y: bounds.height - band - lift, width: width * 2, height: band + lift)
+        let path = UIBezierPath()
+        path.move(to: CGPoint(x: 0, y: height))
+        let crest = width / 2
+        for index in 0..<4 {
+            let x0 = CGFloat(index) * crest
+            let controlY = index.isMultiple(of: 2) ? 0 : height * 2
+            path.addQuadCurve(to: CGPoint(x: x0 + crest, y: height), controlPoint: CGPoint(x: x0 + crest / 2, y: controlY))
+        }
+        path.addLine(to: CGPoint(x: width * 2, y: band + lift))
+        path.addLine(to: CGPoint(x: 0, y: band + lift))
+        path.close()
+        shape.path = path.cgPath
+        shape.fillColor = color.withAlphaComponent(CGFloat(random(config.alpha, fallback: 0.3)) * 0.8).cgColor
+
+        let slide = CABasicAnimation(keyPath: "position.x")
+        let center = shape.position.x
+        slide.fromValue = reversed ? center - width : center
+        slide.toValue = reversed ? center : center - width
+        slide.duration = random(config.waveCycleSec, fallback: 9) * cycleScale
+        slide.repeatCount = .infinity
+        shape.add(slide, forKey: "slide")
+        return shape
+    }
+}
+
+// MARK: - Uzay: yanıp sönen yıldızlar ve kuyruklu yıldız
+
+final class NightSkyView: UIView {
+    private let config: AppConfig.Ambient
+    private let tint: UIColor
+    private let comets: Bool
+    private var laidOut: CGSize = .zero
+    private let stars = CALayer()
+    private lazy var ticker = RandomTicker(interval: config.cometIntervalSec) { [weak self] in self?.shootComet() }
+
+    init(config: AppConfig.Ambient, tint: UIColor, comets: Bool) {
+        self.config = config
+        self.tint = tint
+        self.comets = comets
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        clipsToBounds = true
+        layer.addSublayer(stars)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmıyor") }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        guard comets else { return }
+        if window == nil { ticker.stop() } else { ticker.start(after: 3) }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.height > 0, bounds.size != laidOut else { return }
+        laidOut = bounds.size
+        stars.sublayers?.forEach { $0.removeFromSuperlayer() }
+        stars.frame = bounds
+        for _ in 0..<config.starCount {
+            let side = CGFloat.random(in: 6...14)
+            let star = imageLayer(EffectTextures.sparkleImage, side: side, tint: tint)
+            star.position = CGPoint(x: .random(in: 0...bounds.width), y: .random(in: 0...bounds.height))
+            let twinkle = CABasicAnimation(keyPath: "opacity")
+            twinkle.fromValue = 0.1
+            twinkle.toValue = (config.alpha.max() ?? 0.35) + 0.3
+            twinkle.duration = random(config.twinkleSec, fallback: 2)
+            twinkle.autoreverses = true
+            twinkle.repeatCount = .infinity
+            twinkle.timeOffset = Double.random(in: 0..<twinkle.duration)
+            star.add(twinkle, forKey: "twinkle")
+            stars.addSublayer(star)
+        }
+    }
+
+    /// Üstten çaprazlama hızla geçen, kuyruğu sönen bir ışık çizgisi.
+    private func shootComet() {
+        guard bounds.width > 0 else { return }
+        let length: CGFloat = 90
+        let comet = CAGradientLayer()
+        comet.bounds = CGRect(x: 0, y: 0, width: length, height: 3)
+        comet.colors = [UIColor.white.withAlphaComponent(0).cgColor, UIColor.white.withAlphaComponent(0.8).cgColor]
+        comet.startPoint = CGPoint(x: 0, y: 0.5)
+        comet.endPoint = CGPoint(x: 1, y: 0.5)
+        comet.cornerRadius = 1.5
+        let start = CGPoint(x: .random(in: 0...bounds.width * 0.6), y: .random(in: 0...bounds.height * 0.3))
+        let end = CGPoint(x: start.x + bounds.width * 0.6, y: start.y + bounds.height * 0.25)
+        comet.transform = CATransform3DMakeRotation(atan2(end.y - start.y, end.x - start.x), 0, 0, 1)
+        comet.position = end
+        comet.opacity = 0
+        layer.addSublayer(comet)
+
+        let move = CABasicAnimation(keyPath: "position")
+        move.fromValue = NSValue(cgPoint: start)
+        move.toValue = NSValue(cgPoint: end)
+        let fade = CAKeyframeAnimation(keyPath: "opacity")
+        fade.values = [0, 0.9, 0]
+        fade.keyTimes = [0, 0.3, 1]
+        let group = CAAnimationGroup()
+        group.animations = [move, fade]
+        group.duration = config.cometSec
+        group.timingFunction = CAMediaTimingFunction(name: .easeIn)
+        run(group, on: comet)
+    }
+}
+
+// MARK: - Taş Devri: titreyen ateş ışığı ve közler
