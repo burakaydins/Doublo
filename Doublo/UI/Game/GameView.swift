@@ -113,6 +113,10 @@ struct GameView: View {
         VStack(spacing: 12) {
             Text(LocalizedStringKey(controller.world.nameKey))
                 .font(.system(.title, design: .rounded, weight: .bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                // Uzun dünya adları (ör. "Edad de Piedra") geri ve ayar düğmelerinin altına girmesin.
+                .padding(.horizontal, 48)
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .leading) {
                     Button {
@@ -168,6 +172,8 @@ struct GameView: View {
             .accessibilityLabel(controller.undosLeft > 0 ? Text("game.undo.a11y \(controller.undosLeft)") : Text("game.undo.ad.a11y"))
         }
         .font(.system(.body, design: .rounded, weight: .semibold))
+        .lineLimit(1)
+        .minimumScaleFactor(0.75)
         .controlSize(.large)
         .tint(Color(hex: controller.world.board.palette.accent))
     }
@@ -181,6 +187,8 @@ private struct ScoreBox: View {
         VStack(spacing: 2) {
             Text(titleKey)
                 .font(.system(.caption, design: .rounded, weight: .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .foregroundStyle(.secondary)
             Text(value, format: .number)
                 .font(.system(.title2, design: .rounded, weight: .bold))

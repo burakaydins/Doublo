@@ -590,6 +590,15 @@ art/
 - Reklamsız paket: StoreKit 2, `Doublo.storekit` (yerel test, 199,99 TL, Türkiye vitrini). Yerel satın alma testi Xcode'dan çalıştırınca (Run) çalışır; App Store sandbox'ı ücretli üyelik ve App Store Connect ürünü gerektirir.
 - Ebeveyn kilidi sadece satın almadan önce (çarpma sorusu, çarpan aralıkları `parentalGate`'te). Kilidi kapatmak da soruyu ister, böylece çocuk kendisi kapatamaz.
 
+
+**M8 notları (kullanıcı onayıyla):**
+- 322 metin ve izleme izni (ATT) metni 11 dilde. Çeviriyi Claude yaptı; yayından önce Japonca, Korece ve Çince için anadili kontrolü önerilir. Geleneksel Çince Tayvan kullanımına göre.
+- Karakter adları her dilde doğal ve kısa; kelimesi kelimesine çevrilmedi (ör. Japoncada çocukların okuyabileceği hiragana ağırlıklı adlar).
+- Sayıya göre çoğul gerektiren metinler "Geri al: 2" biçimine çevrildi; çoğul biçim tablosuna gerek kalmadı. Görev metninde sayı "%lld kez/×" biçiminde.
+- `scripts/check_strings.py`: her metnin 11 dilde olduğunu ve yer tutucuların (`%lld`, `%1$@`) tuttuğunu kontrol eder. Yeni metin eklenince çalıştırılır.
+- Uzun dillerde (Almanca, Fransızca, İspanyolca) dünya adı, puan kutusu, alt düğmeler ve albüm adları gerekirse küçülür ya da iki satıra iner.
+- Yazı tipi: sistemin yuvarlak yazı tipi (Çince, Japonca, Korece'de iOS'un kendi yazı tipine geçer). Bölüm 15'teki yazı tipi konusu açık kalıyor.
+
 ---
 
 ## 15. Açık konular
@@ -606,6 +615,8 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [ ] **Destek adresi:** App Store için bir destek URL'si ve e-posta.
 - [ ] **Apple Small Business Program** başvurusu (gelirden Apple payı %15 olsun diye).
 - [ ] **Ücretli Apple Developer üyeliği:** Game Center (sıralama, başarımlar), TestFlight ve yayın için gerekli. Üyelik gelince App Store Connect'te kimlikler tanımlanıp `gameCenter.enabled` açılacak.
+- [x] **M8 · Çeviri:** 9 dilin çevirisini Claude yapar (kullanıcı kararı). Yayından önce özellikle Japonca, Korece ve Çince için anadili konuşan birinin kontrolü önerilir.
+- [x] **M8 · Geleneksel Çince:** Tayvan kullanımı (zh-TW) esas alınır (kullanıcı kararı).
 - [x] **M7 · SDK eklenmesi:** Google Mobile Ads SDK (Swift Package Manager) ve onun getirdiği Google UMP SDK'sı eklendi (kullanıcı onayı).
 - [x] **M7 · AdMob hesabı:** Geliştirmede Google'ın test kimlikleri. Gerçek uygulama ve reklam birimi kimlikleri yayından önce (M9/M10) AdMob hesabından alınıp girilecek.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.

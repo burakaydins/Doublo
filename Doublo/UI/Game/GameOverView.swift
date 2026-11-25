@@ -55,6 +55,8 @@ struct GameOverView: View {
                 .controlSize(.large)
                 .font(.system(.title3, design: .rounded, weight: .bold))
             }
+            .multilineTextAlignment(.center)
+            .minimumScaleFactor(0.8)
             .padding(28)
             .frame(maxWidth: 340)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))

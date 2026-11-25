@@ -75,8 +75,11 @@ struct AlbumView: View {
                                 }
                             }
                             .font(.system(.caption2, design: .rounded, weight: .semibold))
-                            .lineLimit(1)
+                            // Uzun adlar (ör. "Geburtstagstorte") iki satıra iner, gerekirse küçülür.
+                            .lineLimit(2)
+                            .multilineTextAlignment(.center)
                             .minimumScaleFactor(0.7)
+                            .frame(width: 76)
                             .foregroundStyle(.secondary)
                         }
                     }

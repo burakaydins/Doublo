@@ -130,6 +130,8 @@ struct WorldMapView: View {
             VStack(spacing: 4) {
                 Image(systemName: icon).font(.title3)
                 Text(title).font(.system(.caption, design: .rounded, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, minHeight: 56)
             .background(.background.opacity(0.7), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -260,6 +262,8 @@ private struct WorldStop: View {
                 VStack(spacing: 2) {
                     Text(LocalizedStringKey(world.nameKey))
                         .font(.system(.subheadline, design: .rounded, weight: .bold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .foregroundStyle(isUnlocked ? .primary : .secondary)
                     HStack(spacing: 2) {
                         ForEach(0..<maxStars, id: \.self) { index in

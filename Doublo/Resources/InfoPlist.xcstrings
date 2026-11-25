@@ -15,6 +15,60 @@
             "state": "translated",
             "value": "Verilerin sana daha uygun reklamlar göstermek için kullanılır."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Daten werden genutzt, um dir passendere Werbung zu zeigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus datos se usarán para mostrarte anuncios más relevantes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes données serviront à t'afficher des publicités plus pertinentes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi dati verranno usati per mostrarti annunci più pertinenti."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus dados serão usados para mostrar anúncios mais relevantes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データは、より関連性の高い広告を表示するために使用されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데이터는 더 관련성 높은 광고를 보여 주는 데 사용됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的数据将用于向你展示更相关的广告。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的資料將用於向你顯示更相關的廣告。"
+          }
         }
       }
     }
