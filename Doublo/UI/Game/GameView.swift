@@ -78,6 +78,9 @@ struct GameView: View {
                     best: controller.bestScore,
                     stars: controller.stars,
                     maxStars: controller.maxStars,
+                    secondChances: controller.secondChancesLeft,
+                    canUseSecondChance: controller.canUseSecondChance,
+                    onSecondChance: controller.useSecondChance,
                     onPlayAgain: controller.newGame
                 )
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
@@ -149,15 +152,14 @@ struct GameView: View {
             }
             .buttonStyle(.borderedProminent)
 
-            #if DEBUG
             Button {
-                controller.debugUndo()
+                controller.undo()
             } label: {
-                Label("debug.undo", systemImage: "arrow.uturn.backward")
+                Label("game.undo \(controller.undosLeft)", systemImage: "arrow.uturn.backward")
             }
             .buttonStyle(.bordered)
             .disabled(!controller.canUndo)
-            #endif
+            .accessibilityLabel(Text("game.undo.a11y \(controller.undosLeft)"))
         }
         .font(.system(.body, design: .rounded, weight: .semibold))
         .controlSize(.large)

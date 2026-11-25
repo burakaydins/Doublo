@@ -109,6 +109,7 @@ final class GameController {
     func newGame() {
         queue.reset()
         state = GameState.new(seed: .random(in: .min ... .max), rules: rules)
+        _ = store.discover(state.board, world: world.id)
         isGameOver = false
         isShowingWinPrompt = false
         winPending = false
@@ -116,18 +117,28 @@ final class GameController {
         onEvent?(.reset(state.board))
     }
 
-    #if DEBUG
-    /// Sadece geliştirme sürümü: sınırsız geri al (test için).
-    func debugUndo() {
+    /// Geri al (belge 3.5): son hamleyi iptal eder, envanterden bir hak harcar.
+    func undo() {
+        guard state.canUndo, !isShowingWinPrompt, store.inventory.undos > 0 else { return }
         queue.reset()
-        guard state.undo() else { return }
+        guard store.spendUndo(), state.undo() else { return }
         isGameOver = false
         persist()
         onEvent?(.reset(state.board))
     }
-    #endif
 
-    var canUndo: Bool { state.canUndo }
+    var canUndo: Bool { state.canUndo && store.inventory.undos > 0 }
+    var undosLeft: Int { store.inventory.undos }
+    var secondChancesLeft: Int { store.inventory.secondChances }
+    var canUseSecondChance: Bool { isGameOver && !state.secondChanceUsed && store.inventory.secondChances > 0 }
+
+    /// İkinci şans (belge 3.5): oyun bitince en düşük seviyeli karakterleri siler, oyun sürer. Oyun başına bir kez.
+    func useSecondChance() {
+        guard canUseSecondChance, store.spendSecondChance(), state.useSecondChance(rules: rules) != nil else { return }
+        isGameOver = false
+        persist()
+        onEvent?(.reset(state.board))
+    }
 
     /// Tahta görseli: altın tahta kazanılıp açıksa o, değilse dünyanın kendi tahtası.
     var boardImageName: String {
@@ -151,6 +162,8 @@ final class GameController {
         }
         if state.score > bestScore { bestScore = state.score }
         if result.reachedMaxLevel { winPending = true }
+        app.announce(store.record(result, state: state, world: world.id), world: world.id)
+        app.reportProgress(world: world.id, score: state.score, merged: !result.outcome.merges.isEmpty)
         haptics.swipe()
         persist()
         onEvent?(.moved(result))

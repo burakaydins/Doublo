@@ -575,6 +575,13 @@ art/
 - Cadılar: 🍬 yerine mısır şekeri; kafatası ve zombi sevimli. Teknoloji: cihazlarda logo ya da marka yok.
 - **M5 tamamlandı:** 20 dünyanın 220 karakteri, 20 tahta + altın tahta, her dünyanın birleşme efekti ve ortam animasyonu oyunda.
 
+**M6 notları:**
+- Günlük görev, giriş hediyesi, albüm ve geri al / ikinci şans envanteri oyunda. Ayarlar `GameConfig.json` (`inventory`, `daily`, `loginGift`, `gameCenter`).
+- Oluşturma görevinde yüksek seviyeli karakter daha az kez istenir (`createDifficulty`).
+- Skor ve seviye görevleri ancak o gün bir hamleyle eşik aşılınca biter; devam eden oyunda zaten var olan yüksek puan ya da büyük karakter saymaz.
+- Game Center kodu hazır ama kapalı (`gameCenter.enabled=false`): ücretli Apple Developer üyeliği ve App Store Connect'te tanımlanan sıralama/başarımlar gerekiyor (Bölüm 15).
+- Giriş hediyesini reklamla ikiye katlama M7'de (reklamlarla birlikte).
+
 ---
 
 ## 15. Açık konular
@@ -584,13 +591,14 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [ ] **İsim kontrolü:** "Double It: Doublo" App Store Connect'te müsait mi? Müsaitse hemen ayrılmalı.
 - [x] **Paket kimliği (bundle ID):** `com.burakaydin.doublo`. Şirket kurulursa App Store Connect kaydından önce değiştirilebilir.
 - [ ] **Müzik ve ses efektleri:** Kim yapacak / nereden alınacak? (Lisansı ticari kullanıma uygun ücretsiz kütüphaneler, satın alma, ya da bir besteci.)
-- [ ] **Karakter isimleri:** 220 karakterin 11 dilde isimleri. Düz isim mi ("Kiraz"), esprili isim mi ("Kiraz İkizler")?
+- [x] **Karakter isimleri:** Düz isimler (kullanıcı kararı, M6). Türkçe ve İngilizce hazır; diğer 9 dil M8'de.
 - [ ] **Yazı tipi:** Yuvarlak hatlı, ticari kullanıma uygun bir yazı tipi seçilecek. 11 dilin (özellikle Çince, Japonca, Korece) karakterlerini desteklemeli ya da sistem yazı tipiyle birleştirilmeli.
 - [ ] **Uygulama ikonu:** Hangi karakter? (Öneri: taçlı karpuz ya da "Doublo" yazan iki kiraz.)
 - [ ] **Gizlilik politikası:** Yayınlanacağı bir web adresi gerekli.
 - [ ] **Destek adresi:** App Store için bir destek URL'si ve e-posta.
 - [ ] **Apple Small Business Program** başvurusu (gelirden Apple payı %15 olsun diye).
 - [ ] **Fiyatlar:** Reklamsız paket fiyatının bölgelere göre ayarlanması.
+- [ ] **Ücretli Apple Developer üyeliği:** Game Center (sıralama, başarımlar), TestFlight ve yayın için gerekli. Üyelik gelince App Store Connect'te kimlikler tanımlanıp `gameCenter.enabled` açılacak.
 
 ---
 

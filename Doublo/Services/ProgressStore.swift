@@ -9,16 +9,27 @@ import Observation
 final class ProgressStore {
     let worldOrder: [String]
     private let rules: Rules
+    let engagement: EngagementRules
     @ObservationIgnored private let persistence: PersistenceService
     @ObservationIgnored private var games: [String: GameState]
     private(set) var progress: PlayerProgress
+    private(set) var inventory: Inventory
+    private(set) var dailyTasks: DailyTaskBoard
+    private(set) var loginStreak: LoginStreak
+    private(set) var collection: CharacterCollection
 
-    init(persistence: PersistenceService, worlds: [WorldDefinition], rules: Rules) {
+    init(persistence: PersistenceService, worlds: [WorldDefinition], rules: Rules, engagement: EngagementRules) {
         self.persistence = persistence
         self.rules = rules
+        self.engagement = engagement
         self.worldOrder = worlds.map(\.id)
         let saved = persistence.load()
         games = saved.currentGames
+        inventory = saved.inventory ?? Inventory(rules: engagement)
+        loginStreak = saved.loginStreak ?? LoginStreak()
+        collection = saved.collection ?? CharacterCollection.seeded(from: saved.currentGames)
+        // Geçici değer; aşağıda ilerleme belli olunca bugünün görevleriyle değiştirilir.
+        dailyTasks = saved.dailyTasks ?? DailyTaskBoard(day: -1, tasks: [])
         if let progress = saved.progress {
             self.progress = progress
         } else {
@@ -26,8 +37,80 @@ final class ProgressStore {
             progress = PlayerProgress.migrated(
                 bestScores: saved.legacyBestScores ?? [:], games: saved.currentGames, rules: rules
             )
-            write()
         }
+        refreshDay()
+        write()
+    }
+
+    // MARK: - Gün
+
+    /// Yerel takvime göre gün numarası (gece yarısı değişir).
+    static func dayNumber(_ date: Date = Date(), calendar: Calendar = .current) -> Int {
+        calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+    }
+
+    /// Gün değiştiyse bugünün görevlerini kurar (uygulama öne gelince de çağrılır).
+    func refreshDay() {
+        let today = Self.dayNumber()
+        guard dailyTasks.day != today else { return }
+        let unlocked = worldOrder.filter { progress.isUnlocked($0, worldOrder: worldOrder, rules: rules) }
+        dailyTasks = DailyTaskBoard.generate(day: today, unlockedWorlds: unlocked, maxLevel: rules.maxLevel, rules: engagement)
+        write()
+    }
+
+    // MARK: - Hamle kaydı (görevler, koleksiyon)
+
+    struct MoveRecord {
+        let completedTasks: [DailyTask]
+        let bonusEarned: Bool
+        let reward: Reward
+        let newCharacters: [Int]
+    }
+
+    /// Hamleyi görevlere ve koleksiyona işler; kazanılan ödülü envantere ekler. (Kayıt `save` ile yazılır.)
+    func record(_ result: MoveResult, state: GameState, world: String) -> MoveRecord {
+        refreshDay()
+        let created = result.outcome.merges.map(\.result.level)
+        let task = dailyTasks.record(world: world, createdLevels: created, score: state.score,
+                                     scoreGained: result.outcome.scoreGained, rules: engagement)
+        inventory.add(task.reward)
+        var seen = created
+        if let spawn = result.spawned { seen.append(spawn.tile.level) }
+        let fresh = collection.discover(world: world, levels: seen)
+        return MoveRecord(completedTasks: task.completed, bonusEarned: task.bonusEarned, reward: task.reward, newCharacters: fresh)
+    }
+
+    /// Oyunun başındaki karakterler de koleksiyona girer.
+    func discover(_ board: Board, world: String) -> [Int] {
+        let fresh = collection.discover(world: world, levels: board.tiles.map(\.level))
+        if !fresh.isEmpty { write() }
+        return fresh
+    }
+
+    // MARK: - Envanter
+
+    func spendUndo() -> Bool {
+        let spent = inventory.spendUndo()
+        if spent { write() }
+        return spent
+    }
+
+    func spendSecondChance() -> Bool {
+        let spent = inventory.spendSecondChance()
+        if spent { write() }
+        return spent
+    }
+
+    // MARK: - Günlük giriş hediyesi
+
+    var canClaimLoginGift: Bool { loginStreak.canClaim(today: Self.dayNumber()) }
+    var loginDayIndex: Int { loginStreak.nextDayIndex(today: Self.dayNumber(), cycle: engagement.loginRewards.count) }
+
+    func claimLoginGift() -> Reward? {
+        guard let reward = loginStreak.claim(today: Self.dayNumber(), rules: engagement) else { return nil }
+        inventory.add(reward)
+        write()
+        return reward
     }
 
     func game(for worldID: String) -> GameState? { games[worldID] }
@@ -55,6 +138,7 @@ final class ProgressStore {
     var goldenBoardEarned: Bool { progress.goldenBoardEarned }
 
     private func write() {
-        persistence.save(SaveData(currentGames: games, progress: progress, legacyBestScores: nil))
+        persistence.save(SaveData(currentGames: games, progress: progress, legacyBestScores: nil, inventory: inventory,
+                                  dailyTasks: dailyTasks, loginStreak: loginStreak, collection: collection))
     }
 }

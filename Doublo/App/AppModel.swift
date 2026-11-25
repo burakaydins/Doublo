@@ -6,15 +6,21 @@ import Observation
 @MainActor
 @Observable
 final class AppModel {
-    /// Oyun sırasında gösterilen kısa duyuru (yeni dünya, altın tahta).
+    /// Oyun sırasında gösterilen kısa duyuru (yeni dünya, altın tahta, görev, yeni karakter).
     enum Announcement: Equatable, Identifiable {
         case worldUnlocked(String)
         case goldenBoard
+        case taskCompleted(TaskGoal, Reward)
+        case dailyBonus(Reward)
+        case newCharacter(world: String, level: Int)
 
         var id: String {
             switch self {
             case .worldUnlocked(let worldID): "world.\(worldID)"
             case .goldenBoard: "golden"
+            case .taskCompleted(let goal, _): "task.\(goal)"
+            case .dailyBonus: "bonus"
+            case .newCharacter(let world, let level): "char.\(world).\(level)"
             }
         }
     }
@@ -25,6 +31,9 @@ final class AppModel {
     let settings: SettingsStore
     @ObservationIgnored let haptics: HapticsService
     @ObservationIgnored let audio: AudioService
+    @ObservationIgnored let gameCenter: GameCenterService
+    /// Bu oturumda en az bir birleşme yapıldı mı (ilk birleşme başarımı için).
+    @ObservationIgnored private var hasMerged = false
 
     /// Sırayla gösterilecek duyurular.
     private(set) var announcements: [Announcement] = []
@@ -36,9 +45,26 @@ final class AppModel {
         self.worlds = worlds
         let settings = SettingsStore()
         self.settings = settings
-        store = ProgressStore(persistence: FilePersistenceService(), worlds: worlds, rules: config.rules)
+        store = ProgressStore(persistence: FilePersistenceService(), worlds: worlds, rules: config.rules, engagement: config.engagement)
         haptics = CoreHapticsService(config: config.haptics, settings: settings)
         audio = SynthAudioService(config: config.audio, settings: settings)
+        gameCenter = config.gameCenter.enabled ? GameKitService(config: config.gameCenter) : DisabledGameCenterService()
+        gameCenter.authenticate()
+    }
+
+    /// Hamleden sonra: skor tablosu ve başarımlar (belge 9.4). Eşikler yapılandırmada.
+    func reportProgress(world: String, score: Int, merged: Bool) {
+        hasMerged = hasMerged || merged
+        gameCenter.submit(score: score, world: world)
+        gameCenter.submit(totalStars: store.totalStars)
+        let crowns = store.progress.worlds.values.filter { $0.stars >= store.starsPerWorld }.count
+        let unlocked = worlds.filter { store.isUnlocked($0.id) }.count
+        let values: [AppConfig.GameCenter.Achievement.Kind: Int] = [
+            .merges: hasMerged ? 1 : 0, .stars: store.totalStars, .worldsUnlocked: unlocked, .crowns: crowns,
+            .collection: store.collection.count, .loginStreak: store.loginStreak.lastIndex + 1,
+        ]
+        let earned = config.gameCenter.achievements.filter { (values[$0.kind] ?? 0) >= $0.threshold }.map(\.id)
+        gameCenter.report(achievementIDs: Set(earned))
     }
 
     func world(id: String) -> WorldDefinition? { worlds.first { $0.id == id } }
@@ -54,6 +80,17 @@ final class AppModel {
             announcements.append(.worldUnlocked(id))
         }
         if update.goldenBoardEarned { announcements.append(.goldenBoard) }
+    }
+
+    /// Hamlenin görev ve koleksiyon sonuçlarını duyurur.
+    func announce(_ record: ProgressStore.MoveRecord, world: String) {
+        for level in record.newCharacters where level > 1 {
+            announcements.append(.newCharacter(world: world, level: level))
+        }
+        for task in record.completedTasks {
+            announcements.append(.taskCompleted(task.goal, task.reward))
+        }
+        if record.bonusEarned { announcements.append(.dailyBonus(config.engagement.bonusReward)) }
     }
 
     func dismissAnnouncement() {

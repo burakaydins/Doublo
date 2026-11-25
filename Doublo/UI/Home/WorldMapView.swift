@@ -6,6 +6,14 @@ struct WorldMapView: View {
     let app: AppModel
     @Binding var path: [String]
     @State private var isShowingSettings = false
+    @State private var sheet: Sheet?
+    /// Hediye bu oturumda kendiliğinden bir kez gösterilir.
+    @State private var giftOffered = false
+
+    private enum Sheet: String, Identifiable {
+        case tasks, gift, album
+        var id: String { rawValue }
+    }
     @State private var lockedHint: String?
 
     /// Durakların dikey aralığı ve yolun sağa sola salınımı (genişliğe oranla).
@@ -52,6 +60,20 @@ struct WorldMapView: View {
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: lockedHint)
         .toolbar(.hidden, for: .navigationBar)
+        .sheet(item: $sheet) { which in
+            switch which {
+            case .tasks: DailyTasksView(app: app)
+            case .gift: LoginGiftView(app: app).presentationDetents([.large])
+            case .album: AlbumView(app: app)
+            }
+        }
+        .onAppear {
+            app.store.refreshDay()
+            if !giftOffered && store.canClaimLoginGift {
+                giftOffered = true
+                sheet = .gift
+            }
+        }
         .sheet(isPresented: $isShowingSettings) {
             SettingsView(settings: app.settings, goldenBoardAvailable: store.goldenBoardEarned)
                 .presentationDetents([.medium])
@@ -90,6 +112,12 @@ struct WorldMapView: View {
             .background(.background.opacity(0.7), in: Capsule())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("map.stars.a11y \(store.totalStars) \(store.maxStars)"))
+
+            HStack(spacing: 10) {
+                menuButton("map.tasks", icon: "checklist", badge: store.dailyTasks.tasks.filter { !$0.isDone }.count) { sheet = .tasks }
+                menuButton("map.gift", icon: "gift.fill", badge: store.canClaimLoginGift ? 1 : 0) { sheet = .gift }
+                menuButton("map.album", icon: "books.vertical.fill", badge: 0) { sheet = .album }
+            }
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
@@ -97,6 +125,29 @@ struct WorldMapView: View {
     }
 
     /// Her durak kendi satırında (kaydırma hedefi olabilsin diye), yatayda yol boyunca kaydırılır.
+    private func menuButton(_ title: LocalizedStringKey, icon: String, badge: Int, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Image(systemName: icon).font(.title3)
+                Text(title).font(.system(.caption, design: .rounded, weight: .bold))
+            }
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(.background.opacity(0.7), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(alignment: .topTrailing) {
+                if badge > 0 {
+                    Text(verbatim: "\(badge)")
+                        .font(.system(.caption2, design: .rounded, weight: .heavy))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Color.pink, in: Capsule())
+                        .offset(x: -6, y: 4)
+                }
+            }
+        }
+        .tint(Color(hex: palette?.accent ?? "#888888"))
+    }
+
     private var stops: some View {
         VStack(spacing: 0) {
             ForEach(Array(app.worlds.enumerated()), id: \.element.id) { index, world in

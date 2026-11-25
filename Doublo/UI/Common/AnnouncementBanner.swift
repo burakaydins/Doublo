@@ -42,6 +42,18 @@ struct AnnouncementBanner: View {
             Image(systemName: "crown.fill")
                 .font(.system(size: 34))
                 .foregroundStyle(.yellow)
+        case .taskCompleted:
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 34))
+                .foregroundStyle(.green)
+        case .dailyBonus:
+            Image(systemName: "gift.fill")
+                .font(.system(size: 34))
+                .foregroundStyle(.pink)
+        case .newCharacter(let worldID, let level):
+            if let character = app.world(id: worldID)?.character(forLevel: level) {
+                CharacterPortrait(character: character, expression: .wow)
+            }
         }
     }
 
@@ -49,6 +61,9 @@ struct AnnouncementBanner: View {
         switch announcement {
         case .worldUnlocked: Text("unlock.title")
         case .goldenBoard: Text("golden.title")
+        case .taskCompleted: Text("task.completed.title")
+        case .dailyBonus: Text("task.bonus.title")
+        case .newCharacter: Text("album.new.title")
         }
     }
 
@@ -58,6 +73,15 @@ struct AnnouncementBanner: View {
             Text(LocalizedStringKey(app.world(id: id)?.nameKey ?? ""))
         case .goldenBoard:
             Text("golden.subtitle")
+        case .taskCompleted(let goal, let reward):
+            VStack(alignment: .leading, spacing: 2) {
+                TaskText(goal: goal, app: app)
+                RewardLabel(reward: reward).foregroundStyle(.primary)
+            }
+        case .dailyBonus(let reward):
+            RewardLabel(reward: reward).foregroundStyle(.primary)
+        case .newCharacter(let worldID, let level):
+            Text(LocalizedStringKey(app.world(id: worldID)?.character(forLevel: level)?.nameKey ?? ""))
         }
     }
 }

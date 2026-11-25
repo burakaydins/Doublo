@@ -8,11 +8,20 @@ struct SaveData: Codable, Sendable {
     var progress: PlayerProgress?
     /// M2/M3 kayıtlarındaki en iyi skorlar. Sadece eski kayıtları okumak için; yeni kayıtta yazılmaz.
     var legacyBestScores: [String: Int]?
+    /// M6 ek modları; eski kayıtlarda yok (`nil`), açılışta varsayılanla doldurulur.
+    var inventory: Inventory?
+    var dailyTasks: DailyTaskBoard?
+    var loginStreak: LoginStreak?
+    var collection: CharacterCollection?
 
     private enum CodingKeys: String, CodingKey {
         case currentGames
         case progress
         case legacyBestScores = "bestScores"
+        case inventory
+        case dailyTasks
+        case loginStreak
+        case collection
     }
 }
 

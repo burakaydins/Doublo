@@ -174,7 +174,27 @@ struct AppConfig: Sendable {
         let voices: Int
     }
 
+    /// Game Center (belge 9.4). Ücretli Apple Developer üyeliği gelene kadar `enabled: false`.
+    struct GameCenter: Decodable, Sendable {
+        struct Achievement: Decodable, Sendable {
+            enum Kind: String, Decodable, Sendable {
+                case merges, stars, worldsUnlocked, crowns, collection, loginStreak
+            }
+
+            let id: String
+            let kind: Kind
+            let threshold: Int
+        }
+
+        let enabled: Bool
+        let worldLeaderboardPrefix: String
+        let starsLeaderboard: String
+        let achievements: [Achievement]
+    }
+
     let rules: Rules
+    /// Ek modlar (belge 9): envanter, günlük görevler, giriş hediyesi.
+    let engagement: EngagementRules
     let input: Input
     let animation: Animation
     let worried: Worried
@@ -183,6 +203,7 @@ struct AppConfig: Sendable {
     let celebration: Celebration
     let haptics: Haptics
     let audio: Audio
+    let gameCenter: GameCenter
 
     private struct File: Decodable {
         let input: Input
@@ -193,10 +214,12 @@ struct AppConfig: Sendable {
         let celebration: Celebration
         let haptics: Haptics
         let audio: Audio
+        let gameCenter: GameCenter
     }
 
     init(data: Data) throws {
         rules = try Rules(gameConfigJSON: data)
+        engagement = try EngagementRules(gameConfigJSON: data)
         let file = try JSONDecoder().decode(File.self, from: data)
         input = file.input
         animation = file.animation
@@ -206,6 +229,7 @@ struct AppConfig: Sendable {
         celebration = file.celebration
         haptics = file.haptics
         audio = file.audio
+        gameCenter = file.gameCenter
     }
 
     static func loadFromBundle() throws -> AppConfig {

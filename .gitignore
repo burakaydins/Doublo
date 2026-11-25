@@ -7,3 +7,4 @@ build/
 *.xcuserstate
 art/out/
 art/index.html
+build-sim/

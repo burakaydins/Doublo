@@ -221,5 +221,148 @@
     ],
     "fanfareStepMs": 110,
     "voices": 6
+  },
+  "inventory": {
+    "startUndos": 3,
+    "startSecondChances": 1
+  },
+  "daily": {
+    "tasksPerDay": 3,
+    "createCountRange": [
+      3,
+      6
+    ],
+    "createLevelRange": [
+      3,
+      7
+    ],
+    "scoreTargets": [
+      2000,
+      3000,
+      5000
+    ],
+    "reachLevelOptions": [
+      7,
+      8,
+      9
+    ],
+    "taskRewards": [
+      {
+        "undos": 1,
+        "secondChances": 0
+      },
+      {
+        "undos": 0,
+        "secondChances": 1
+      },
+      {
+        "undos": 2,
+        "secondChances": 0
+      }
+    ],
+    "bonusReward": {
+      "undos": 2,
+      "secondChances": 1
+    },
+    "createDifficulty": 1.6
+  },
+  "loginGift": {
+    "rewards": [
+      {
+        "undos": 1,
+        "secondChances": 0
+      },
+      {
+        "undos": 1,
+        "secondChances": 0
+      },
+      {
+        "undos": 2,
+        "secondChances": 0
+      },
+      {
+        "undos": 0,
+        "secondChances": 1
+      },
+      {
+        "undos": 2,
+        "secondChances": 0
+      },
+      {
+        "undos": 2,
+        "secondChances": 1
+      },
+      {
+        "undos": 3,
+        "secondChances": 2
+      }
+    ]
+  },
+  "gameCenter": {
+    "enabled": false,
+    "worldLeaderboardPrefix": "com.burakaydin.doublo.lb.",
+    "starsLeaderboard": "com.burakaydin.doublo.lb.stars",
+    "achievements": [
+      {
+        "id": "com.burakaydin.doublo.ach.firstMerge",
+        "kind": "merges",
+        "threshold": 1
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.firstStar",
+        "kind": "stars",
+        "threshold": 1
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.worlds5",
+        "kind": "worldsUnlocked",
+        "threshold": 5
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.worlds10",
+        "kind": "worldsUnlocked",
+        "threshold": 10
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.worlds20",
+        "kind": "worldsUnlocked",
+        "threshold": 20
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.firstCrown",
+        "kind": "crowns",
+        "threshold": 1
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.stars30",
+        "kind": "stars",
+        "threshold": 30
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.stars60",
+        "kind": "stars",
+        "threshold": 60
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.collection50",
+        "kind": "collection",
+        "threshold": 50
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.collection110",
+        "kind": "collection",
+        "threshold": 110
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.collection220",
+        "kind": "collection",
+        "threshold": 220
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.login7",
+        "kind": "loginStreak",
+        "threshold": 7
+      }
+    ]
   }
 }

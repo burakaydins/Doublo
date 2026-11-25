@@ -6,6 +6,10 @@ struct GameOverView: View {
     let best: Int
     let stars: Int
     let maxStars: Int
+    /// İkinci şans hakkı ve kullanılabilirliği (oyun başına bir kez).
+    let secondChances: Int
+    let canUseSecondChance: Bool
+    let onSecondChance: () -> Void
     let onPlayAgain: () -> Void
 
     var body: some View {
@@ -22,6 +26,20 @@ struct GameOverView: View {
                 }
                 .font(.system(.title3, design: .rounded, weight: .semibold))
                 .monospacedDigit()
+
+                if canUseSecondChance {
+                    Button(action: onSecondChance) {
+                        Label {
+                            Text("gameOver.secondChance \(secondChances)")
+                        } icon: {
+                            Image(systemName: "heart.fill")
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                }
 
                 Button(action: onPlayAgain) {
                     Text("gameOver.playAgain")
