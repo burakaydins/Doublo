@@ -30,16 +30,19 @@ struct WorldMapView: View {
         ZStack(alignment: .top) {
             Color(hex: palette?.bg ?? "#FFFFFF").ignoresSafeArea()
 
-            ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(spacing: 0) {
-                        header
+            // Başlık sabit üstte; dünyalar aşağıdan yukarı dizilir (ilk dünya en altta).
+            VStack(spacing: 0) {
+                header
+                ScrollViewReader { proxy in
+                    ScrollView {
                         stops
+                            .padding(.top, 20)
+                            .padding(.bottom, 40)
                     }
-                    .padding(.bottom, 40)
-                }
-                .onAppear {
-                    if let current = lastUnlockedID { proxy.scrollTo(current, anchor: .center) }
+                    .defaultScrollAnchor(.bottom)
+                    .onAppear {
+                        if let current = lastUnlockedID { proxy.scrollTo(current, anchor: .center) }
+                    }
                 }
             }
 
@@ -173,7 +176,7 @@ struct WorldMapView: View {
 
     private var stops: some View {
         VStack(spacing: 0) {
-            ForEach(Array(app.worlds.enumerated()), id: \.element.id) { index, world in
+            ForEach(Array(app.worlds.enumerated()).reversed(), id: \.element.id) { index, world in
                 WorldStop(
                     world: world,
                     stars: store.stars(in: world.id),
@@ -207,10 +210,12 @@ struct WorldMapView: View {
     }
 
     /// Durağın dairesinin merkezi (yol çizimi için). Daire satırın üst kısmında durur.
+    /// Dünyalar aşağıdan yukarı dizildiği için `index` numaralı dünya alttan `index`. satırdadır.
     private func center(of index: Int, width: CGFloat) -> CGPoint {
-        CGPoint(
+        let row = app.worlds.count - 1 - index
+        return CGPoint(
             x: width / 2 + Self.sway(index: index, width: width),
-            y: Self.rowHeight * CGFloat(index) + (Self.rowHeight - Self.labelHeight) / 2
+            y: Self.rowHeight * CGFloat(row) + (Self.rowHeight - Self.labelHeight) / 2
         )
     }
 
