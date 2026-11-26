@@ -605,7 +605,7 @@ art/
 - İlk sürüm sadece iPhone. Gizlilik bildirimi `Doublo/PrivacyInfo.xcprivacy`, App Store gizlilik etiketleri `store/privacy-labels.md`, Google'ın SKAdNetwork listesi `DoubloInfo.plist`'te.
 - Mağaza metinleri 11 dilde: kaynak `store/metadata_source.py` (çalıştırınca `store/metadata/<dil>/` dosyalarını yazar ve uzunlukları kontrol eder). Oyun "herkes için bulmaca" diye anlatılır; dünya sayısı, Game Center ve başka uygulama adları ("2048") yazılmaz.
 - Ekran görüntüleri: geliştirme sürümünde `-screenshot <sahne>` ile açılan örnek sahneler (`Doublo/App/ScreenshotMode.swift`, kayıt diske yazılmaz). `scripts/screenshots.sh` 11 dilde 6'şar görsel çeker ve başlıklı mağaza görseline çevirir (6,9", 1320 x 2868). Görseller Git'e girmez; betikle yeniden üretilir.
-- Gizlilik politikası ve destek sayfası metinleri `store/site/` (Türkçe + İngilizce). Yayın yeri kullanıcı kararını bekliyor (Bölüm 15).
+- Gizlilik politikası ve destek sayfası (Türkçe + İngilizce) yayında: https://burakaydins.github.io/doublo-site/ (kaynak `store/site/`). Sayfa değişirse `build.py` çıktısı `doublo-site` deposuna push edilir.
 
 ---
 
@@ -619,10 +619,10 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **Karakter isimleri:** Düz isimler (kullanıcı kararı, M6). Türkçe ve İngilizce hazır; diğer 9 dil M8'de.
 - [ ] **Yazı tipi:** Yuvarlak hatlı, ticari kullanıma uygun bir yazı tipi seçilecek. 11 dilin (özellikle Çince, Japonca, Korece) karakterlerini desteklemeli ya da sistem yazı tipiyle birleştirilmeli.
 - [x] **Uygulama ikonu:** "Tahtadan Çıkan" (I2): 4x4 tahtanın ortasında taçlı sarı karakter, dört köşede farklı renkli karakterler. Hiçbir dünyaya bağlı değil, ışıltı yok (kullanıcı kararı). Figma dosyası: "Doublo — App Icon"; çıktı `store/icon/`.
-- [ ] **Gizlilik politikası:** Yayınlanacağı bir web adresi gerekli.
-- [ ] **Destek adresi:** E-posta: burakaydin160@gmail.com (kullanıcı kararı). Destek URL'si gizlilik sayfasıyla aynı yerde olacak.
+- [x] **Gizlilik politikası:** https://burakaydins.github.io/doublo-site/privacy.html (açık depo `burakaydins/doublo-site`, GitHub Pages; kaynak `store/site/`, `python3 store/site/build.py` ile üretilir).
+- [x] **Destek adresi:** https://burakaydins.github.io/doublo-site/support.html, e-posta burakaydin160@gmail.com (kullanıcı kararı).
 - [x] **M9 · iPad:** İlk sürüm sadece iPhone (kullanıcı kararı). iPad sonraki bir güncellemede.
-- [ ] **M9 · Gizlilik politikası ve destek sayfasının yeri:** Öneri: ayrı, herkese açık küçük bir GitHub deposu + GitHub Pages (ücretsiz). Oyun deposu gizli kalır.
+- [x] **M9 · Gizlilik politikası ve destek sayfasının yeri:** Ayrı, herkese açık `burakaydins/doublo-site` deposu + GitHub Pages (kullanıcı kararı). Oyun deposu gizli kalır.
 - [ ] **Apple Small Business Program** başvurusu (gelirden Apple payı %15 olsun diye).
 - [x] **Ücretli Apple Developer üyeliği:** Var (kullanıcı, M9). Game Center (sıralama, başarımlar), TestFlight ve yayın için gerekli; App Store Connect'te kimlikler tanımlanıp `gameCenter.enabled` açılacak.
 - [x] **M8 · Çeviri:** 9 dilin çevirisini Claude yapar (kullanıcı kararı). Yayından önce özellikle Japonca, Korece ve Çince için anadili konuşan birinin kontrolü önerilir.
