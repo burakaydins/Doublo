@@ -55,6 +55,7 @@ final class GameController {
         self.bestScore = app.store.bestScore(in: world.id)
         self.isGameOver = state.isOver(rules: app.config.rules)
         self.finishReported = isGameOver
+        audio.setWorld(sfxSet: world.sfxSet)
     }
 
     var stars: Int { state.stars(rules: rules) }
@@ -81,7 +82,10 @@ final class GameController {
             perform(next)
         } else {
             let over = state.isOver(rules: rules)
-            if over && !isGameOver { haptics.gameOver() }
+            if over && !isGameOver {
+                haptics.gameOver()
+                audio.gameOver()
+            }
             isGameOver = over
             if over { reportFinish() }
         }
@@ -96,6 +100,7 @@ final class GameController {
             audio.fanfare()
             haptics.maxLevelReached()
         } else if result.newStars > 0 {
+            audio.starEarned()
             haptics.starEarned()
         } else {
             haptics.merge(level: highest)
@@ -130,6 +135,7 @@ final class GameController {
         queue.reset()
         guard store.spendUndo(), state.undo() else { return }
         app.reportAchievements()
+        audio.undo()
         isGameOver = false
         persist()
         onEvent?(.reset(state.board))
@@ -194,6 +200,7 @@ final class GameController {
         // Son birleşme tahtayı doldurduysa oyun burada biter.
         if state.isOver(rules: rules) {
             haptics.gameOver()
+            audio.gameOver()
             isGameOver = true
             reportFinish()
         }
@@ -210,6 +217,7 @@ final class GameController {
         app.announce(store.record(result, state: state, world: world.id), world: world.id)
         app.reportProgress(world: world.id, score: state.score)
         haptics.swipe()
+        audio.swipe()
         persist()
         onEvent?(.moved(result))
     }

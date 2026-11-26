@@ -181,7 +181,10 @@ struct WorldMapView: View {
 
     /// Menü çubuğundaki düğme: simge ve ad; sayı rozeti yalnızca bekleyen iş varken (görev, hediye).
     private func menuButton(_ title: LocalizedStringKey, icon: String, badge: Int, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+        Button {
+            app.audio.tap()
+            action()
+        } label: {
             VStack(spacing: 4) {
                 Image(systemName: icon).font(.title3)
                 Text(title).font(.system(.caption, design: .rounded, weight: .bold))

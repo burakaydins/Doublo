@@ -143,6 +143,7 @@ final class AppModel {
     }
 
     func announce(_ update: ProgressUpdate) {
+        if !update.newlyUnlocked.isEmpty || update.goldenBoardEarned { audio.worldUnlocked() }
         for id in update.newlyUnlocked {
             newlyUnlocked.insert(id)
             announcements.append(.worldUnlocked(id))

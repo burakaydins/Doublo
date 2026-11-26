@@ -61,6 +61,8 @@ struct LoginGiftView: View {
                     }
                     app.reportAchievements()
                     app.haptics.starEarned()
+                app.audio.starEarned()
+                    app.audio.starEarned()
                 } label: {
                     Text("gift.claim").frame(maxWidth: .infinity)
                 }

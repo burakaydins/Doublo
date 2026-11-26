@@ -328,6 +328,7 @@ Ayarlardan kapatılabilir.
 - Her dünyanın sakin, döngüsel bir **müziği** olur.
 - Müzik ve efekt sesi ayarlardan ayrı ayrı kapatılabilir.
 - iPhone'un sessiz modu dikkate alınır (`AVAudioSession` kategorisi `.ambient`).
+- M10 (kullanıcı kararı): sesler yeniden, daha zengin tasarlandı; hâlâ kodla sentezlenir (ses dosyası ve lisans yok). Yedi tını ailesi (kalimba, marimba, çan, damla, oyuk, çip, tahta) dünyalara `audio.worldTimbres` ile dağıtılır (ör. Deniz damla, Uzay çan, Cadılar oyuk, Teknoloji çip). Olay sesleri: kaydırma (hafif fıs), birleşme notaları, yıldız (yükselen üç nota), taç kutlaması, yeni dünya, oyun sonu (alçalan, üzmeyen), geri al, menü tıkı. Sesler küçük bir yankıdan geçer. Geliştirme sürümünde Ayarlar > Ses denemesi sayfasında hepsi dinlenir.
 - M3 notu: birleşme notaları ve seviye 11 kutlama sesi kodla sentezlenir (ses dosyası yok). Müzik kaynağı seçilene kadar ayarlarda yalnız "Ses efektleri" ve "Titreşim" anahtarları görünür; müzik anahtarı müzikle birlikte eklenir.
 
 ---

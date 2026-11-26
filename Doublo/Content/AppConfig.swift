@@ -62,22 +62,6 @@ struct AppConfig: Sendable {
     }
 
     /// Ortam animasyonu (belge 6.1). Aralıklar [en az, en çok].
-    /// Ana ekranın "ikiye katlanma" ortamı: iki daire birleşip iki kat alanlı bir daireye dönüşür.
-    struct HomeAmbient: Decodable, Sendable {
-        /// Haritanın tek zemin rengi ve düğme/yol vurgusu (uygulama ikonuyla uyumlu).
-        let background: String
-        let accent: String
-        /// "Doublo" yazısının harf renkleri (sırayla; açık zeminde en az 3:1 kontrastlı).
-        let titleColors: [String]
-        let spawnIntervalSec: [Double]
-        let mergeSec: Double
-        let riseSec: Double
-        let risePt: Double
-        let sizePt: [Double]
-        let startGapPt: Double
-        let alpha: Double
-        let maxGroups: Int
-    }
 
     struct Ambient: Decodable, Sendable {
         let spawnIntervalSec: [Double]
@@ -189,6 +173,14 @@ struct AppConfig: Sendable {
         let fanfareStepMs: Double
         /// Aynı anda çalabilecek nota sayısı.
         let voices: Int
+        /// Yankının ıslaklık oranı (0-100): seslere küçük bir oda havası verir.
+        let reverbWetDry: Double
+        /// Dünyası olmayan yerlerde (harita) ve listede olmayan dünyalarda kullanılan tını.
+        let defaultTimbre: String
+        let timbres: [String: Timbre]
+        /// Dünyanın ses seti (`sfxSet`) → tını adı.
+        let worldTimbres: [String: String]
+        let events: AudioEvents
     }
 
     /// Game Center (belge 9.4). Ücretli Apple Developer üyeliği gelene kadar `enabled: false`.
@@ -330,4 +322,49 @@ struct GameCenterAchievement: Decodable, Sendable {
     let id: String
     let kind: Kind
     let threshold: Int
+}
+
+// Ses tınıları, olay sesleri ve ana ekran ortamı.
+extension AppConfig {
+    /// Ana ekranın "ikiye katlanma" ortamı: iki daire birleşip iki kat alanlı bir daireye dönüşür.
+    struct HomeAmbient: Decodable, Sendable {
+        /// Haritanın tek zemin rengi ve düğme/yol vurgusu (uygulama ikonuyla uyumlu).
+        let background: String
+        let accent: String
+        /// "Doublo" yazısının harf renkleri (sırayla; açık zeminde en az 3:1 kontrastlı).
+        let titleColors: [String]
+        let spawnIntervalSec: [Double]
+        let mergeSec: Double
+        let riseSec: Double
+        let risePt: Double
+        let sizePt: [Double]
+        let startGapPt: Double
+        let alpha: Double
+        let maxGroups: Int
+    }
+
+    /// Bir tını: üst harmonikler [oran, genlik, ek sönüm], genel sönüm, atak; isteğe bağlı perde kayması
+    /// (su damlası), koro (iki ses arasında cent farkı) ve oktav kaydırma.
+    struct Timbre: Decodable, Sendable {
+        let partials: [[Double]]
+        let decay: Double
+        let attackMs: Double
+        var glide: Double?
+        var chorusCents: Double?
+        var octave: Int?
+    }
+
+    /// Olay sesleri: notalar taban notaya göre yarım ses, adımlar milisaniye.
+    struct AudioEvents: Decodable, Sendable {
+        let swipeVolume: Double
+        let tapVolume: Double
+        let starSemitones: [Int]
+        let starStepMs: Double
+        let unlockSemitones: [Int]
+        let unlockStepMs: Double
+        let gameOverSemitones: [Int]
+        let gameOverStepMs: Double
+        let undoSemitones: [Int]
+        let undoStepMs: Double
+    }
 }

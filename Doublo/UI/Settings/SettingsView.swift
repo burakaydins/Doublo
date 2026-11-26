@@ -162,6 +162,13 @@ struct SettingsView: View {
                     } label: {
                         Label("settings.howToPlay", systemImage: "play.circle.fill")
                     }
+                    #if DEBUG
+                    NavigationLink {
+                        SoundPreviewView(app: app)
+                    } label: {
+                        Label { Text(verbatim: "Ses denemesi") } icon: { Image(systemName: "speaker.wave.3.fill") }
+                    }
+                    #endif
                     Link(destination: app.config.store.supportURL) {
                         Label("settings.support", systemImage: "questionmark.circle.fill")
                     }

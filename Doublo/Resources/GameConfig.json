@@ -259,7 +259,224 @@
       12
     ],
     "fanfareStepMs": 110,
-    "voices": 6
+    "voices": 6,
+    "reverbWetDry": 14,
+    "defaultTimbre": "marimba",
+    "timbres": {
+      "kalimba": {
+        "partials": [
+          [
+            1,
+            1.0,
+            0
+          ],
+          [
+            3.0,
+            0.18,
+            12
+          ],
+          [
+            5.4,
+            0.08,
+            22
+          ]
+        ],
+        "decay": 5.5,
+        "attackMs": 3
+      },
+      "marimba": {
+        "partials": [
+          [
+            1,
+            1.0,
+            0
+          ],
+          [
+            4.0,
+            0.25,
+            10
+          ],
+          [
+            10.0,
+            0.06,
+            30
+          ]
+        ],
+        "decay": 7.0,
+        "attackMs": 4
+      },
+      "bell": {
+        "partials": [
+          [
+            1,
+            0.8,
+            0
+          ],
+          [
+            2.0,
+            0.45,
+            2
+          ],
+          [
+            3.0,
+            0.22,
+            4
+          ],
+          [
+            4.2,
+            0.14,
+            6
+          ],
+          [
+            5.4,
+            0.06,
+            8
+          ]
+        ],
+        "decay": 3.2,
+        "attackMs": 2,
+        "chorusCents": 6
+      },
+      "drop": {
+        "partials": [
+          [
+            1,
+            1.0,
+            0
+          ],
+          [
+            2.0,
+            0.12,
+            10
+          ]
+        ],
+        "decay": 9.0,
+        "attackMs": 2,
+        "glide": -0.35
+      },
+      "hollow": {
+        "partials": [
+          [
+            1,
+            1.0,
+            0
+          ],
+          [
+            1.5,
+            0.22,
+            4
+          ],
+          [
+            2.0,
+            0.25,
+            5
+          ]
+        ],
+        "decay": 5.0,
+        "attackMs": 12,
+        "chorusCents": 10,
+        "octave": -1
+      },
+      "chip": {
+        "partials": [
+          [
+            1,
+            1.0,
+            0
+          ],
+          [
+            3.0,
+            0.3,
+            4
+          ],
+          [
+            5.0,
+            0.16,
+            6
+          ],
+          [
+            7.0,
+            0.09,
+            8
+          ]
+        ],
+        "decay": 8.0,
+        "attackMs": 2
+      },
+      "wood": {
+        "partials": [
+          [
+            1,
+            1.0,
+            0
+          ],
+          [
+            2.4,
+            0.35,
+            18
+          ],
+          [
+            5.6,
+            0.1,
+            35
+          ]
+        ],
+        "decay": 11.0,
+        "attackMs": 2,
+        "octave": -1
+      }
+    },
+    "worldTimbres": {
+      "sfx_fruit": "kalimba",
+      "sfx_sweets": "kalimba",
+      "sfx_fastfood": "kalimba",
+      "sfx_plants": "kalimba",
+      "sfx_animal": "marimba",
+      "sfx_birds": "kalimba",
+      "sfx_sea": "drop",
+      "sfx_space": "bell",
+      "sfx_winter": "bell",
+      "sfx_weather": "drop",
+      "sfx_evolution": "wood",
+      "sfx_stoneage": "wood",
+      "sfx_witches": "hollow",
+      "sfx_tech": "chip",
+      "sfx_transport": "marimba",
+      "sfx_sports": "marimba",
+      "sfx_treasure": "bell",
+      "sfx_buildings": "marimba",
+      "sfx_music": "marimba",
+      "sfx_faces": "kalimba"
+    },
+    "events": {
+      "swipeVolume": 0.16,
+      "tapVolume": 0.22,
+      "starSemitones": [
+        12,
+        16,
+        19
+      ],
+      "starStepMs": 90,
+      "unlockSemitones": [
+        0,
+        4,
+        7,
+        12,
+        16
+      ],
+      "unlockStepMs": 75,
+      "gameOverSemitones": [
+        7,
+        4,
+        0
+      ],
+      "gameOverStepMs": 230,
+      "undoSemitones": [
+        4,
+        0
+      ],
+      "undoStepMs": 70
+    }
   },
   "inventory": {
     "startUndos": 3,
