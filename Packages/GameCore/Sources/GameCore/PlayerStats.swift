@@ -6,11 +6,13 @@ public struct PlayerStats: Hashable, Codable, Sendable {
     public internal(set) var dailyTasksCompleted = 0
     /// Kullanılan güçlendiriciler: geri al ve ikinci şans.
     public internal(set) var powerUpsUsed = 0
+    /// Ulaşılan en uzun art arda giriş serisi (profil).
+    public internal(set) var longestLoginStreak = 0
 
     public init() {}
 
     private enum CodingKeys: String, CodingKey {
-        case merges, crowns, dailyTasksCompleted, powerUpsUsed
+        case merges, crowns, dailyTasksCompleted, powerUpsUsed, longestLoginStreak
     }
 
     public init(from decoder: Decoder) throws {
@@ -19,6 +21,7 @@ public struct PlayerStats: Hashable, Codable, Sendable {
         crowns = try container.decodeIfPresent(Int.self, forKey: .crowns) ?? 0
         dailyTasksCompleted = try container.decodeIfPresent(Int.self, forKey: .dailyTasksCompleted) ?? 0
         powerUpsUsed = try container.decodeIfPresent(Int.self, forKey: .powerUpsUsed) ?? 0
+        longestLoginStreak = try container.decodeIfPresent(Int.self, forKey: .longestLoginStreak) ?? 0
     }
 
     /// Bir hamlede oluşan karakterleri ve tamamlanan görevleri sayar.
@@ -30,5 +33,10 @@ public struct PlayerStats: Hashable, Codable, Sendable {
 
     public mutating func recordPowerUp() {
         powerUpsUsed += 1
+    }
+
+    /// Giriş hediyesi alınınca güncel seri; en uzunu saklanır.
+    public mutating func recordLoginStreak(_ days: Int) {
+        longestLoginStreak = max(longestLoginStreak, days)
     }
 }

@@ -88,3 +88,43 @@ struct SyncSnapshotTests {
         #expect(try JSONDecoder().decode(SyncSnapshot.self, from: data) == original)
     }
 }
+
+struct PlayerProfileTests {
+    @Test func takmaAdKirpilirVeSinirlanir() {
+        var profile = PlayerProfile()
+        profile.setNickname("  Uzun Bir Oyuncu Adı Burada  ", maxLength: 16, at: 5)
+        #expect(profile.nickname == "Uzun Bir Oyuncu")
+        #expect(profile.updatedAt == 5)
+    }
+
+    @Test func sonDegisenProfilGecerli() {
+        var old = PlayerProfile()
+        old.setNickname("Ali", maxLength: 16, at: 10)
+        var new = PlayerProfile()
+        new.setAvatar(world: "sea", level: 4, at: 20)
+        #expect(old.merged(with: new) == new)
+        #expect(new.merged(with: old) == new)
+    }
+
+    @Test func eskiBulutKaydiProfilsizOkunur() throws {
+        let stats = PlayerStats()
+        let snapshot = SyncSnapshot(progress: PlayerProgress(), stats: stats, collection: CharacterCollection(),
+                                    loginStreak: LoginStreak(), inventory: Inventory(undos: 1, secondChances: 0),
+                                    inventoryUpdatedAt: 3)
+        var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(snapshot)) as? [String: Any] ?? [:]
+        json["profile"] = nil
+        let data = try JSONSerialization.data(withJSONObject: json)
+        let decoded = try JSONDecoder().decode(SyncSnapshot.self, from: data)
+        #expect(decoded.profile == PlayerProfile())
+    }
+
+    @Test func enUzunSeriBuyukOlanKalir() {
+        var stats = PlayerStats()
+        stats.recordLoginStreak(5)
+        stats.recordLoginStreak(2)
+        #expect(stats.longestLoginStreak == 5)
+        var other = PlayerStats()
+        other.recordLoginStreak(9)
+        #expect(stats.merged(with: other).longestLoginStreak == 9)
+    }
+}

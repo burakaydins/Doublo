@@ -5,6 +5,8 @@ import SwiftUI
 struct Wordmark: View {
     let text: String
     let colors: [Color]
+    /// Yazı boyutu: üst çubukta `.title`, hediye sayfasında daha büyük.
+    var style: Font.TextStyle = .title
 
     private static let tiltDegrees = 4.0
     private static let bob: CGFloat = 1.5
@@ -20,7 +22,7 @@ struct Wordmark: View {
                     .offset(y: even ? -Self.bob : Self.bob)
             }
         }
-        .font(.system(.title, design: .rounded, weight: .black))
+        .font(.system(style, design: .rounded, weight: .black))
         .shadow(color: .white.opacity(0.9), radius: 0, x: 0, y: 2)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: text))

@@ -6,7 +6,7 @@ _Last updated / Son güncelleme: 26 November 2026_
 
 **Double It: Doublo** ("Doublo", "the app") is a puzzle game made by Burak Aydın.
 
-**What the app itself collects:** nothing. There are no accounts, no sign-in, no email and no analytics of our own. Your game progress is stored on your device. If iCloud is on, your stars, worlds, album and boosts are also kept in your own private iCloud storage (Apple CloudKit) so they sync between your devices with the same Apple Account. We cannot see or access this data. You can turn this off in the app under **Settings → Sync with iCloud**, and delete it in iPhone Settings → your Apple Account → iCloud.
+**What the app itself collects:** nothing. There are no accounts, no sign-in, no email and no analytics of our own. Your game progress is stored on your device. If iCloud is on, your stars, worlds, album and boosts are also kept in your own private iCloud storage (Apple CloudKit) so they sync between your devices with the same Apple Account. We cannot see or access this data. The optional nickname and avatar you choose in your profile are stored the same way: on your device and in your own iCloud, never shared with other players or with us. You can turn this off in the app under **Settings → Sync with iCloud**, and delete it in iPhone Settings → your Apple Account → iCloud.
 
 **Advertising.** The free version shows ads through **Google AdMob** (Google Mobile Ads SDK). To show and measure ads, Google may collect:
 - an advertising identifier (only if you allow tracking in the iOS "Allow Apps to Request to Track" prompt),
@@ -26,7 +26,7 @@ If you do not allow tracking, ads are not personalized. In the EU, EEA, UK and S
 
 **Double It: Doublo** ("Doublo", "uygulama"), Burak Aydın tarafından yapılmış bir bulmaca oyunudur.
 
-**Uygulamanın kendisi ne toplar:** hiçbir şey. Hesap, giriş, e-posta ya da kendi analiz sistemimiz yoktur. Oyun ilerlemeniz cihazınızda saklanır. iCloud açıksa yıldızlar, dünyalar, albüm ve haklarınız aynı Apple hesabındaki cihazlarınızda eşitlenmek üzere kendi özel iCloud alanınızda (Apple CloudKit) da tutulur. Bu verileri biz göremeyiz ve erişemeyiz. Uygulamada **Ayarlar → iCloud ile eşitle**den kapatabilir, iPhone Ayarlar → Apple hesabınız → iCloud'dan silebilirsiniz.
+**Uygulamanın kendisi ne toplar:** hiçbir şey. Hesap, giriş, e-posta ya da kendi analiz sistemimiz yoktur. Oyun ilerlemeniz cihazınızda saklanır. iCloud açıksa yıldızlar, dünyalar, albüm ve haklarınız aynı Apple hesabındaki cihazlarınızda eşitlenmek üzere kendi özel iCloud alanınızda (Apple CloudKit) da tutulur. Bu verileri biz göremeyiz ve erişemeyiz. Profilde isteğe bağlı seçtiğiniz takma ad ve avatar da aynı şekilde yalnızca cihazınızda ve kendi iCloud alanınızda durur; başka oyunculara ya da bize gönderilmez. Uygulamada **Ayarlar → iCloud ile eşitle**den kapatabilir, iPhone Ayarlar → Apple hesabınız → iCloud'dan silebilirsiniz.
 
 **Reklamlar.** Ücretsiz sürüm **Google AdMob** (Google Mobile Ads SDK) ile reklam gösterir. Google, reklamları göstermek ve ölçmek için şunları toplayabilir:
 - reklam kimliği (yalnızca iOS'un "Uygulamaların İzlemek İçin İzin İstemesine İzin Ver" penceresinde izin verirseniz),

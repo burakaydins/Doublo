@@ -15,6 +15,9 @@ struct LoginGiftView: View {
 
     var body: some View {
         VStack(spacing: 18) {
+            // Oyunun renkli adı (ana ekrandaki gibi): hediye sayfası oyunun kendi sayfası gibi açılır.
+            Wordmark(text: String(localized: "app.title"), colors: app.config.homeAmbient.titleColors.map { Color(hex: $0) },
+                     style: .largeTitle)
             Text("gift.title")
                 .font(.system(.title, design: .rounded, weight: .bold))
             Text("gift.subtitle")

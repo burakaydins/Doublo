@@ -23,6 +23,7 @@ final class ProgressStore {
     private(set) var collection: CharacterCollection
     private(set) var stats: PlayerStats
     private(set) var adPacing: AdPacing
+    private(set) var profile: PlayerProfile
     /// Her kayıttan sonra çağrılır (iCloud eşitlemesi buluta yazmayı planlar).
     @ObservationIgnored var onWrite: (() -> Void)?
 
@@ -39,6 +40,7 @@ final class ProgressStore {
         collection = saved.collection ?? CharacterCollection.seeded(from: saved.currentGames)
         adPacing = saved.adPacing ?? AdPacing()
         stats = saved.stats ?? PlayerStats()
+        profile = saved.profile ?? PlayerProfile()
         // Geçici değer; aşağıda ilerleme belli olunca bugünün görevleriyle değiştirilir.
         dailyTasks = saved.dailyTasks ?? DailyTaskBoard(day: -1, tasks: [])
         if let progress = saved.progress {
@@ -146,6 +148,7 @@ final class ProgressStore {
     func claimLoginGift() -> Reward? {
         guard let reward = loginStreak.claim(today: Self.dayNumber(), rules: engagement) else { return nil }
         inventory.add(reward)
+        stats.recordLoginStreak(loginStreak.streak)
         write()
         return reward
     }
@@ -188,12 +191,27 @@ final class ProgressStore {
     func isCrowned(_ worldID: String) -> Bool { collection.isDiscovered(world: worldID, level: rules.maxLevel) }
     var crownedWorldCount: Int { worldOrder.filter(isCrowned).count }
 
+    // MARK: - Profil
+
+    /// Takma ad (en çok `maxLength` karakter); yalnızca cihazda ve oyuncunun iCloud kaydında.
+    func setNickname(_ name: String, maxLength: Int) {
+        profile.setNickname(name, maxLength: maxLength, at: Date().timeIntervalSince1970)
+        write()
+    }
+
+    /// Avatar: yalnızca albümde açılmış bir karakter seçilebilir.
+    func setAvatar(world: String, level: Int) {
+        guard collection.isDiscovered(world: world, level: level) else { return }
+        profile.setAvatar(world: world, level: level, at: Date().timeIntervalSince1970)
+        write()
+    }
+
     // MARK: - iCloud eşitlemesi
 
     /// Cihazlar arasında eşitlenen kalıcı ilerleme (devam eden oyunlar, görevler, reklam sıklığı hariç).
     var syncSnapshot: SyncSnapshot {
         SyncSnapshot(progress: progress, stats: stats, collection: collection, loginStreak: loginStreak,
-                     inventory: inventory, inventoryUpdatedAt: inventoryUpdatedAt)
+                     inventory: inventory, inventoryUpdatedAt: inventoryUpdatedAt, profile: profile)
     }
 
     /// Birleştirilmiş kaydı uygular. Yıldız ya da albüm büyüdüyse `true` (geri yükleme duyurusu için).
@@ -206,6 +224,7 @@ final class ProgressStore {
         loginStreak = snapshot.loginStreak
         inventory = snapshot.inventory
         inventoryUpdatedAt = snapshot.inventoryUpdatedAt
+        profile = snapshot.profile
         write()
         return grew
     }
@@ -213,7 +232,7 @@ final class ProgressStore {
     private func write() {
         persistence.save(SaveData(currentGames: games, progress: progress, legacyBestScores: nil, inventory: inventory,
                                   dailyTasks: dailyTasks, loginStreak: loginStreak, collection: collection,
-                                  adPacing: adPacing, stats: stats, inventoryUpdatedAt: inventoryUpdatedAt))
+                                  adPacing: adPacing, stats: stats, inventoryUpdatedAt: inventoryUpdatedAt, profile: profile))
         onWrite?()
     }
 }

@@ -124,15 +124,20 @@ final class AppModel {
 
     /// Bütün sayaçları eşiklerle karşılaştırır; hamle dışında da (giriş ödülü, güçlendirici) çağrılır.
     func reportAchievements() {
+        let values = achievementValues()
+        let earned = config.gameCenter.achievements.filter { (values[$0.kind] ?? 0) >= $0.threshold }.map(\.id)
+        gameCenter.report(achievementIDs: Set(earned))
+    }
+
+    /// Başarım sayaçlarının güncel değerleri (Game Center ve Profil aynı değerleri kullanır).
+    func achievementValues() -> [GameCenterAchievement.Kind: Int] {
         let unlocked = worlds.filter { store.isUnlocked($0.id) }.count
-        let values: [GameCenterAchievement.Kind: Int] = [
+        return [
             .merges: store.stats.merges, .stars: store.totalStars, .worldsUnlocked: unlocked, .crowns: store.stats.crowns,
             .collection: store.collection.count, .loginStreak: store.loginStreakDays,
             .dailyTasks: store.stats.dailyTasksCompleted, .powerUps: store.stats.powerUpsUsed,
             .crownedWorlds: store.crownedWorldCount
         ]
-        let earned = config.gameCenter.achievements.filter { (values[$0.kind] ?? 0) >= $0.threshold }.map(\.id)
-        gameCenter.report(achievementIDs: Set(earned))
     }
 
     func world(id: String) -> WorldDefinition? { worlds.first { $0.id == id } }

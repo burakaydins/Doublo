@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Ayarlar: en üstte oyuncunun ilerleme özeti (gerçek kayıttan), sonra ses ve titreşim, iCloud eşitlemesi,
+/// Ayarlar: ses ve titreşim, iCloud eşitlemesi,
 /// reklamsız paket ve geri yükleme, ebeveyn kilidi ve gizlilik seçenekleri, en altta destek, gizlilik politikası ve sürüm.
 struct SettingsView: View {
     let app: AppModel
@@ -14,8 +14,6 @@ struct SettingsView: View {
 
     private enum GateAction { case buy, disableGate }
 
-    private static let summaryPortraitSize: CGFloat = 64
-
     /// "1.0 (1)" biçiminde sürüm ve derleme numarası.
     private static var versionText: String {
         let info = Bundle.main.infoDictionary
@@ -24,54 +22,10 @@ struct SettingsView: View {
         return "\(version) (\(build))"
     }
 
-    /// Oyuncunun geldiği dünya (en son açılan): özetteki karakter ve ad.
-    private var currentWorld: WorldDefinition? { app.worlds.last { app.store.isUnlocked($0.id) } ?? app.worlds.first }
-
-    /// İlerleme özeti: bulunulan dünyanın taçlı karakteri ve adı, altında yıldız, taçlı dünya ve albüm sayıları.
-    private var summary: some View {
-        let store = app.store
-        let totalCharacters = app.worlds.reduce(0) { $0 + $1.characters.count }
-        return HStack(spacing: 14) {
-            if let character = currentWorld?.characters.last {
-                CharacterPortrait(character: character, expression: .joy)
-                    .frame(width: Self.summaryPortraitSize, height: Self.summaryPortraitSize)
-                    .accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                if let world = currentWorld {
-                    Text(LocalizedStringKey(world.nameKey))
-                        .font(.system(.headline, design: .rounded, weight: .bold))
-                }
-                HStack(spacing: 14) {
-                    stat(icon: "star.fill", color: .yellow, value: "\(store.totalStars)/\(store.maxStars)",
-                         label: "settings.summary.stars")
-                    stat(icon: "crown.fill", color: .orange, value: "\(store.crownedWorldCount)/\(app.worlds.count)",
-                         label: "settings.summary.crowns")
-                    stat(icon: "books.vertical.fill", color: .accentColor, value: "\(store.collection.count)/\(totalCharacters)",
-                         label: "map.album")
-                }
-            }
-        }
-        .padding(.vertical, 4)
-    }
-
-    private func stat(icon: String, color: Color, value: String, label: LocalizedStringKey) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: icon).foregroundStyle(color)
-            Text(verbatim: value).monospacedDigit()
-        }
-        .font(.system(.subheadline, design: .rounded, weight: .semibold))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(label))
-        .accessibilityValue(Text(verbatim: value))
-    }
-
     var body: some View {
         @Bindable var settings = app.settings
         NavigationStack {
             Form {
-                Section { summary }
-
                 Section {
                     Toggle(isOn: $settings.soundEnabled) {
                         Label("settings.sound", systemImage: "speaker.wave.2.fill")

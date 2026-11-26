@@ -15,7 +15,7 @@ struct WorldMapView: View {
     @State private var isShowingOnboarding = false
 
     private enum Sheet: String, Identifiable {
-        case tasks, gift, album
+        case tasks, gift, album, profile
         var id: String { rawValue }
     }
     @State private var lockedHint: String?
@@ -95,6 +95,7 @@ struct WorldMapView: View {
             case .tasks: DailyTasksView(app: app).worldSheetStyle(currentWorld)
             case .gift: LoginGiftView(app: app).presentationDetents([.large]).worldSheetStyle(currentWorld)
             case .album: AlbumView(app: app).worldSheetStyle(currentWorld)
+            case .profile: ProfileView(app: app).worldSheetStyle(currentWorld)
             }
         }
         .onAppear {
@@ -125,7 +126,6 @@ struct WorldMapView: View {
         }
         .sheet(isPresented: $isShowingSettings) {
             SettingsView(app: app)
-                .presentationDetents([.medium, .large])
                 .worldSheetStyle(currentWorld)
         }
     }
@@ -172,11 +172,30 @@ struct WorldMapView: View {
             menuButton("map.tasks", icon: "checklist", badge: store.dailyTasks.tasks.filter { !$0.isDone }.count) { sheet = .tasks }
             menuButton("map.gift", icon: "gift.fill", badge: store.canClaimLoginGift ? 1 : 0) { sheet = .gift }
             menuButton("map.album", icon: "books.vertical.fill", badge: 0) { sheet = .album }
+            profileButton
             menuButton("settings.title", icon: "gearshape.fill", badge: 0) { isShowingSettings = true }
         }
         .padding(.horizontal, 12)
         .padding(.top, 8)
         .background(.bar, ignoresSafeAreaEdges: .bottom)
+    }
+
+    /// Profil düğmesi: simge yerine oyuncunun avatarı.
+    private var profileButton: some View {
+        Button {
+            app.audio.tap()
+            sheet = .profile
+        } label: {
+            VStack(spacing: 4) {
+                AvatarBadge(app: app, size: 26)
+                Text("profile.title").font(.system(.caption, design: .rounded, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .contentShape(Rectangle())
+        }
+        .tint(homeAccent)
     }
 
     /// Menü çubuğundaki düğme: simge ve ad; sayı rozeti yalnızca bekleyen iş varken (görev, hediye).

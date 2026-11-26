@@ -258,6 +258,7 @@ struct AppConfig: Sendable {
     let haptics: Haptics
     let audio: Audio
     let gameCenter: GameCenter
+    let profile: ProfileRules
     let cloudSync: CloudSync
     let adRules: AdRules
     let ads: Ads
@@ -276,6 +277,7 @@ struct AppConfig: Sendable {
         let haptics: Haptics
         let audio: Audio
         let gameCenter: GameCenter
+        let profile: ProfileRules
         let cloudSync: CloudSync
         let ads: Ads
         let rewards: Rewards
@@ -297,6 +299,7 @@ struct AppConfig: Sendable {
         haptics = file.haptics
         audio = file.audio
         gameCenter = file.gameCenter
+        profile = file.profile
         cloudSync = file.cloudSync
         adRules = try AdRules(gameConfigJSON: data)
         ads = file.ads
@@ -324,8 +327,13 @@ struct GameCenterAchievement: Decodable, Sendable {
     let threshold: Int
 }
 
-// Ses tınıları, olay sesleri ve ana ekran ortamı.
+// Ses tınıları, olay sesleri, ana ekran ortamı ve profil.
 extension AppConfig {
+    /// Profil: takma adın en uzun hâli.
+    struct ProfileRules: Decodable, Sendable {
+        let nicknameMaxLength: Int
+    }
+
     /// Ana ekranın "ikiye katlanma" ortamı: iki daire birleşip iki kat alanlı bir daireye dönüşür.
     struct HomeAmbient: Decodable, Sendable {
         /// Haritanın tek zemin rengi ve düğme/yol vurgusu (uygulama ikonuyla uyumlu).

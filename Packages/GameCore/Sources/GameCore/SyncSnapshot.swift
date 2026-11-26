@@ -8,15 +8,34 @@ public struct SyncSnapshot: Hashable, Codable, Sendable {
     public var inventory: Inventory
     /// Envanterin son değiştiği an (1970'ten saniye). Birleşmede son güncellenen envanter alınır.
     public var inventoryUpdatedAt: Double
+    /// Takma ad ve avatar (M10); eski bulut kayıtlarında yok, boş profil sayılır.
+    public var profile: PlayerProfile
 
     public init(progress: PlayerProgress, stats: PlayerStats, collection: CharacterCollection,
-                loginStreak: LoginStreak, inventory: Inventory, inventoryUpdatedAt: Double) {
+                loginStreak: LoginStreak, inventory: Inventory, inventoryUpdatedAt: Double,
+                profile: PlayerProfile = PlayerProfile()) {
         self.progress = progress
         self.stats = stats
         self.collection = collection
         self.loginStreak = loginStreak
         self.inventory = inventory
         self.inventoryUpdatedAt = inventoryUpdatedAt
+        self.profile = profile
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case progress, stats, collection, loginStreak, inventory, inventoryUpdatedAt, profile
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        progress = try container.decode(PlayerProgress.self, forKey: .progress)
+        stats = try container.decode(PlayerStats.self, forKey: .stats)
+        collection = try container.decode(CharacterCollection.self, forKey: .collection)
+        loginStreak = try container.decode(LoginStreak.self, forKey: .loginStreak)
+        inventory = try container.decode(Inventory.self, forKey: .inventory)
+        inventoryUpdatedAt = try container.decode(Double.self, forKey: .inventoryUpdatedAt)
+        profile = try container.decodeIfPresent(PlayerProfile.self, forKey: .profile) ?? PlayerProfile()
     }
 
     /// İki kaydı birleştirir. Sıra fark etmez (eşit zamanlı envanterde büyük olan alınır).
@@ -38,7 +57,8 @@ public struct SyncSnapshot: Hashable, Codable, Sendable {
             collection: collection.merged(with: other.collection),
             loginStreak: loginStreak.merged(with: other.loginStreak),
             inventory: inventory,
-            inventoryUpdatedAt: updatedAt
+            inventoryUpdatedAt: updatedAt,
+            profile: profile.merged(with: other.profile)
         )
     }
 }
@@ -66,6 +86,7 @@ extension PlayerStats {
         result.crowns = max(crowns, other.crowns)
         result.dailyTasksCompleted = max(dailyTasksCompleted, other.dailyTasksCompleted)
         result.powerUpsUsed = max(powerUpsUsed, other.powerUpsUsed)
+        result.longestLoginStreak = max(longestLoginStreak, other.longestLoginStreak)
         return result
     }
 }

@@ -560,6 +560,9 @@
     "recordName": "progress",
     "pushDelaySec": 8
   },
+  "profile": {
+    "nicknameMaxLength": 16
+  },
   "gameCenter": {
     "enabled": false,
     "worldLeaderboardPrefix": "com.burakaydin.doublo.lb.",

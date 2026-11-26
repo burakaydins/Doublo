@@ -53,7 +53,8 @@ struct AlbumView: View {
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 78), spacing: 10)], spacing: 10) {
+            // Hücreler üste hizalı: adı iki satıra inen karakter, satırdaki diğerlerinden yukarıda durmasın.
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 78), spacing: 10, alignment: .top)], spacing: 10) {
                 ForEach(Array(world.characters.enumerated()), id: \.element.id) { index, character in
                     let level = index + 1
                     let known = app.store.collection.isDiscovered(world: world.id, level: level)
