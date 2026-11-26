@@ -1,4 +1,5 @@
 import SpriteKit
+import UIKit
 
 /// Karakterin sürekli (boştayken) animasyonları (belge 6.3). Varsayılan uygulama bütün karakterlerin ortak
 /// hareketlerini yapar: nefes, göz kırpma, yaprak sallanması, taç sallanması. Bir dünyanın karakterleri
@@ -9,9 +10,11 @@ protocol CharacterAnimation {
 }
 
 extension CharacterAnimation {
+    /// "Hareketi Azalt" açıkken sadece kısa göz kırpma kalır; nefes ve sürekli sallanan/dönen parçalar durur.
     func startIdle(on tile: TileNode, timing: AppConfig.Animation) {
-        startBreathing(on: tile, timing: timing)
         startBlinking(on: tile, timing: timing)
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
+        startBreathing(on: tile, timing: timing)
         startExtras(on: tile, timing: timing)
     }
 

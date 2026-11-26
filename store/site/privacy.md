@@ -1,4 +1,4 @@
-# Doublo — Privacy Policy / Gizlilik Politikası
+# Doublo: Privacy Policy / Gizlilik Politikası
 
 _Last updated / Son güncelleme: 26 November 2026_
 

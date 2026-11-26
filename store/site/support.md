@@ -1,4 +1,4 @@
-# Doublo — Support / Destek
+# Doublo: Support / Destek
 
 ## English
 Need help with **Double It: Doublo**? Write to **burakaydin160@gmail.com** and include your iPhone model and iOS version.

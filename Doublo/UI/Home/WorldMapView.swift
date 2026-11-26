@@ -249,6 +249,7 @@ private struct WorldStop: View {
     let size: CGFloat
     let action: () -> Void
     @State private var bounce = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Button(action: action) {
@@ -309,7 +310,8 @@ private struct WorldStop: View {
         .accessibilityLabel(accessibilityText)
         .accessibilityAddTraits(.isButton)
         .onAppear {
-            guard isNew else { return }
+            // Hareketi Azalt açıkken rozet sabit durur (sürekli zıplama yok).
+            guard isNew, !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { bounce = true }
         }
     }

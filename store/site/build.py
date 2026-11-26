@@ -40,7 +40,7 @@ def inline(text):
 
 
 def convert(markdown):
-    out, in_list, title = [], False, ""
+    out, in_list, title, in_tr = [], False, "", False
     for line in markdown.splitlines():
         if line.startswith("- "):
             if not in_list:
@@ -53,13 +53,21 @@ def convert(markdown):
             in_list = False
         if line.startswith("# "):
             title = line[2:].strip()
-            out.append(f'<header><img src="icon.png" alt=""><h1>{inline(title)}</h1></header>')
+            out.append(f'<header><img src="icon.png" alt="" width="56" height="56"><h1>{inline(title)}</h1></header>')
         elif line.startswith("## "):
+            # Sayfa İngilizce (lang="en"); Türkçe bölüm kendi dil etiketini taşır (ekran okuyucu telaffuzu).
+            if in_tr:
+                out.append("</section>")
+            in_tr = line[3:].strip() == "Türkçe"
+            if in_tr:
+                out.append('<section lang="tr">')
             out.append(f"<h2>{inline(line[3:])}</h2>")
         elif line.strip():
             out.append(f"<p>{inline(line)}</p>")
     if in_list:
         out.append("</ul>")
+    if in_tr:
+        out.append("</section>")
     return title, "\n".join(out)
 
 
