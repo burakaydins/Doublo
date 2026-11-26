@@ -40,15 +40,21 @@ struct AnnouncementBanner: View {
             }
         case .goldenBoard:
             Image(systemName: "crown.fill")
-                .font(.system(size: 34))
+                .resizable()
+                .scaledToFit()
+                .frame(width: 34, height: 34)
                 .foregroundStyle(.yellow)
         case .taskCompleted:
             Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 34))
+                .resizable()
+                .scaledToFit()
+                .frame(width: 34, height: 34)
                 .foregroundStyle(.green)
         case .dailyBonus:
             Image(systemName: "gift.fill")
-                .font(.system(size: 34))
+                .resizable()
+                .scaledToFit()
+                .frame(width: 34, height: 34)
                 .foregroundStyle(.pink)
         case .newCharacter(let worldID, let level):
             if let character = app.world(id: worldID)?.character(forLevel: level) {
@@ -56,11 +62,15 @@ struct AnnouncementBanner: View {
             }
         case .adUnavailable:
             Image(systemName: "wifi.exclamationmark")
-                .font(.system(size: 30))
+                .resizable()
+                .scaledToFit()
+                .frame(width: 30, height: 30)
                 .foregroundStyle(.secondary)
         case .cloudRestored:
             Image(systemName: "icloud.and.arrow.down.fill")
-                .font(.system(size: 30))
+                .resizable()
+                .scaledToFit()
+                .frame(width: 30, height: 30)
                 .foregroundStyle(.blue)
         }
     }

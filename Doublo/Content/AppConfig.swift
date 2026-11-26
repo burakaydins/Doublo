@@ -205,7 +205,14 @@ struct AppConfig: Sendable {
         let rewarded: String
     }
 
+    /// Yaş aralığı sinyalinin eşikleri: altı çocuk, bu yaş ve üstü yetişkin, arası genç.
+    struct AgeGates: Decodable, Sendable {
+        let child: Int
+        let adult: Int
+    }
+
     struct Ads: Decodable, Sendable {
+        let ageGates: AgeGates
         let testUnits: AdUnits
         let releaseUnits: AdUnits
 

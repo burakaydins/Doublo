@@ -16,7 +16,7 @@ M = {
 "en-US": {
 "subtitle": "Merge Puzzle Worlds",
 "promotional_text": "Swipe, match and merge cute characters to grow them into crowned champions. Collect stars, unlock new worlds and fill your album!",
-"keywords": "merge,puzzle,swipe,match,tiles,cute,characters,brain,casual,relaxing,offline,collect,album",
+"keywords": "combine,crown,swipe,match,tiles,cute,characters,brain,casual,relaxing,offline,collect,album",
 "description": """Swipe. Merge. Watch them grow!
 
 Doublo is a cozy merge puzzle with a twist: instead of numbers, every tile is a cute character. Swipe the board, bring two identical characters together and they merge into the next one. Keep merging until you reach the crowned champion of the world!
@@ -47,7 +47,7 @@ Simple to learn, satisfying to master. Start merging!"""},
 "tr": {
 "subtitle": "Birleştirme Bulmaca Dünyaları",
 "promotional_text": "Kaydır, eşleştir ve sevimli karakterleri birleştirerek taçlı şampiyonlara dönüştür. Yıldız topla, yeni dünyaları aç, albümünü doldur!",
-"keywords": "birleştir,bulmaca,kaydır,eşleştir,karo,sevimli,karakter,zeka,rahatlatıcı,çevrimdışı,albüm",
+"keywords": "birleştir,taç,kaydır,eşleştir,karo,sevimli,karakter,zeka,rahatlatıcı,çevrimdışı,albüm",
 "description": """Kaydır. Birleştir. Büyümelerini izle!
 
 Doublo, sayılar yerine sevimli karakterlerle oynanan keyifli bir birleştirme bulmacası. Tahtayı kaydır, iki aynı karakteri buluştur, bir sonrakine dönüşsünler. Dünyanın taçlı şampiyonuna ulaşana kadar birleştirmeye devam et!
@@ -78,7 +78,7 @@ DOST CANLISI TASARIM
 "de-DE": {
 "subtitle": "Merge-Puzzle-Welten",
 "promotional_text": "Wische, kombiniere und verschmelze süße Figuren, bis sie zu gekrönten Champions werden. Sammle Sterne, entdecke neue Welten und fülle dein Album!",
-"keywords": "merge,puzzle,wischen,kombinieren,kacheln,süß,figuren,denkspiel,entspannend,offline,album",
+"keywords": "verbinden,krone,wischen,kombinieren,kacheln,süß,figuren,denkspiel,entspannend,offline,album",
 "description": """Wischen. Verschmelzen. Wachsen sehen!
 
 Doublo ist ein gemütliches Merge-Puzzle mit einem Twist: Statt Zahlen ist jede Kachel eine süße Figur. Wische über das Brett, bring zwei gleiche Figuren zusammen und sie verschmelzen zur nächsten. Mach weiter, bis du den gekrönten Champion der Welt erreichst!
@@ -140,7 +140,7 @@ Fácil de aprender, genial de dominar. ¡A fusionar!"""},
 "fr-FR": {
 "subtitle": "Mondes de puzzle à fusionner",
 "promotional_text": "Glisse, associe et fusionne d'adorables personnages pour en faire des champions couronnés. Gagne des étoiles, débloque des mondes et remplis ton album !",
-"keywords": "fusion,puzzle,glisser,associer,tuiles,mignon,personnages,réflexion,relaxant,hors ligne",
+"keywords": "fusion,couronne,glisser,associer,tuiles,mignon,personnages,réflexion,relaxant,hors ligne",
 "description": """Glisse. Fusionne. Regarde-les grandir !
 
 Doublo est un puzzle de fusion tout doux avec une particularité : au lieu de chiffres, chaque tuile est un adorable personnage. Fais glisser le plateau, réunis deux personnages identiques et ils fusionnent en un nouveau. Continue jusqu'à atteindre le champion couronné du monde !
@@ -171,7 +171,7 @@ Simple à apprendre, réjouissant à maîtriser. À toi de fusionner !"""},
 "it": {
 "subtitle": "Mondi puzzle da unire",
 "promotional_text": "Scorri, abbina e unisci personaggi adorabili fino a trasformarli in campioni incoronati. Raccogli stelle, sblocca nuovi mondi e completa l'album!",
-"keywords": "unisci,puzzle,scorri,abbina,tessere,carino,personaggi,logica,rilassante,offline,album",
+"keywords": "unisci,corona,scorri,abbina,tessere,carino,personaggi,logica,rilassante,offline,album",
 "description": """Scorri. Unisci. Guardali crescere!
 
 Doublo è un puzzle di fusione rilassante con una novità: al posto dei numeri, ogni tessera è un personaggio adorabile. Scorri il tabellone, avvicina due personaggi uguali e si uniranno nel successivo. Continua finché non raggiungi il campione incoronato del mondo!
@@ -216,7 +216,7 @@ COMO JOGAR
 MUNDOS PARA EXPLORAR
 Cada mundo tem seus próprios personagens, tabuleiro, efeitos e um fundo cheio de vida. Ganhe estrelas para desbloquear o próximo mundo e descubra o que vira o quê.
 
-TODO DIA ALGO NOVO
+ALGO NOVO A CADA DIA
 • Três tarefas diárias com prêmios e um bônus por completar todas.
 • Um presente diário que cresce a cada dia que você volta.
 
@@ -357,6 +357,13 @@ Doublo 是一款溫馨的合成益智遊戲:每個方塊都不是數字,而是�
 }
 
 
+URLS = {
+    "support_url": "https://burakaydins.github.io/doublo-site/support.html",
+    "privacy_url": "https://burakaydins.github.io/doublo-site/privacy.html",
+    "marketing_url": "https://burakaydins.github.io/doublo-site/",
+}
+
+
 def main():
     root = Path(__file__).resolve().parent / "metadata"
     problems = []
@@ -371,6 +378,9 @@ def main():
             if key == "keywords" and ", " in text:
                 problems.append(f"{lang}/keywords: virgülden sonra boşluk olmamalı")
             (folder / f"{key}.txt").write_text(text + "\n", encoding="utf-8")
+        # App Store Connect adresleri (bütün dillerde aynı, `urls.md`); fastlane deliver biçiminde her dile yazılır.
+        for key, url in URLS.items():
+            (folder / f"{key}.txt").write_text(url + "\n", encoding="utf-8")
     missing = {"en-US", "tr", "de-DE", "es-ES", "fr-FR", "it", "pt-BR", "ja", "ko", "zh-Hans", "zh-Hant"} - set(M)
     problems += [f"{lang} eksik" for lang in sorted(missing)]
     for line in problems:

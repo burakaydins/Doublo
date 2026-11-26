@@ -224,7 +224,10 @@ private struct DailyRow: View {
         HStack(spacing: 14) {
             ForEach(Array(Self.icons.enumerated()), id: \.offset) { index, icon in
                 Image(systemName: icon)
-                    .font(.system(size: 28, weight: .bold))
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 28, height: 28)
+                    .fontWeight(.bold)
                     .foregroundStyle(.white)
                     .frame(width: 64, height: 64)
                     .background(Color(hex: colors.isEmpty ? "#1D5FC9" : colors[index % colors.count]), in: Circle())

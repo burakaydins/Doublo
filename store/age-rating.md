@@ -34,3 +34,5 @@ Cevaplar oyundaki 220 karaktere ve ayarlara bakılarak verildi (M10).
 - **Made for Kids:** No (Kids kategorisinde değil, belge 10).
 - **Age Rating Override:** boş bırak.
 - Beklenen sonuç: **4+**.
+- 2026 anketi: Apple dereceleri artık 4+, 9+, 13+, 16+, 18+. Yukarıdaki Özellikler bölümü yeni soruları (reklam, ebeveyn denetimi, yaş doğrulama, loot box) kapsıyor; hepsi 4+ ile uyumlu. Uyum denetimi (26 Kasım 2026) bu cevapları kontrol etti.
+- Yaş aralığı sinyali: uygulama iOS 26+'da Apple'ın Declared Age Range sinyalini ister (Kaliforniya AB 1043). Bu bir yaş *doğrulaması* değil, sistemin verdiği aralıktır; "Age Assurance" cevabı **No** kalır. Çocuk ve gençlere izleme izni sorulmaz, reklamlar yaşa uygun ve kişiselleştirilmemiş gider.

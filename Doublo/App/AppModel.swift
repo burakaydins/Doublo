@@ -41,6 +41,7 @@ final class AppModel {
     /// Reklam ve satın alma (belge 8). Ekranlar bunları gözlemler (fiyat, reklamsız durum).
     let ads: AdService
     let purchases: PurchaseService
+    @ObservationIgnored let ageSignal: AgeSignalService
     /// iCloud ile cihazlar arası ilerleme (belge Bölüm 15).
     let cloud: CloudSyncService
     /// Bu oturumda en az bir birleşme yapıldı mı (ilk birleşme başarımı için).
@@ -67,6 +68,7 @@ final class AppModel {
         gameCenter.authenticate()
         ads = GoogleAdService(units: config.ads.units)
         purchases = StoreKitPurchaseService(productID: config.store.removeAdsProductID)
+        ageSignal = AgeSignalService(gates: config.ads.ageGates)
         cloud.onRestore = { [weak self] in
             self?.announcements.append(.cloudRestored)
             self?.reportAchievements()
@@ -85,6 +87,8 @@ final class AppModel {
         if ScreenshotMode.scene != nil { return }
         #endif
         await purchases.start()
+        // Yaş sinyali reklam SDK'sı başlamadan önce: ilk reklam isteği de yaşa uygun gider.
+        ads.apply(ageGroup: await ageSignal.resolve())
         await ads.start()
     }
 

@@ -20,6 +20,8 @@ protocol AdService: AnyObject {
     func showRewarded() async -> RewardedOutcome
     /// Gösterildiyse `true` (kapatılınca döner).
     func showInterstitial() async -> Bool
+    /// Oyuncunun yaş grubu (başlatmadan önce): çocuk/gençte reklamlar yaşa uygun, izleme izni sorulmaz.
+    func apply(ageGroup: AgeGroup)
     /// Apple izleme izni (ATT) penceresi.
     func requestTracking() async
     /// AB/İngiltere'de ayarlarda "Gizlilik seçenekleri" düğmesi gerekli mi?
@@ -32,6 +34,7 @@ final class NoAdService: AdService {
     func start() async {}
     func showRewarded() async -> RewardedOutcome { .unavailable }
     func showInterstitial() async -> Bool { false }
+    func apply(ageGroup: AgeGroup) {}
     func requestTracking() async {}
     var privacyOptionsRequired: Bool { false }
     func showPrivacyOptions() async {}
@@ -45,6 +48,7 @@ final class GoogleAdService: NSObject, AdService {
     @ObservationIgnored private var rewarded: RewardedAd?
     @ObservationIgnored private var interstitial: InterstitialAd?
     @ObservationIgnored private var started = false
+    @ObservationIgnored private var ageGroup: AgeGroup = .unknown
     @ObservationIgnored private var dismissal: CheckedContinuation<Void, Never>?
     private(set) var privacyOptionsRequired = false
 
@@ -91,8 +95,20 @@ final class GoogleAdService: NSObject, AdService {
         return true
     }
 
+    func apply(ageGroup: AgeGroup) {
+        self.ageGroup = ageGroup
+        let configuration = MobileAds.shared.requestConfiguration
+        switch ageGroup {
+        case .child: configuration.ageRestrictedTreatment = .child
+        case .teen: configuration.ageRestrictedTreatment = .teen
+        case .adult, .unknown: configuration.ageRestrictedTreatment = .unspecified
+        }
+        // Reşit olmayanlara kişiselleştirilmiş reklam gösterilmez.
+        configuration.publisherPrivacyPersonalizationState = ageGroup.isMinor ? .disabled : .default
+    }
+
     func requestTracking() async {
-        guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else { return }
+        guard !ageGroup.isMinor, ATTrackingManager.trackingAuthorizationStatus == .notDetermined else { return }
         _ = await ATTrackingManager.requestTrackingAuthorization()
     }
 

@@ -302,7 +302,10 @@ private struct WorldStop: View {
                     }
                     if !isUnlocked {
                         Image(systemName: "lock.fill")
-                            .font(.system(size: size * 0.26, weight: .bold))
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: size * 0.26, height: size * 0.26)
+                            .fontWeight(.bold)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -310,7 +313,10 @@ private struct WorldStop: View {
                 .overlay(alignment: .topLeading) {
                     if isCrowned {
                         Image(systemName: "crown.fill")
-                            .font(.system(size: size * 0.22, weight: .bold))
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: size * 0.22, height: size * 0.22)
+                            .fontWeight(.bold)
                             .foregroundStyle(.yellow)
                             .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
                             .offset(x: -4, y: -6)

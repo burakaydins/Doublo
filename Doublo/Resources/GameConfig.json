@@ -73,6 +73,10 @@
     "emptyCellsAtMost": 2
   },
   "ads": {
+    "ageGates": {
+      "child": 13,
+      "adult": 18
+    },
     "interstitialMinIntervalSec": 180,
     "interstitialFreeGamesAfterInstall": 3,
     "secondChancePerGame": 1,
