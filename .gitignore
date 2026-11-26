@@ -9,3 +9,6 @@ art/out/
 art/index.html
 build-sim/
 store/screenshots/
+
+# graphify bilgi grafiği (yeniden üretilebilir)
+graphify-out/
