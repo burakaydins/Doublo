@@ -1,0 +1,36 @@
+# Yaş derecesi anketi (Age Rating)
+
+App Store Connect → Uygulama → App Information → **Age Rating → Edit**. Hedef: **4+** (belge Bölüm 10).
+Cevaplar oyundaki 220 karaktere ve ayarlara bakılarak verildi (M10).
+
+## Özellikler (Features / Capabilities)
+| Soru | Cevap | Neden |
+|---|---|---|
+| Unrestricted Web Access | **No** | Uygulamada web tarayıcısı yok. |
+| User-Generated Content | **No** | Oyuncunun yazdığı ya da yüklediği içerik yok. |
+| Messaging and Chat | **No** | Sohbet yok (belge 10). Game Center'ın kendi arkadaşlık ekranı Apple'ındır. |
+| Advertising | **Yes** | AdMob: geçiş ve ödüllü reklam, içerik derecesi "G". |
+| Parental Controls | **No** | Ebeveyn kilidi sadece satın almayı korur; içerik kısıtlama özelliği değil. |
+| Age Assurance | **No** | Yaş doğrulaması yok. |
+
+## İçerik (Mature Themes / Content)
+| Soru | Cevap | Not |
+|---|---|---|
+| Profanity or Crude Humor | None | |
+| Horror/Fear Themes | **None** | Cadılar dünyasında sevimli kafatası, hayalet, vampir, zombi var; korkutucu değil. Bölüm 15'te karar bekliyor. |
+| Alcohol, Tobacco, or Drug Use or References | None | Yiyecek dünyalarında içki ya da sigara yok. |
+| Medical or Treatment Information | None | |
+| Mature or Suggestive Themes | None | |
+| Sexual Content or Nudity / Graphic Sexual Content | None | |
+| Cartoon or Fantasy Violence | None | Taş Devri'ndeki taş balta bir eşya; şiddet sahnesi yok. |
+| Realistic Violence / Prolonged Graphic Violence | None | |
+| Guns or Other Weapons | None | |
+| Simulated Gambling | None | Hazine dünyasında para ve kart karakter olarak var; kumar yok. |
+| Contests | None | Game Center sıralaması ödüllü yarışma değil. |
+| Loot Boxes | **No** | Giriş hediyesi ve görev ödülleri sabit, rastgele değil. |
+| Health or Wellness Topics | No | |
+
+## Diğer
+- **Made for Kids:** No (Kids kategorisinde değil, belge 10).
+- **Age Rating Override:** boş bırak.
+- Beklenen sonuç: **4+**.

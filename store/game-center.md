@@ -1,0 +1,92 @@
+# Game Center: App Store Connect'e girilecekler
+
+App Store Connect → Uygulama → **Services → Game Center** bölümüne girilir (belge 9.4).
+Kimlikler `Doublo/Resources/GameConfig.json` → `gameCenter` ile aynı olmalı; bir harf farkı skorun gitmemesine yol açar.
+Hepsi tanımlanınca `gameCenter.enabled` `true` yapılır. Yetki dosyası (`Doublo.entitlements`) hazır.
+
+Önce: **App Store Connect → Uygulama → Distribution → (sürüm) → Game Center** kutusunu işaretle, sonra aşağıdakileri ekle.
+
+## Sıralamalar (Leaderboards): 21 adet
+
+Hepsi aynı ayarla:
+- Tür: **Classic**
+- Score Format Type: **Integer**
+- Score Submission Type: **Best Score** (oyun her hamlede skor gönderir, Game Center en iyisini tutar)
+- Sort Order: **High to Low**
+- Score Range: boş bırak
+- Localization: English (U.S.) ve Turkish. Formatter Suffix: ` points` / ` puan` (yıldız tablosunda ` stars` / ` yıldız`)
+
+| # | Leaderboard ID | Reference Name | English | Türkçe |
+|---|---|---|---|---|
+| 1 | `com.burakaydin.doublo.lb.fruit` | World Fruit | Fruit | Meyve |
+| 2 | `com.burakaydin.doublo.lb.animal` | World Animal | Animals | Hayvanlar |
+| 3 | `com.burakaydin.doublo.lb.sea` | World Sea | Sea | Deniz |
+| 4 | `com.burakaydin.doublo.lb.space` | World Space | Space | Uzay |
+| 5 | `com.burakaydin.doublo.lb.evolution` | World Evolution | Evolution | Evrim |
+| 6 | `com.burakaydin.doublo.lb.stoneage` | World Stone Age | Stone Age | Taş Devri |
+| 7 | `com.burakaydin.doublo.lb.transport` | World Transport | Transport | Ulaşım |
+| 8 | `com.burakaydin.doublo.lb.sweets` | World Sweets | Sweets | Tatlılar |
+| 9 | `com.burakaydin.doublo.lb.fastfood` | World Fast Food | Fast Food | Fast Food |
+| 10 | `com.burakaydin.doublo.lb.plants` | World Plants | Plants | Bitkiler |
+| 11 | `com.burakaydin.doublo.lb.birds` | World Birds | Birds | Kuşlar |
+| 12 | `com.burakaydin.doublo.lb.weather` | World Weather | Weather | Hava |
+| 13 | `com.burakaydin.doublo.lb.sports` | World Sports | Sports | Spor |
+| 14 | `com.burakaydin.doublo.lb.treasure` | World Treasure | Treasure | Hazine |
+| 15 | `com.burakaydin.doublo.lb.buildings` | World Buildings | Buildings | Binalar |
+| 16 | `com.burakaydin.doublo.lb.music` | World Music | Music | Müzik |
+| 17 | `com.burakaydin.doublo.lb.faces` | World Faces | Faces | Suratlar |
+| 18 | `com.burakaydin.doublo.lb.winter` | World Winter | Winter | Kış |
+| 19 | `com.burakaydin.doublo.lb.witches` | World Witches | Witches | Cadılar |
+| 20 | `com.burakaydin.doublo.lb.tech` | World Technology | Technology | Teknoloji |
+| 21 | `com.burakaydin.doublo.lb.stars` | Total Stars | Total Stars | Toplam Yıldız |
+
+Toplam yıldız en fazla 60'tır (20 dünya × 3 yıldız). İstersen Score Range 0–60 girilebilir; yeni dünya eklenince güncellemek gerekir, o yüzden boş bırakmak daha kolay.
+
+İsteğe bağlı: sıralama grubu (Leaderboard Set) gerekmez.
+
+## Başarımlar (Achievements): 12 adet
+
+Hepsi: **Hidden: No**, **Achievable More Than Once: No**.
+Her başarım için **görsel zorunlu** (512 x 512 ya da 1024 x 1024 PNG). Görseller henüz yok (belge Bölüm 15).
+Puanlar öneridir; toplam 1000'i geçemez. Burada toplam 850, sonraki başarımlar için 150 kalır.
+
+| # | Achievement ID | Reference Name | Eşik | Puan |
+|---|---|---|---|---|
+| 1 | `com.burakaydin.doublo.ach.firstMerge` | First Merge | 1 birleşme | 5 |
+| 2 | `com.burakaydin.doublo.ach.firstStar` | First Star | 1 yıldız | 10 |
+| 3 | `com.burakaydin.doublo.ach.worlds5` | Worlds 5 | 5 dünya açık | 40 |
+| 4 | `com.burakaydin.doublo.ach.worlds10` | Worlds 10 | 10 dünya açık | 80 |
+| 5 | `com.burakaydin.doublo.ach.worlds20` | Worlds 20 | 20 dünya açık | 150 |
+| 6 | `com.burakaydin.doublo.ach.firstCrown` | First Crown | 1 taçlı karakter (seviye 11) | 40 |
+| 7 | `com.burakaydin.doublo.ach.stars30` | Stars 30 | 30 yıldız | 80 |
+| 8 | `com.burakaydin.doublo.ach.stars60` | Stars 60 | 60 yıldız | 150 |
+| 9 | `com.burakaydin.doublo.ach.collection50` | Collection 50 | Albümde 50 karakter | 40 |
+| 10 | `com.burakaydin.doublo.ach.collection110` | Collection 110 | Albümde 110 karakter | 80 |
+| 11 | `com.burakaydin.doublo.ach.collection220` | Collection 220 | Albümde 220 karakter | 150 |
+| 12 | `com.burakaydin.doublo.ach.login7` | Login Streak 7 | 7 gün art arda giriş | 25 |
+
+### Başarım metinleri
+
+App Store Connect her dil için üç alan ister: Title, Pre-earned Description (kazanılmadan önce), Earned Description (kazanınca).
+
+| # | English: Title / Pre-earned / Earned | Türkçe: Başlık / Kazanmadan önce / Kazanınca |
+|---|---|---|
+| 1 | First Merge / Merge two characters. / You made your first merge! | İlk Birleşme / İki karakteri birleştir. / İlk birleşmeni yaptın! |
+| 2 | First Star / Earn a star in any world. / You earned your first star! | İlk Yıldız / Herhangi bir dünyada yıldız kazan. / İlk yıldızını kazandın! |
+| 3 | Explorer / Unlock 5 worlds. / You unlocked 5 worlds! | Kâşif / 5 dünya aç. / 5 dünya açtın! |
+| 4 | Traveler / Unlock 10 worlds. / You unlocked 10 worlds! | Gezgin / 10 dünya aç. / 10 dünya açtın! |
+| 5 | World Master / Unlock all 20 worlds. / You unlocked all 20 worlds! | Dünya Ustası / 20 dünyanın hepsini aç. / 20 dünyanın hepsini açtın! |
+| 6 | First Crown / Create a crowned character. / You created your first crowned character! | İlk Taç / Taçlı bir karakter oluştur. / İlk taçlı karakterini oluşturdun! |
+| 7 | Star Collector / Earn 30 stars. / You earned 30 stars! | Yıldız Toplayıcı / 30 yıldız kazan. / 30 yıldız kazandın! |
+| 8 | Star Champion / Earn 60 stars. / You earned 60 stars! | Yıldız Şampiyonu / 60 yıldız kazan. / 60 yıldız kazandın! |
+| 9 | Collector / Discover 50 characters. / You discovered 50 characters! | Koleksiyoncu / 50 karakter keşfet. / 50 karakter keşfettin! |
+| 10 | Half the Album / Discover 110 characters. / You filled half the album! | Albümün Yarısı / 110 karakter keşfet. / Albümün yarısını doldurdun! |
+| 11 | Full Album / Discover all 220 characters. / You discovered every character! | Tam Albüm / 220 karakterin hepsini keşfet. / Bütün karakterleri keşfettin! |
+| 12 | Loyal Friend / Play 7 days in a row. / You played 7 days in a row! | Sadık Dost / 7 gün art arda oyna. / 7 gün art arda oynadın! |
+
+"20 dünya" ve "220 karakter" sayıları başarım metninde durabilir (mağaza açıklamasında dünya sayısı yazılmıyor, belge M9 notu). Yeni dünya eklenince bu başarımlar değişmez (belge 9.4).
+
+## Açıldıktan sonra deneme
+1. `GameConfig.json` → `gameCenter.enabled: true`.
+2. Telefonda Ayarlar → Game Center → **Sandbox** hesabıyla giriş (geliştirme sürümü sandbox ortamını kullanır).
+3. Bir hamle yap: Game Center panelinde Meyve sıralamasında skor ve "İlk Birleşme" başarımı görünmeli.

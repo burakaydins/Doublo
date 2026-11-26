@@ -607,6 +607,12 @@ art/
 - Ekran görüntüleri: geliştirme sürümünde `-screenshot <sahne>` ile açılan örnek sahneler (`Doublo/App/ScreenshotMode.swift`, kayıt diske yazılmaz). `scripts/screenshots.sh` 11 dilde 6'şar görsel çeker ve başlıklı mağaza görseline çevirir (6,9", 1320 x 2868). Görseller Git'e girmez; betikle yeniden üretilir.
 - Gizlilik politikası ve destek sayfası (Türkçe + İngilizce) yayında: https://burakaydins.github.io/doublo-site/ (kaynak `store/site/`). Sayfa değişirse `build.py` çıktısı `doublo-site` deposuna push edilir.
 
+**M10 notları (kullanıcı onayıyla):**
+- Sürüm 1.0 (derleme 1). `ITSAppUsesNonExemptEncryption = NO` (sadece Apple'ın HTTPS'i; ihracat belgesi gerekmez).
+- Yayın sürümü denetlendi: ekran görüntüsü kipi ve FPS göstergesi `#if DEBUG` içinde, yayında gerçek reklam birimleri, StoreKit test dosyası sadece Xcode'dan çalıştırınca.
+- Game Center yetkisi eklendi (`Doublo.entitlements`). App Store Connect'e girilecek 21 sıralama ve 12 başarım: `store/game-center.md`. `gameCenter.enabled` orada tanımlanınca açılır.
+- Yaş anketi cevapları `store/age-rating.md` (4+), incelemeci notu ve satın alma ürünü bilgileri `store/review-notes.md`.
+
 ---
 
 ## 15. Açık konular
@@ -632,6 +638,8 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **M10 · Game Center ilk sürümde:** Evet (kullanıcı kararı). App Store Connect'te 21 sıralama (20 dünya + toplam yıldız) ve başarımlar tanımlanıp `gameCenter.enabled` açılacak.
 - [x] **M10 · Apple ile Giriş / Google ile Giriş:** İlk sürümde var (kullanıcı kararı). Amaç: cihazlar arası ilerleme (yıldızlar, dünyalar, albüm, envanter). Altyapı: Firebase (Auth + Firestore) ve Google Sign-In SDK; Bölüm 17'deki bağımlılık kuralına kullanıcı onayıyla istisna. Giriş isteğe bağlıdır, oyun girişsiz oynanır. Gerekenler: uygulama içi hesap silme (Apple 5.1.1(v)), gizlilik etiketleri ve gizlilik politikasının güncellenmesi.
 - [ ] **M10 · Firebase projesi:** Kullanıcı Firebase konsolunda proje açacak, Apple ve Google girişini ve Firestore'u etkinleştirip `GoogleService-Info.plist` dosyasını verecek.
+- [ ] **M10 · Başarım görselleri:** Game Center her başarım için 512 x 512 ya da 1024 x 1024 görsel ister (12 adet). Kim, hangi stilde hazırlayacak? (Öneri: başarımın konusuna uygun karakterle `art/` stilinde.)
+- [ ] **M10 · Yaş anketi, korku teması:** Cadılar dünyasındaki sevimli kafatası, hayalet, vampir ve zombi için "Horror/Fear Themes" cevabı "None" önerildi (4+ kalır). "Infrequent" seçilirse derece yükselebilir. Kullanıcı onayı bekleniyor.
 - [ ] **M10 · Yayın bölgeleri:** Çin anakarası hariç bütün bölgeler (belge Bölüm 11). Fiyat: ücretsiz.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.
 - [x] **M7 · Ebeveyn kilidi kapsamı:** Sadece satın almadan önce. "Satın alımları geri yükle" kilitsiz.
