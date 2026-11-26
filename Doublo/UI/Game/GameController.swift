@@ -129,6 +129,7 @@ final class GameController {
         guard state.canUndo, !isShowingWinPrompt, store.inventory.undos > 0 else { return }
         queue.reset()
         guard store.spendUndo(), state.undo() else { return }
+        app.reportAchievements()
         isGameOver = false
         persist()
         onEvent?(.reset(state.board))
@@ -177,6 +178,7 @@ final class GameController {
     /// İkinci şans (belge 3.5): oyun bitince en düşük seviyeli karakterleri siler, oyun sürer. Oyun başına bir kez.
     func useSecondChance() {
         guard canUseSecondChance, store.spendSecondChance(), state.useSecondChance(rules: rules) != nil else { return }
+        app.reportAchievements()
         isGameOver = false
         persist()
         onEvent?(.reset(state.board))
@@ -206,7 +208,7 @@ final class GameController {
         if state.score > bestScore { bestScore = state.score }
         if result.reachedMaxLevel { winPending = true }
         app.announce(store.record(result, state: state, world: world.id), world: world.id)
-        app.reportProgress(world: world.id, score: state.score, merged: !result.outcome.merges.isEmpty)
+        app.reportProgress(world: world.id, score: state.score)
         haptics.swipe()
         persist()
         onEvent?(.moved(result))

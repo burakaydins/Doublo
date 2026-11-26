@@ -39,7 +39,6 @@ final class AppModel {
     let ads: AdService
     let purchases: PurchaseService
     /// Bu oturumda en az bir birleşme yapıldı mı (ilk birleşme başarımı için).
-    @ObservationIgnored private var hasMerged = false
 
     /// Sırayla gösterilecek duyurular.
     private(set) var announcements: [Announcement] = []
@@ -98,15 +97,19 @@ final class AppModel {
     }
 
     /// Hamleden sonra: skor tablosu ve başarımlar (belge 9.4). Eşikler yapılandırmada.
-    func reportProgress(world: String, score: Int, merged: Bool) {
-        hasMerged = hasMerged || merged
+    func reportProgress(world: String, score: Int) {
         gameCenter.submit(score: score, world: world)
         gameCenter.submit(totalStars: store.totalStars)
-        let crowns = store.progress.worlds.values.filter { $0.stars >= store.starsPerWorld }.count
+        reportAchievements()
+    }
+
+    /// Bütün sayaçları eşiklerle karşılaştırır; hamle dışında da (giriş ödülü, güçlendirici) çağrılır.
+    func reportAchievements() {
         let unlocked = worlds.filter { store.isUnlocked($0.id) }.count
         let values: [GameCenterAchievement.Kind: Int] = [
-            .merges: hasMerged ? 1 : 0, .stars: store.totalStars, .worldsUnlocked: unlocked, .crowns: crowns,
-            .collection: store.collection.count, .loginStreak: store.loginStreak.lastIndex + 1
+            .merges: store.stats.merges, .stars: store.totalStars, .worldsUnlocked: unlocked, .crowns: store.stats.crowns,
+            .collection: store.collection.count, .loginStreak: store.loginStreakDays,
+            .dailyTasks: store.stats.dailyTasksCompleted, .powerUps: store.stats.powerUpsUsed
         ]
         let earned = config.gameCenter.achievements.filter { (values[$0.kind] ?? 0) >= $0.threshold }.map(\.id)
         gameCenter.report(achievementIDs: Set(earned))

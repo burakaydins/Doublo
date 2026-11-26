@@ -237,8 +237,29 @@ public struct LoginStreak: Hashable, Codable, Sendable {
     public private(set) var lastIndex: Int = -1
     /// Ödülün reklamla ikiye katlandığı gün (günde bir kez).
     public private(set) var doubledDay: Int?
+    /// Art arda giriş günü sayısı; ödül döngüsü gibi başa dönmez (başarım, belge 9.4).
+    public private(set) var streak: Int = 0
 
     public init() {}
+
+    private enum CodingKeys: String, CodingKey {
+        case lastClaimDay, lastIndex, doubledDay, streak
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        lastClaimDay = try container.decodeIfPresent(Int.self, forKey: .lastClaimDay)
+        lastIndex = try container.decodeIfPresent(Int.self, forKey: .lastIndex) ?? -1
+        doubledDay = try container.decodeIfPresent(Int.self, forKey: .doubledDay)
+        // Eski kayıtta seri yok: döngüdeki sıradan tahmin edilir.
+        streak = try container.decodeIfPresent(Int.self, forKey: .streak) ?? max(lastIndex + 1, 0)
+    }
+
+    /// Bugün giriş yapılırsa (ya da yapıldıysa) seri kaç gün olur. Bir gün atlanınca seri biter.
+    public func currentStreak(today: Int) -> Int {
+        guard let last = lastClaimDay, today <= last + 1 else { return 0 }
+        return streak
+    }
 
     public func canClaim(today: Int) -> Bool {
         lastClaimDay.map { today > $0 } ?? true
@@ -253,6 +274,7 @@ public struct LoginStreak: Hashable, Codable, Sendable {
     public mutating func claim(today: Int, rules: EngagementRules) -> Reward? {
         guard canClaim(today: today) else { return nil }
         let index = nextDayIndex(today: today, cycle: rules.loginRewards.count)
+        streak = lastClaimDay.map { today == $0 + 1 } == true ? streak + 1 : 1
         lastClaimDay = today
         lastIndex = index
         return rules.loginRewards[index]

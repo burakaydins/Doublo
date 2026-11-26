@@ -17,6 +17,7 @@ final class ProgressStore {
     private(set) var dailyTasks: DailyTaskBoard
     private(set) var loginStreak: LoginStreak
     private(set) var collection: CharacterCollection
+    private(set) var stats: PlayerStats
     private(set) var adPacing: AdPacing
 
     init(persistence: PersistenceService, worlds: [WorldDefinition], rules: Rules, engagement: EngagementRules) {
@@ -30,6 +31,7 @@ final class ProgressStore {
         loginStreak = saved.loginStreak ?? LoginStreak()
         collection = saved.collection ?? CharacterCollection.seeded(from: saved.currentGames)
         adPacing = saved.adPacing ?? AdPacing()
+        stats = saved.stats ?? PlayerStats()
         // Geçici değer; aşağıda ilerleme belli olunca bugünün görevleriyle değiştirilir.
         dailyTasks = saved.dailyTasks ?? DailyTaskBoard(day: -1, tasks: [])
         if let progress = saved.progress {
@@ -76,6 +78,7 @@ final class ProgressStore {
         let task = dailyTasks.record(world: world, createdLevels: created, score: state.score,
                                      scoreGained: result.outcome.scoreGained, rules: engagement)
         inventory.add(task.reward)
+        stats.record(createdLevels: created, maxLevel: rules.maxLevel, completedTasks: task.completed.count)
         var seen = created
         if let spawn = result.spawned { seen.append(spawn.tile.level) }
         let fresh = collection.discover(world: world, levels: seen)
@@ -93,13 +96,13 @@ final class ProgressStore {
 
     func spendUndo() -> Bool {
         let spent = inventory.spendUndo()
-        if spent { write() }
+        if spent { stats.recordPowerUp(); write() }
         return spent
     }
 
     func spendSecondChance() -> Bool {
         let spent = inventory.spendSecondChance()
-        if spent { write() }
+        if spent { stats.recordPowerUp(); write() }
         return spent
     }
 
@@ -128,6 +131,8 @@ final class ProgressStore {
 
     // MARK: - Günlük giriş hediyesi
 
+    /// Art arda giriş günü (başarım); bir gün atlandıysa 0.
+    var loginStreakDays: Int { loginStreak.currentStreak(today: Self.dayNumber()) }
     var canClaimLoginGift: Bool { loginStreak.canClaim(today: Self.dayNumber()) }
     var loginDayIndex: Int { loginStreak.nextDayIndex(today: Self.dayNumber(), cycle: engagement.loginRewards.count) }
 
@@ -175,6 +180,6 @@ final class ProgressStore {
     private func write() {
         persistence.save(SaveData(currentGames: games, progress: progress, legacyBestScores: nil, inventory: inventory,
                                   dailyTasks: dailyTasks, loginStreak: loginStreak, collection: collection,
-                                  adPacing: adPacing))
+                                  adPacing: adPacing, stats: stats))
     }
 }

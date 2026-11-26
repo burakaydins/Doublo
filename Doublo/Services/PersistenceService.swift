@@ -15,6 +15,8 @@ struct SaveData: Codable, Sendable {
     var collection: CharacterCollection?
     /// M7: biten oyun sayısı ve son geçiş reklamı; eski kayıtlarda yok.
     var adPacing: AdPacing?
+    /// M10: başarım sayaçları; eski kayıtlarda yok, sıfırdan başlar.
+    var stats: PlayerStats?
 
     private enum CodingKeys: String, CodingKey {
         case currentGames
@@ -25,6 +27,7 @@ struct SaveData: Codable, Sendable {
         case loginStreak
         case collection
         case adPacing
+        case stats
     }
 }
 

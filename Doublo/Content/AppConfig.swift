@@ -283,7 +283,7 @@ struct AppConfig: Sendable {
 /// Game Center başarımı: hangi değer, hangi eşiğe ulaşınca (belge 9.4).
 struct GameCenterAchievement: Decodable, Sendable {
     enum Kind: String, Decodable, Sendable {
-        case merges, stars, worldsUnlocked, crowns, collection, loginStreak
+        case merges, stars, worldsUnlocked, crowns, collection, loginStreak, dailyTasks, powerUps
     }
 
     let id: String

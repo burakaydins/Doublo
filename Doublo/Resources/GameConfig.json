@@ -371,6 +371,41 @@
         "id": "com.burakaydin.doublo.ach.login7",
         "kind": "loginStreak",
         "threshold": 7
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.merges100",
+        "kind": "merges",
+        "threshold": 100
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.merges1000",
+        "kind": "merges",
+        "threshold": 1000
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.crowns5",
+        "kind": "crowns",
+        "threshold": 5
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.crowns20",
+        "kind": "crowns",
+        "threshold": 20
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.login30",
+        "kind": "loginStreak",
+        "threshold": 30
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.dailyTasks10",
+        "kind": "dailyTasks",
+        "threshold": 10
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.powerUps10",
+        "kind": "powerUps",
+        "threshold": 10
       }
     ]
   },

@@ -59,6 +59,7 @@ struct LoginGiftView: View {
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
                         claimed = app.store.claimLoginGift()
                     }
+                    app.reportAchievements()
                     app.haptics.starEarned()
                 } label: {
                     Text("gift.claim").frame(maxWidth: .infinity)
