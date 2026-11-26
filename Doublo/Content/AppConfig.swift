@@ -64,6 +64,11 @@ struct AppConfig: Sendable {
     /// Ortam animasyonu (belge 6.1). Aralıklar [en az, en çok].
     /// Ana ekranın "ikiye katlanma" ortamı: iki daire birleşip iki kat alanlı bir daireye dönüşür.
     struct HomeAmbient: Decodable, Sendable {
+        /// Haritanın tek zemin rengi ve düğme/yol vurgusu (uygulama ikonuyla uyumlu).
+        let background: String
+        let accent: String
+        /// "Doublo" yazısının harf renkleri (sırayla; açık zeminde en az 3:1 kontrastlı).
+        let titleColors: [String]
         let spawnIntervalSec: [Double]
         let mergeSec: Double
         let riseSec: Double
@@ -75,8 +80,6 @@ struct AppConfig: Sendable {
     }
 
     struct Ambient: Decodable, Sendable {
-        /// Haritada ortadaki dünya değişince arka planın geçiş süresi.
-        let mapFadeSec: Double
         let spawnIntervalSec: [Double]
         let fallDurationSec: [Double]
         let alpha: [Double]

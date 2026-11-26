@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var afterGate: GateAction?
     @State private var isBusy = false
     @State private var message: LocalizedStringKey?
+    @State private var isShowingTutorial = false
 
     private enum GateAction { case buy, disableGate }
 
@@ -156,6 +157,11 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Button {
+                        isShowingTutorial = true
+                    } label: {
+                        Label("settings.howToPlay", systemImage: "play.circle.fill")
+                    }
                     Link(destination: app.config.store.supportURL) {
                         Label("settings.support", systemImage: "questionmark.circle.fill")
                     }
@@ -183,6 +189,9 @@ struct SettingsView: View {
             .sheet(isPresented: $isShowingGate) {
                 ParentalGateView(config: app.config.parentalGate) { runAfterGate() }
                     .presentationDetents([.medium])
+            }
+            .fullScreenCover(isPresented: $isShowingTutorial) {
+                OnboardingView(app: app) { isShowingTutorial = false }
             }
             .alert(Text(message ?? ""), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
                 Button("common.close", role: .cancel) {}

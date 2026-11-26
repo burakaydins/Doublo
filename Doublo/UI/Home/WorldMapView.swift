@@ -2,9 +2,8 @@ import SwiftUI
 
 /// Ana ekran: dünyalar kıvrımlı bir yol üzerinde, aşağıdan yukarı sırayla.
 /// Açık dünyaya dokununca oyun açılır; kilitliye dokununca nasıl açılacağı söylenir.
-/// Arka plan: zemin rengi ekranın ortasındaki dünyanınki (kaydırdıkça dünyadan dünyaya geçer); üstünde haritanın
-/// kendi "ikiye katlanma" animasyonu çalışır, dünyaların ortamlarından ayrı (`HomeAmbientView`).
-/// "Hareketi Azalt"ta sadece renk kalır.
+/// Arka plan: uygulama ikonunun gök mavisi, tek renk; üstünde haritanın kendi "ikiye katlanma" animasyonu
+/// (`HomeAmbientView`), dünyaların ortamlarından ayrı. "Hareketi Azalt"ta sadece zemin kalır.
 struct WorldMapView: View {
     let app: AppModel
     @Binding var path: [String]
@@ -12,14 +11,14 @@ struct WorldMapView: View {
     @State private var sheet: Sheet?
     /// Hediye bu oturumda kendiliğinden bir kez gösterilir.
     @State private var giftOffered = false
+    /// İlk açılışta tanıtım; bitince (hediye varsa) hediye sayfası açılır.
+    @State private var isShowingOnboarding = false
 
     private enum Sheet: String, Identifiable {
         case tasks, gift, album
         var id: String { rawValue }
     }
     @State private var lockedHint: String?
-    /// Kaydırmada ekranın ortasındaki dünya (arka plan ve renkler buna göre).
-    @State private var focusedID: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Durakların dikey aralığı ve yolun sağa sola salınımı (genişliğe oranla).
@@ -30,16 +29,15 @@ struct WorldMapView: View {
     private static let labelHeight: CGFloat = 44
 
     private var store: ProgressStore { app.store }
-    private var focusedWorld: WorldDefinition? {
-        focusedID.flatMap(app.world(id:)) ?? lastUnlockedID.flatMap(app.world(id:)) ?? app.worlds.first
-    }
-    private var palette: WorldDefinition.Palette? { focusedWorld?.board.palette }
+    /// Haritanın kendi renkleri (uygulama ikonunun gök mavisi): dünyalardan bağımsız, tek zemin.
+    private var homeBackground: Color { Color(hex: app.config.homeAmbient.background) }
+    private var homeAccent: Color { Color(hex: app.config.homeAmbient.accent) }
     /// Koyu zeminli dünyalarda (Uzay, Cadılar) yazılar açık renge döner (belge M4 notu).
-    private var scheme: ColorScheme { Color.isDark(hex: palette?.bg ?? "#FFFFFF") ? .dark : .light }
+    private var scheme: ColorScheme { Color.isDark(hex: app.config.homeAmbient.background) ? .dark : .light }
 
     var body: some View {
         ZStack(alignment: .top) {
-            Color(hex: palette?.bg ?? "#FFFFFF")
+            homeBackground
                 .ignoresSafeArea()
             if !reduceMotion {
                 HomeAmbientView(config: app.config.homeAmbient)
@@ -57,7 +55,6 @@ struct WorldMapView: View {
                             .padding(.top, 20)
                             .padding(.bottom, 24)
                     }
-                    .scrollPosition(id: $focusedID, anchor: .center)
                     .defaultScrollAnchor(.bottom)
                     .onAppear {
                         if let current = lastUnlockedID { proxy.scrollTo(current, anchor: .center) }
@@ -90,7 +87,6 @@ struct WorldMapView: View {
                     .id(announcement.id)
             }
         }
-        .animation(.easeInOut(duration: app.config.ambient.mapFadeSec), value: focusedWorld?.id)
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: lockedHint)
         .animation(.spring(response: 0.4, dampingFraction: 0.75), value: app.announcements.first)
         .toolbar(.hidden, for: .navigationBar)
@@ -115,9 +111,16 @@ struct WorldMapView: View {
                 return
             }
             #endif
-            if !giftOffered && store.canClaimLoginGift {
-                giftOffered = true
-                sheet = .gift
+            if !app.settings.onboardingSeen {
+                isShowingOnboarding = true
+                return
+            }
+            offerGift()
+        }
+        .fullScreenCover(isPresented: $isShowingOnboarding, onDismiss: offerGift) {
+            OnboardingView(app: app) {
+                app.settings.onboardingSeen = true
+                isShowingOnboarding = false
             }
         }
         .sheet(isPresented: $isShowingSettings) {
@@ -127,6 +130,13 @@ struct WorldMapView: View {
         }
     }
 
+    /// Giriş hediyesi bu oturumda kendiliğinden bir kez açılır.
+    private func offerGift() {
+        guard !giftOffered, store.canClaimLoginGift else { return }
+        giftOffered = true
+        sheet = .gift
+    }
+
     /// Oyuncunun geldiği dünya (en son açılan): sayfaların zemini buna göre, kaydırmayla değişmez.
     private var currentWorld: WorldDefinition? { lastUnlockedID.flatMap(app.world(id:)) ?? app.worlds.first }
 
@@ -134,11 +144,12 @@ struct WorldMapView: View {
         app.worlds.last { store.isUnlocked($0.id) }?.id
     }
 
+    /// Üstteki sabit çubuk: solda oyunun adı, sağda toplam yıldız. Alttaki menü çubuğuyla aynı yüzey;
+    /// harita ikisinin arasından kayar.
     private var header: some View {
-        VStack(spacing: 10) {
-            Text("app.title")
-                .font(.system(size: 40, weight: .heavy, design: .rounded))
-                .frame(maxWidth: .infinity)
+        HStack {
+            Wordmark(text: String(localized: "app.title"), colors: app.config.homeAmbient.titleColors.map { Color(hex: $0) })
+            Spacer()
             HStack(spacing: 6) {
                 Image(systemName: store.goldenBoardEarned ? "crown.fill" : "star.fill")
                     .foregroundStyle(.yellow)
@@ -146,19 +157,16 @@ struct WorldMapView: View {
                     .monospacedDigit()
             }
             .font(.system(.title3, design: .rounded, weight: .bold))
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .background(.background.opacity(0.7), in: Capsule())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("map.stars.a11y \(store.totalStars) \(store.maxStars)"))
         }
         .padding(.horizontal, 20)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
+        .padding(.vertical, 10)
+        .background(.bar, ignoresSafeAreaEdges: .top)
     }
 
     /// Alttaki sabit menü: başparmağın eriştiği yerde, haritanın neresinde olunursa olunsun görünür.
-    /// Tek buzlu cam yüzey budur (harita kayarken altından geçer).
+    /// Üst çubukla birlikte buzlu cam yüzey yalnızca bu ikisidir (harita kayarken altlarından geçer).
     private var menuBar: some View {
         HStack(spacing: 4) {
             menuButton("map.tasks", icon: "checklist", badge: store.dailyTasks.tasks.filter { !$0.isDone }.count) { sheet = .tasks }
@@ -194,7 +202,7 @@ struct WorldMapView: View {
                 }
             }
         }
-        .tint(Color(hex: palette?.accent ?? "#888888"))
+        .tint(homeAccent)
     }
 
     /// Her durak kendi satırında (kaydırma hedefi olabilsin diye), yatayda yol boyunca kaydırılır.
@@ -223,7 +231,6 @@ struct WorldMapView: View {
                 .id(world.id)
             }
         }
-        .scrollTargetLayout()
         .background {
             GeometryReader { geometry in
                 trail(width: geometry.size.width)
@@ -258,7 +265,7 @@ struct WorldMapView: View {
             }
         }
         .stroke(
-            Color(hex: palette?.accent ?? "#888888").opacity(0.35),
+            Color.white.opacity(0.7),
             style: StrokeStyle(lineWidth: 8, lineCap: .round, dash: [2, 16])
         )
         .accessibilityHidden(true)

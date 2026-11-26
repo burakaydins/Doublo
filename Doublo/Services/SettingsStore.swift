@@ -13,6 +13,7 @@ final class SettingsStore {
         static let parentalGate = "settings.parentalGateEnabled"
         static let iCloudSync = "settings.iCloudSyncEnabled"
         static let restoreNoticeShown = "sync.restoreNoticeShown"
+        static let onboardingSeen = "onboarding.seen"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -34,6 +35,12 @@ final class SettingsStore {
     var restoreNoticeShown: Bool {
         get { defaults.bool(forKey: Key.restoreNoticeShown) }
         set { defaults.set(newValue, forKey: Key.restoreNoticeShown) }
+    }
+
+    /// Açılış tanıtımı bu cihazda görüldü mü (ilk açılışta bir kez gösterilir).
+    var onboardingSeen: Bool {
+        get { defaults.bool(forKey: Key.onboardingSeen) }
+        set { defaults.set(newValue, forKey: Key.onboardingSeen) }
     }
 
     init(defaults: UserDefaults = .standard) {

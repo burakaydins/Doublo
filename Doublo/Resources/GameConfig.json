@@ -92,6 +92,16 @@
     "secondChancePerRewardedAd": 1
   },
   "homeAmbient": {
+    "background": "#6CC8FA",
+    "accent": "#1D5FC9",
+    "titleColors": [
+      "#E8416A",
+      "#D9480F",
+      "#1F9D5A",
+      "#0E8A8A",
+      "#1D5FC9",
+      "#6B4BE8"
+    ],
     "spawnIntervalSec": [
       2.5,
       4.5
@@ -108,7 +118,6 @@
     "maxGroups": 4
   },
   "ambient": {
-    "mapFadeSec": 0.6,
     "spawnIntervalSec": [
       2.5,
       5.0
