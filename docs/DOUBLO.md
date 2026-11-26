@@ -610,15 +610,17 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [ ] **Müzik ve ses efektleri:** Kim yapacak / nereden alınacak? (Lisansı ticari kullanıma uygun ücretsiz kütüphaneler, satın alma, ya da bir besteci.)
 - [x] **Karakter isimleri:** Düz isimler (kullanıcı kararı, M6). Türkçe ve İngilizce hazır; diğer 9 dil M8'de.
 - [ ] **Yazı tipi:** Yuvarlak hatlı, ticari kullanıma uygun bir yazı tipi seçilecek. 11 dilin (özellikle Çince, Japonca, Korece) karakterlerini desteklemeli ya da sistem yazı tipiyle birleştirilmeli.
-- [ ] **Uygulama ikonu:** Hangi karakter? (Öneri: taçlı karpuz ya da "Doublo" yazan iki kiraz.)
+- [x] **Uygulama ikonu:** "Tahtadan Çıkan" (I2): 4x4 tahtanın ortasında taçlı sarı karakter, dört köşede farklı renkli karakterler. Hiçbir dünyaya bağlı değil, ışıltı yok (kullanıcı kararı). Figma dosyası: "Doublo — App Icon"; çıktı `store/icon/`.
 - [ ] **Gizlilik politikası:** Yayınlanacağı bir web adresi gerekli.
-- [ ] **Destek adresi:** App Store için bir destek URL'si ve e-posta.
+- [ ] **Destek adresi:** E-posta: burakaydin160@gmail.com (kullanıcı kararı). Destek URL'si gizlilik sayfasıyla aynı yerde olacak.
+- [x] **M9 · iPad:** İlk sürüm sadece iPhone (kullanıcı kararı). iPad sonraki bir güncellemede.
+- [ ] **M9 · Gizlilik politikası ve destek sayfasının yeri:** Öneri: ayrı, herkese açık küçük bir GitHub deposu + GitHub Pages (ücretsiz). Oyun deposu gizli kalır.
 - [ ] **Apple Small Business Program** başvurusu (gelirden Apple payı %15 olsun diye).
-- [ ] **Ücretli Apple Developer üyeliği:** Game Center (sıralama, başarımlar), TestFlight ve yayın için gerekli. Üyelik gelince App Store Connect'te kimlikler tanımlanıp `gameCenter.enabled` açılacak.
+- [x] **Ücretli Apple Developer üyeliği:** Var (kullanıcı, M9). Game Center (sıralama, başarımlar), TestFlight ve yayın için gerekli; App Store Connect'te kimlikler tanımlanıp `gameCenter.enabled` açılacak.
 - [x] **M8 · Çeviri:** 9 dilin çevirisini Claude yapar (kullanıcı kararı). Yayından önce özellikle Japonca, Korece ve Çince için anadili konuşan birinin kontrolü önerilir.
 - [x] **M8 · Geleneksel Çince:** Tayvan kullanımı (zh-TW) esas alınır (kullanıcı kararı).
 - [x] **M7 · SDK eklenmesi:** Google Mobile Ads SDK (Swift Package Manager) ve onun getirdiği Google UMP SDK'sı eklendi (kullanıcı onayı).
-- [x] **M7 · AdMob hesabı:** Geliştirmede Google'ın test kimlikleri. Gerçek uygulama ve reklam birimi kimlikleri yayından önce (M9/M10) AdMob hesabından alınıp girilecek.
+- [ ] **AdMob hesabı:** Henüz açılmadı (M9). Geliştirmede Google'ın test kimlikleri. Gerçek uygulama ve reklam birimi kimlikleri yayından önce (M9/M10) AdMob hesabından alınıp girilecek.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.
 - [x] **M7 · Ebeveyn kilidi kapsamı:** Sadece satın almadan önce. "Satın alımları geri yükle" kilitsiz.
 - [x] **Fiyatlar (reklamsız paket):** 4,99 $, Türkiye 199,99 TL. Diğer bölgeler App Store Connect'te 4,99 $ fiyat basamağına göre.
