@@ -47,23 +47,23 @@ Toplam yıldız en fazla 60'tır (20 dünya × 3 yıldız). İstersen Score Rang
 ## Başarımlar (Achievements): 12 adet
 
 Hepsi: **Hidden: No**, **Achievable More Than Once: No**.
-Her başarım için **görsel zorunlu** (512 x 512 ya da 1024 x 1024 PNG). Görseller henüz yok (belge Bölüm 15).
+Her başarım için **görsel zorunlu**: `store/game-center/achievements/` altındaki 1024 x 1024 PNG'ler (`cd art && python3 achievements.py` ile üretilir).
 Puanlar öneridir; toplam 1000'i geçemez. Burada toplam 850, sonraki başarımlar için 150 kalır.
 
-| # | Achievement ID | Reference Name | Eşik | Puan |
-|---|---|---|---|---|
-| 1 | `com.burakaydin.doublo.ach.firstMerge` | First Merge | 1 birleşme | 5 |
-| 2 | `com.burakaydin.doublo.ach.firstStar` | First Star | 1 yıldız | 10 |
-| 3 | `com.burakaydin.doublo.ach.worlds5` | Worlds 5 | 5 dünya açık | 40 |
-| 4 | `com.burakaydin.doublo.ach.worlds10` | Worlds 10 | 10 dünya açık | 80 |
-| 5 | `com.burakaydin.doublo.ach.worlds20` | Worlds 20 | 20 dünya açık | 150 |
-| 6 | `com.burakaydin.doublo.ach.firstCrown` | First Crown | 1 taçlı karakter (seviye 11) | 40 |
-| 7 | `com.burakaydin.doublo.ach.stars30` | Stars 30 | 30 yıldız | 80 |
-| 8 | `com.burakaydin.doublo.ach.stars60` | Stars 60 | 60 yıldız | 150 |
-| 9 | `com.burakaydin.doublo.ach.collection50` | Collection 50 | Albümde 50 karakter | 40 |
-| 10 | `com.burakaydin.doublo.ach.collection110` | Collection 110 | Albümde 110 karakter | 80 |
-| 11 | `com.burakaydin.doublo.ach.collection220` | Collection 220 | Albümde 220 karakter | 150 |
-| 12 | `com.burakaydin.doublo.ach.login7` | Login Streak 7 | 7 gün art arda giriş | 25 |
+| # | Achievement ID | Reference Name | Eşik | Puan | Görsel |
+|---|---|---|---|---|---|
+| 1 | `com.burakaydin.doublo.ach.firstMerge` | First Merge | 1 birleşme | 5 | `firstMerge.png` |
+| 2 | `com.burakaydin.doublo.ach.firstStar` | First Star | 1 yıldız | 10 | `firstStar.png` |
+| 3 | `com.burakaydin.doublo.ach.worlds5` | Worlds 5 | 5 dünya açık | 40 | `worlds5.png` |
+| 4 | `com.burakaydin.doublo.ach.worlds10` | Worlds 10 | 10 dünya açık | 80 | `worlds10.png` |
+| 5 | `com.burakaydin.doublo.ach.worlds20` | Worlds 20 | 20 dünya açık | 150 | `worlds20.png` |
+| 6 | `com.burakaydin.doublo.ach.firstCrown` | First Crown | 1 taçlı karakter (seviye 11) | 40 | `firstCrown.png` |
+| 7 | `com.burakaydin.doublo.ach.stars30` | Stars 30 | 30 yıldız | 80 | `stars30.png` |
+| 8 | `com.burakaydin.doublo.ach.stars60` | Stars 60 | 60 yıldız | 150 | `stars60.png` |
+| 9 | `com.burakaydin.doublo.ach.collection50` | Collection 50 | Albümde 50 karakter | 40 | `collection50.png` |
+| 10 | `com.burakaydin.doublo.ach.collection110` | Collection 110 | Albümde 110 karakter | 80 | `collection110.png` |
+| 11 | `com.burakaydin.doublo.ach.collection220` | Collection 220 | Albümde 220 karakter | 150 | `collection220.png` |
+| 12 | `com.burakaydin.doublo.ach.login7` | Login Streak 7 | 7 gün art arda giriş | 25 | `login7.png` |
 
 ### Başarım metinleri
 
@@ -85,6 +85,30 @@ App Store Connect her dil için üç alan ister: Title, Pre-earned Description (
 | 12 | Loyal Friend / Play 7 days in a row. / You played 7 days in a row! | Sadık Dost / 7 gün art arda oyna. / 7 gün art arda oynadın! |
 
 "20 dünya" ve "220 karakter" sayıları başarım metninde durabilir (mağaza açıklamasında dünya sayısı yazılmıyor, belge M9 notu). Yeni dünya eklenince bu başarımlar değişmez (belge 9.4).
+
+### Sonraki başarımlar (görseller hazır, sayaç kodu bekliyor)
+
+Bunlar App Store Connect'e **oyun kodu sayaçları ekledikten sonra** girilir (belge Bölüm 15). Puanlar eklenince toplam 990 olur.
+
+| # | Achievement ID | Reference Name | Eşik | Puan | Görsel |
+|---|---|---|---|---|---|
+| 13 | `com.burakaydin.doublo.ach.merges100` | Merges 100 | Toplam 100 birleşme | 10 | `merges100.png` |
+| 14 | `com.burakaydin.doublo.ach.merges1000` | Merges 1000 | Toplam 1000 birleşme | 25 | `merges1000.png` |
+| 15 | `com.burakaydin.doublo.ach.crowns5` | Crowns 5 | 5 taçlı karakter | 20 | `crowns5.png` |
+| 16 | `com.burakaydin.doublo.ach.crowns20` | Crowns 20 | 20 taçlı karakter | 35 | `crowns20.png` |
+| 17 | `com.burakaydin.doublo.ach.login30` | Login Streak 30 | 30 gün art arda giriş | 25 | `login30.png` |
+| 18 | `com.burakaydin.doublo.ach.dailyTasks10` | Daily Tasks 10 | 10 günlük görev tamamlama | 15 | `dailyTasks10.png` |
+| 19 | `com.burakaydin.doublo.ach.powerUps10` | Power-ups 10 | 10 güçlendirici kullanma | 10 | `powerUps10.png` |
+
+| # | English: Title / Pre-earned / Earned | Türkçe: Başlık / Kazanmadan önce / Kazanınca |
+|---|---|---|
+| 13 | Busy Hands / Make 100 merges. / You made 100 merges! | Usta Eller / 100 birleşme yap. / 100 birleşme yaptın! |
+| 14 | Merge Master / Make 1000 merges. / You made 1000 merges! | Birleşme Ustası / 1000 birleşme yap. / 1000 birleşme yaptın! |
+| 15 | Crown Hunter / Create 5 crowned characters. / You created 5 crowned characters! | Taç Avcısı / 5 taçlı karakter oluştur. / 5 taçlı karakter oluşturdun! |
+| 16 | Crown Collector / Create 20 crowned characters. / You created 20 crowned characters! | Taç Koleksiyoncusu / 20 taçlı karakter oluştur. / 20 taçlı karakter oluşturdun! |
+| 17 | Best Friend / Play 30 days in a row. / You played 30 days in a row! | En Yakın Dost / 30 gün art arda oyna. / 30 gün art arda oynadın! |
+| 18 | Task Master / Complete 10 daily tasks. / You completed 10 daily tasks! | Görev Ustası / 10 günlük görev tamamla. / 10 günlük görev tamamladın! |
+| 19 | Power Player / Use 10 power-ups. / You used 10 power-ups! | Güç Oyuncusu / 10 güçlendirici kullan. / 10 güçlendirici kullandın! |
 
 ## Açıldıktan sonra deneme
 1. `GameConfig.json` → `gameCenter.enabled: true`.

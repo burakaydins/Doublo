@@ -402,6 +402,7 @@ Oyun **ücretsiz**. Gelir üç kaynaktan gelir:
   - 30 / 60 yıldız
   - Koleksiyonda 50 / 110 / 220 karakter
   - 7 gün art arda giriş
+  - Sonraki grup (sayaç kodu bekliyor, Bölüm 15): 100 / 1000 birleşme, 5 / 20 taçlı karakter, 30 gün giriş, 10 günlük görev, 10 güçlendirici
 - Başarım eşikleri sabit kilometre taşlarıdır (Game Center başarımları App Store Connect'te sabit tanımlanır). Yeni dünya eklendiğinde mevcut başarımlar değişmez, gerekirse yeni başarımlar (ör. 90 yıldız) eklenir.
 - Game Center girişi **zorunlu değildir**. Giriş yapılmazsa oyun normal çalışır.
 
@@ -638,7 +639,8 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **M10 · Game Center ilk sürümde:** Evet (kullanıcı kararı). App Store Connect'te 21 sıralama (20 dünya + toplam yıldız) ve başarımlar tanımlanıp `gameCenter.enabled` açılacak.
 - [x] **M10 · Apple ile Giriş / Google ile Giriş:** İlk sürümde var (kullanıcı kararı). Amaç: cihazlar arası ilerleme (yıldızlar, dünyalar, albüm, envanter). Altyapı: Firebase (Auth + Firestore) ve Google Sign-In SDK; Bölüm 17'deki bağımlılık kuralına kullanıcı onayıyla istisna. Giriş isteğe bağlıdır, oyun girişsiz oynanır. Gerekenler: uygulama içi hesap silme (Apple 5.1.1(v)), gizlilik etiketleri ve gizlilik politikasının güncellenmesi.
 - [ ] **M10 · Firebase projesi:** Kullanıcı Firebase konsolunda proje açacak, Apple ve Google girişini ve Firestore'u etkinleştirip `GoogleService-Info.plist` dosyasını verecek.
-- [ ] **M10 · Başarım görselleri:** Game Center her başarım için 512 x 512 ya da 1024 x 1024 görsel ister (12 adet). Kim, hangi stilde hazırlayacak? (Öneri: başarımın konusuna uygun karakterle `art/` stilinde.)
+- [x] **M10 · Başarım görselleri:** Claude `art/` stilinde çizer (kullanıcı kararı). Kare zemin, ortada daire rozet, kademeli başarımlarda bronz/gümüş/altın halka, oyunun karakterleri sevinçli yüzle; yazı ve sayı yok. Betik `art/achievements.py`, çıktı `store/game-center/achievements/` (19 adet, 1024 x 1024).
+- [ ] **M10 · Yeni başarımların sayaçları:** 7 yeni başarım onaylandı (kullanıcı kararı; `store/game-center.md` 13-19): toplam 100/1000 birleşme, 5/20 taçlı karakter, 30 gün giriş, 10 günlük görev, 10 güçlendirici. Kalıcı sayaçlar eklenecek: şu an `merges` sadece 0/1, giriş serisi 7 günde başa dönüyor. Ayrıca **"İlk Taç" hatası**: `crowns` taçlı karakteri değil 3 yıldızlı dünyaları sayıyor (`AppModel.reportProgress`), düzeltilecek.
 - [x] **M10 · Yaş anketi, korku teması:** "None" (kullanıcı kararı). Cadılar dünyasındaki kafatası, hayalet, vampir ve zombi sevimli, korkutucu değil; derece 4+ kalır.
 - [ ] **M10 · Yayın bölgeleri:** Çin anakarası hariç bütün bölgeler (belge Bölüm 11). Fiyat: ücretsiz.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.
