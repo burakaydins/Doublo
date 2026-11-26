@@ -62,6 +62,18 @@ struct AppConfig: Sendable {
     }
 
     /// Ortam animasyonu (belge 6.1). Aralıklar [en az, en çok].
+    /// Ana ekranın "ikiye katlanma" ortamı: iki daire birleşip iki kat alanlı bir daireye dönüşür.
+    struct HomeAmbient: Decodable, Sendable {
+        let spawnIntervalSec: [Double]
+        let mergeSec: Double
+        let riseSec: Double
+        let risePt: Double
+        let sizePt: [Double]
+        let startGapPt: Double
+        let alpha: Double
+        let maxGroups: Int
+    }
+
     struct Ambient: Decodable, Sendable {
         /// Haritada ortadaki dünya değişince arka planın geçiş süresi.
         let mapFadeSec: Double
@@ -220,6 +232,9 @@ struct AppConfig: Sendable {
 
     struct Store: Decodable, Sendable {
         let removeAdsProductID: String
+        /// Ayarlar > Hakkında bağlantıları (mağaza sayfasındakilerle aynı adresler).
+        let supportURL: URL
+        let privacyURL: URL
     }
 
     /// Ebeveyn kilidi sorusu (belge 8.3): iki çarpanın [en az, en çok] aralıkları.
@@ -235,6 +250,7 @@ struct AppConfig: Sendable {
     let animation: Animation
     let worried: Worried
     let ambient: Ambient
+    let homeAmbient: HomeAmbient
     let mergeEffect: MergeEffect
     let celebration: Celebration
     let haptics: Haptics
@@ -252,6 +268,7 @@ struct AppConfig: Sendable {
         let animation: Animation
         let worried: Worried
         let ambient: Ambient
+        let homeAmbient: HomeAmbient
         let mergeEffect: MergeEffect
         let celebration: Celebration
         let haptics: Haptics
@@ -272,6 +289,7 @@ struct AppConfig: Sendable {
         animation = file.animation
         worried = file.worried
         ambient = file.ambient
+        homeAmbient = file.homeAmbient
         mergeEffect = file.mergeEffect
         celebration = file.celebration
         haptics = file.haptics

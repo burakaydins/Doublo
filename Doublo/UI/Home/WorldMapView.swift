@@ -2,8 +2,9 @@ import SwiftUI
 
 /// Ana ekran: dünyalar kıvrımlı bir yol üzerinde, aşağıdan yukarı sırayla.
 /// Açık dünyaya dokununca oyun açılır; kilitliye dokununca nasıl açılacağı söylenir.
-/// Arka plan ekranın ortasındaki dünyanın zemini ve ortam animasyonudur: harita kaydırıldıkça dünyadan dünyaya geçer
-/// (her dünya kendi kimliğini taşır; aynı anda tek ortam animasyonu çalışır, "Hareketi Azalt"ta sadece renk kalır).
+/// Arka plan: zemin rengi ekranın ortasındaki dünyanınki (kaydırdıkça dünyadan dünyaya geçer); üstünde haritanın
+/// kendi "ikiye katlanma" animasyonu çalışır, dünyaların ortamlarından ayrı (`HomeAmbientView`).
+/// "Hareketi Azalt"ta sadece renk kalır.
 struct WorldMapView: View {
     let app: AppModel
     @Binding var path: [String]
@@ -19,6 +20,7 @@ struct WorldMapView: View {
     @State private var lockedHint: String?
     /// Kaydırmada ekranın ortasındaki dünya (arka plan ve renkler buna göre).
     @State private var focusedID: String?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Durakların dikey aralığı ve yolun sağa sola salınımı (genişliğe oranla).
     private static let rowHeight: CGFloat = 168
@@ -37,10 +39,13 @@ struct WorldMapView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            if let world = focusedWorld {
-                AmbientBackground(world: world, config: app.config.ambient)
-                    .id(world.id)
-                    .transition(.opacity)
+            Color(hex: palette?.bg ?? "#FFFFFF")
+                .ignoresSafeArea()
+            if !reduceMotion {
+                HomeAmbientView(config: app.config.homeAmbient)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
 
             // Başlık sabit üstte, menü çubuğu sabit altta; dünyalar aşağıdan yukarı dizilir (ilk dünya en altta).
@@ -91,9 +96,9 @@ struct WorldMapView: View {
         .toolbar(.hidden, for: .navigationBar)
         .sheet(item: $sheet) { which in
             switch which {
-            case .tasks: DailyTasksView(app: app)
-            case .gift: LoginGiftView(app: app).presentationDetents([.large])
-            case .album: AlbumView(app: app)
+            case .tasks: DailyTasksView(app: app).worldSheetStyle(currentWorld)
+            case .gift: LoginGiftView(app: app).presentationDetents([.large]).worldSheetStyle(currentWorld)
+            case .album: AlbumView(app: app).worldSheetStyle(currentWorld)
             }
         }
         .onAppear {
@@ -117,9 +122,13 @@ struct WorldMapView: View {
         }
         .sheet(isPresented: $isShowingSettings) {
             SettingsView(app: app)
-                .presentationDetents([.medium])
+                .presentationDetents([.medium, .large])
+                .worldSheetStyle(currentWorld)
         }
     }
+
+    /// Oyuncunun geldiği dünya (en son açılan): sayfaların zemini buna göre, kaydırmayla değişmez.
+    private var currentWorld: WorldDefinition? { lastUnlockedID.flatMap(app.world(id:)) ?? app.worlds.first }
 
     private var lastUnlockedID: String? {
         app.worlds.last { store.isUnlocked($0.id) }?.id

@@ -91,6 +91,22 @@
     "secondChanceRemovesSmallest": 3,
     "secondChancePerRewardedAd": 1
   },
+  "homeAmbient": {
+    "spawnIntervalSec": [
+      2.5,
+      4.5
+    ],
+    "mergeSec": 3.2,
+    "riseSec": 5.5,
+    "risePt": 140,
+    "sizePt": [
+      22,
+      40
+    ],
+    "startGapPt": 70,
+    "alpha": 0.45,
+    "maxGroups": 4
+  },
   "ambient": {
     "mapFadeSec": 0.6,
     "spawnIntervalSec": [
@@ -437,7 +453,9 @@
     ]
   },
   "store": {
-    "removeAdsProductID": "com.burakaydin.doublo.removeads"
+    "removeAdsProductID": "com.burakaydin.doublo.removeads",
+    "supportURL": "https://burakaydins.github.io/doublo-site/support.html",
+    "privacyURL": "https://burakaydins.github.io/doublo-site/privacy.html"
   },
   "parentalGate": {
     "factorA": [
