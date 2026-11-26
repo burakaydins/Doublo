@@ -32,6 +32,8 @@ struct GameView: View {
     @State private var isShowingSettings = false
 
     private static let maxBoardWidth: CGFloat = 560
+    /// Üst bölümde hedef karakter kutusunun kenarı; sağdaki skor ve düğme sütunu da bu yükseklikte.
+    private static let headerHeight: CGFloat = 112
 
     /// Geliştirme: `DOUBLO_SHOW_FPS=1` ortam değişkeniyle başlatılınca sahnede FPS ve düğüm sayısı görünür.
     private static var sceneDebugOptions: SpriteView.DebugOptions {
@@ -58,7 +60,6 @@ struct GameView: View {
                 .aspectRatio(1, contentMode: .fit)
                 .frame(maxWidth: Self.maxBoardWidth)
                 .accessibilityLabel(Text("game.board.a11y"))
-                controls
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 20)
@@ -141,19 +142,42 @@ struct GameView: View {
                     .accessibilityLabel(Text("settings.title"))
                 }
             HStack(spacing: 12) {
-                ScoreBox(titleKey: "hud.score", value: controller.state.score)
-                ScoreBox(titleKey: "hud.best", value: controller.bestScore)
+                targetBox
+                VStack(spacing: 8) {
+                    HStack(spacing: 8) {
+                        ScoreBox(titleKey: "hud.score", value: controller.state.score)
+                        ScoreBox(titleKey: "hud.best", value: controller.bestScore)
+                    }
+                    controls
+                }
             }
+            .frame(height: Self.headerHeight)
+            .frame(maxWidth: Self.maxBoardWidth)
             StarsRow(earned: controller.stars, total: controller.maxStars)
         }
     }
 
+    /// Sol üstte dünyanın hedef karakteri (son seviye), dünyanın ana renginde bir kutuda.
+    private var targetBox: some View {
+        RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .fill(Color(hex: controller.world.board.palette.accent))
+            .overlay {
+                if let character = controller.world.characters.last {
+                    CharacterPortrait(character: character, expression: .joy)
+                        .padding(10)
+                }
+            }
+            .frame(width: Self.headerHeight, height: Self.headerHeight)
+            .accessibilityHidden(true)
+    }
+
     private var controls: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
             Button {
                 isConfirmingNewGame = true
             } label: {
                 Label("game.newGame", systemImage: "arrow.counterclockwise")
+                    .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
 
@@ -162,19 +186,21 @@ struct GameView: View {
             } label: {
                 if controller.undosLeft > 0 {
                     Label("game.undo \(controller.undosLeft)", systemImage: "arrow.uturn.backward")
+                        .frame(maxWidth: .infinity)
                 } else {
                     // Hak bitti: reklam izleyince +1 geri al.
                     Label("game.undo.ad", systemImage: "play.rectangle.fill")
+                        .frame(maxWidth: .infinity)
                 }
             }
             .buttonStyle(.bordered)
             .disabled(!controller.canUndo)
             .accessibilityLabel(controller.undosLeft > 0 ? Text("game.undo.a11y \(controller.undosLeft)") : Text("game.undo.ad.a11y"))
         }
-        .font(.system(.body, design: .rounded, weight: .semibold))
+        .font(.system(.subheadline, design: .rounded, weight: .semibold))
         .lineLimit(1)
-        .minimumScaleFactor(0.75)
-        .controlSize(.large)
+        .minimumScaleFactor(0.6)
+        .controlSize(.regular)
         .tint(Color(hex: controller.world.board.palette.accent))
     }
 }
@@ -196,8 +222,7 @@ private struct ScoreBox: View {
                 .contentTransition(.numericText(value: Double(value)))
                 .animation(.spring(response: 0.3), value: value)
         }
-        .frame(minWidth: 110)
-        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.background.opacity(0.7), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .accessibilityElement(children: .combine)
     }
