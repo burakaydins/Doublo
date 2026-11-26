@@ -1,7 +1,8 @@
 import GameCore
 import SwiftUI
 
-/// Günlük giriş hediyesi (belge 9.2): 7 günlük seri, bugünün ödülü vurgulu, 7. gün büyük ödül.
+/// Günlük giriş hediyesi (belge 9.2): üstte uygulamanın ikonu ve renkli adı, art arda giriş serisi, 7 günlük ödüller
+/// (bugünkü vurgulu, 7. gün tam genişlikte büyük hediye).
 /// Alınan ödül ödüllü reklamla bir kez ikiye katlanabilir.
 struct LoginGiftView: View {
     let app: AppModel
@@ -14,10 +15,89 @@ struct LoginGiftView: View {
     private var rewards: [Reward] { app.config.engagement.loginRewards }
 
     var body: some View {
-        VStack(spacing: 18) {
-            // Oyunun renkli adı (ana ekrandaki gibi): hediye sayfası oyunun kendi sayfası gibi açılır.
-            Wordmark(text: String(localized: "app.title"), colors: app.config.homeAmbient.titleColors.map { Color(hex: $0) },
-                     style: .largeTitle)
+        ScrollView {
+            VStack(spacing: 18) {
+                header
+                if app.store.loginStreakDays > 0 {
+                    Label { Text("gift.streak \(app.store.loginStreakDays)") } icon: {
+                        Image(systemName: "flame.fill").foregroundStyle(.orange)
+                    }
+                    .font(.system(.subheadline, design: .rounded, weight: .bold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 6)
+                    .background(.background.opacity(0.8), in: Capsule())
+                }
+
+                // Altı gün üçerli iki sırada, 7. gün tam genişlikte büyük hediye.
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                    ForEach(Array(rewards.dropLast().enumerated()), id: \.offset) { index, reward in
+                        dayCell(index: index, reward: reward)
+                    }
+                }
+                if let last = rewards.last {
+                    bigDayCell(index: rewards.count - 1, reward: last)
+                }
+
+        if let claimed {
+            VStack(spacing: 6) {
+                RewardLabel(reward: doubled ? claimed + claimed : claimed).font(.title2)
+                Text(doubled ? "gift.doubled" : "gift.claimed").foregroundStyle(.secondary)
+            }
+            .transition(.scale.combined(with: .opacity))
+            .id(doubled)
+            if !doubled && app.store.canDoubleLoginGift {
+                Button {
+                    Task { await watchAdToDouble() }
+                } label: {
+                    Label("gift.double", systemImage: "play.rectangle.fill").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(isWatchingAd)
+                if adUnavailable {
+                    Text("ad.unavailable.subtitle")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Button("common.close") { dismiss() }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+        } else {
+            Button {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
+                    claimed = app.store.claimLoginGift()
+                }
+                app.reportAchievements()
+                app.haptics.starEarned()
+                app.audio.starEarned()
+            } label: {
+                Text("gift.claim").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .disabled(!app.store.canClaimLoginGift)
+        }
+            }
+            .font(.system(.body, design: .rounded))
+            .padding(24)
+        }
+    }
+
+    /// Üstte uygulamanın ikonu ve renkli adı, altında sayfanın başlığı ve tek cümle açıklaması.
+    private var header: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 14) {
+                Image("AppLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 72, height: 72)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
+                    .accessibilityHidden(true)
+                Wordmark(text: String(localized: "app.title"), colors: app.config.homeAmbient.titleColors.map { Color(hex: $0) },
+                         style: .largeTitle)
+            }
             Text("gift.title")
                 .font(.system(.title, design: .rounded, weight: .bold))
             Text("gift.subtitle")
@@ -25,57 +105,34 @@ struct LoginGiftView: View {
                 .font(.system(.subheadline, design: .rounded))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-                ForEach(Array(rewards.enumerated()), id: \.offset) { index, reward in
-                    dayCell(index: index, reward: reward)
-                }
-            }
-
-            if let claimed {
-                VStack(spacing: 6) {
-                    RewardLabel(reward: doubled ? claimed + claimed : claimed).font(.title2)
-                    Text(doubled ? "gift.doubled" : "gift.claimed").foregroundStyle(.secondary)
-                }
-                .transition(.scale.combined(with: .opacity))
-                .id(doubled)
-                if !doubled && app.store.canDoubleLoginGift {
-                    Button {
-                        Task { await watchAdToDouble() }
-                    } label: {
-                        Label("gift.double", systemImage: "play.rectangle.fill").frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .disabled(isWatchingAd)
-                    if adUnavailable {
-                        Text("ad.unavailable.subtitle")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                Button("common.close") { dismiss() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-            } else {
-                Button {
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) {
-                        claimed = app.store.claimLoginGift()
-                    }
-                    app.reportAchievements()
-                    app.haptics.starEarned()
-                app.audio.starEarned()
-                    app.audio.starEarned()
-                } label: {
-                    Text("gift.claim").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .disabled(!app.store.canClaimLoginGift)
-            }
         }
-        .font(.system(.body, design: .rounded))
-        .padding(24)
+    }
+
+    /// 7. gün: tam genişlikte, büyük hediye simgesi ve ödülüyle.
+    private func bigDayCell(index: Int, reward: Reward) -> some View {
+        let today = claimed == nil ? app.store.loginDayIndex : app.store.loginStreak.lastIndex
+        let isToday = index == today
+        let isPast = index < today || (isToday && claimed != nil)
+        return HStack(spacing: 14) {
+            Image(systemName: isPast ? "checkmark.circle.fill" : "gift.fill")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 44, height: 44)
+                .foregroundStyle(isPast ? .green : .pink)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("gift.day \(index + 1)")
+                    .font(.system(.caption, design: .rounded, weight: .bold))
+                    .foregroundStyle(.secondary)
+                Text("gift.bigDay")
+                    .font(.system(.headline, design: .rounded, weight: .heavy))
+            }
+            Spacer(minLength: 8)
+            RewardLabel(reward: reward)
+        }
+        .padding(16)
+        .background(Color.pink.opacity(isToday ? 0.2 : 0.1), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isToday ? Color.pink : .clear, lineWidth: 2))
+        .accessibilityElement(children: .combine)
     }
 
     private func watchAdToDouble() async {

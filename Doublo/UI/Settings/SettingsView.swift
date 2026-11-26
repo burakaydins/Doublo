@@ -54,7 +54,8 @@ struct SettingsView: View {
                 } header: {
                     Text("settings.cloud.header")
                 } footer: {
-                    Text(app.cloud.status == .noAccount ? "settings.cloud.footer.noAccount" : "settings.cloud.footer")
+                    // Yalnızca yapılacak bir şey varsa açıklama: iCloud kapalıysa nasıl açılacağı.
+                    if app.cloud.status == .noAccount { Text("settings.cloud.footer.noAccount") }
                 }
 
                 Section {
@@ -83,8 +84,6 @@ struct SettingsView: View {
                     .disabled(isBusy)
                 } header: {
                     Text("settings.section.purchase")
-                } footer: {
-                    Text("store.removeAds.footer")
                 }
 
                 Section {
@@ -106,8 +105,6 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("settings.section.family")
-                } footer: {
-                    Text("settings.parentalGate.footer")
                 }
 
                 Section {
