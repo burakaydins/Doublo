@@ -182,7 +182,7 @@ struct AppConfig: Sendable {
         let achievements: [GameCenterAchievement]
     }
 
-    /// Reklam birimleri (belge 8.3). Geliştirmede Google'ın test kimlikleri; gerçek kimlikler sadece yayın sürümünde.
+    /// Reklam birimleri (belge 8.3). Geliştirmede Google'ın test kimlikleri, yayın sürümünde gerçek kimlikler.
     struct AdUnits: Decodable, Sendable {
         let interstitial: String
         let rewarded: String
@@ -192,12 +192,12 @@ struct AppConfig: Sendable {
         let testUnits: AdUnits
         let releaseUnits: AdUnits
 
+        /// Geliştirme sürümü her zaman test reklamı gösterir (AdMob kuralı: kendi reklamına tıklanmaz).
         var units: AdUnits {
             #if DEBUG
             testUnits
             #else
-            // Gerçek kimlikler girilene kadar (M9) yayın sürümü de test reklamı gösterir.
-            releaseUnits.rewarded.isEmpty ? testUnits : releaseUnits
+            releaseUnits
             #endif
         }
     }

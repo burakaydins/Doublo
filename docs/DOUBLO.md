@@ -628,7 +628,11 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **M8 · Çeviri:** 9 dilin çevirisini Claude yapar (kullanıcı kararı). Yayından önce özellikle Japonca, Korece ve Çince için anadili konuşan birinin kontrolü önerilir.
 - [x] **M8 · Geleneksel Çince:** Tayvan kullanımı (zh-TW) esas alınır (kullanıcı kararı).
 - [x] **M7 · SDK eklenmesi:** Google Mobile Ads SDK (Swift Package Manager) ve onun getirdiği Google UMP SDK'sı eklendi (kullanıcı onayı).
-- [ ] **AdMob hesabı:** Henüz açılmadı (M9). Geliştirmede Google'ın test kimlikleri. Gerçek uygulama ve reklam birimi kimlikleri yayından önce (M9/M10) AdMob hesabından alınıp girilecek.
+- [x] **AdMob hesabı:** Açıldı (M10). Uygulama kimliği `DoubloInfo.plist`, reklam birimleri `GameConfig.json` → `ads.releaseUnits` ("Oyun sonu gecis", "Odullu guclendirici"). Geliştirme sürümü test birimlerini kullanır. Yayından sonra `app-ads.txt` gerekir (geliştirici sitesinin kök adresinde).
+- [x] **M10 · Game Center ilk sürümde:** Evet (kullanıcı kararı). App Store Connect'te 21 sıralama (20 dünya + toplam yıldız) ve başarımlar tanımlanıp `gameCenter.enabled` açılacak.
+- [x] **M10 · Apple ile Giriş / Google ile Giriş:** İlk sürümde var (kullanıcı kararı). Amaç: cihazlar arası ilerleme (yıldızlar, dünyalar, albüm, envanter). Altyapı: Firebase (Auth + Firestore) ve Google Sign-In SDK; Bölüm 17'deki bağımlılık kuralına kullanıcı onayıyla istisna. Giriş isteğe bağlıdır, oyun girişsiz oynanır. Gerekenler: uygulama içi hesap silme (Apple 5.1.1(v)), gizlilik etiketleri ve gizlilik politikasının güncellenmesi.
+- [ ] **M10 · Firebase projesi:** Kullanıcı Firebase konsolunda proje açacak, Apple ve Google girişini ve Firestore'u etkinleştirip `GoogleService-Info.plist` dosyasını verecek.
+- [ ] **M10 · Yayın bölgeleri:** Çin anakarası hariç bütün bölgeler (belge Bölüm 11). Fiyat: ücretsiz.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.
 - [x] **M7 · Ebeveyn kilidi kapsamı:** Sadece satın almadan önce. "Satın alımları geri yükle" kilitsiz.
 - [x] **Fiyatlar (reklamsız paket):** 4,99 $, Türkiye 199,99 TL. Diğer bölgeler App Store Connect'te 4,99 $ fiyat basamağına göre.
