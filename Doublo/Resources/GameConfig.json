@@ -92,6 +92,7 @@
     "secondChancePerRewardedAd": 1
   },
   "ambient": {
+    "mapFadeSec": 0.6,
     "spawnIntervalSec": [
       2.5,
       5.0

@@ -556,7 +556,7 @@ art/
 | **M10 · Test ve yayın** | TestFlight, hata düzeltme, inceleme için gönderim | Apple onayı |
 
 **M4 notları (kullanıcı onayıyla):**
-- Dünya haritası: ana ekran; dünyalar aşağıdan yukarı kıvrımlı bir yol üzerinde durak olarak dizilir (ilk dünya en altta, kullanıcı kararı). Başlık, toplam yıldız ve menü düğmeleri üstte sabit durur; harita açılınca en son açılan dünyaya kayar. Durakta dünyanın taçlı karakteri, adı ve yıldızları görünür; kilitli dünyalar soluk ve kilit simgelidir. Üstte toplam yıldız (ör. 3/60).
+- Dünya haritası: ana ekran; dünyalar aşağıdan yukarı kıvrımlı bir yol üzerinde durak olarak dizilir (ilk dünya en altta, kullanıcı kararı). Başlık ve toplam yıldız üstte, Görevler / Hediye / Albüm / Ayarlar alttaki sabit menü çubuğunda durur (kullanıcı kararı); harita açılınca en son açılan dünyaya kayar. Arka plan, ekranın ortasındaki dünyanın zemini ve ortam animasyonudur; kaydırdıkça dünyadan dünyaya yumuşakça geçer (`ambient.mapFadeSec`), koyu dünyalarda yazılar açık renge döner, "Hareketi Azalt"ta sadece renk değişir. Durakta dünyanın taçlı karakteri, adı ve yıldızları görünür; kilitli dünyalar soluk ve kilit simgelidir. Üstte toplam yıldız (ör. 3/60).
 - Dünya açılınca oyun ekranında üstten kısa bir "Yeni dünya açıldı!" duyurusu çıkar; haritada o dünya "Yeni!" rozetiyle zıplar (girilince kalkar).
 - Altın tahta M4'te sadece kayda geçer ve duyurulur; tahta görseli M5'te gelir.
 - Kalan 19 dünyanın karakterleri M5'e kadar emoji yer tutucudur. Henüz kendi efekti/ortamı olmayan dünyalarda birleşme efekti karakter renginde yuvarlak parçacıktır, ortam animasyonu yoktur.

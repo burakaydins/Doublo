@@ -63,6 +63,8 @@ struct AppConfig: Sendable {
 
     /// Ortam animasyonu (belge 6.1). Aralıklar [en az, en çok].
     struct Ambient: Decodable, Sendable {
+        /// Haritada ortadaki dünya değişince arka planın geçiş süresi.
+        let mapFadeSec: Double
         let spawnIntervalSec: [Double]
         let fallDurationSec: [Double]
         let alpha: [Double]

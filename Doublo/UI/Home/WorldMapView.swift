@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Ana ekran: dünyalar kıvrımlı bir yol üzerinde, yukarıdan aşağı sırayla.
+/// Ana ekran: dünyalar kıvrımlı bir yol üzerinde, aşağıdan yukarı sırayla.
 /// Açık dünyaya dokununca oyun açılır; kilitliye dokununca nasıl açılacağı söylenir.
+/// Arka plan ekranın ortasındaki dünyanın zemini ve ortam animasyonudur: harita kaydırıldıkça dünyadan dünyaya geçer
+/// (her dünya kendi kimliğini taşır; aynı anda tek ortam animasyonu çalışır, "Hareketi Azalt"ta sadece renk kalır).
 struct WorldMapView: View {
     let app: AppModel
     @Binding var path: [String]
@@ -15,6 +17,8 @@ struct WorldMapView: View {
         var id: String { rawValue }
     }
     @State private var lockedHint: String?
+    /// Kaydırmada ekranın ortasındaki dünya (arka plan ve renkler buna göre).
+    @State private var focusedID: String?
 
     /// Durakların dikey aralığı ve yolun sağa sola salınımı (genişliğe oranla).
     private static let rowHeight: CGFloat = 168
@@ -24,27 +28,39 @@ struct WorldMapView: View {
     private static let labelHeight: CGFloat = 44
 
     private var store: ProgressStore { app.store }
-    private var palette: WorldDefinition.Palette? { app.worlds.first?.board.palette }
+    private var focusedWorld: WorldDefinition? {
+        focusedID.flatMap(app.world(id:)) ?? lastUnlockedID.flatMap(app.world(id:)) ?? app.worlds.first
+    }
+    private var palette: WorldDefinition.Palette? { focusedWorld?.board.palette }
+    /// Koyu zeminli dünyalarda (Uzay, Cadılar) yazılar açık renge döner (belge M4 notu).
+    private var scheme: ColorScheme { Color.isDark(hex: palette?.bg ?? "#FFFFFF") ? .dark : .light }
 
     var body: some View {
         ZStack(alignment: .top) {
-            Color(hex: palette?.bg ?? "#FFFFFF").ignoresSafeArea()
+            if let world = focusedWorld {
+                AmbientBackground(world: world, config: app.config.ambient)
+                    .id(world.id)
+                    .transition(.opacity)
+            }
 
-            // Başlık sabit üstte; dünyalar aşağıdan yukarı dizilir (ilk dünya en altta).
+            // Başlık sabit üstte, menü çubuğu sabit altta; dünyalar aşağıdan yukarı dizilir (ilk dünya en altta).
             VStack(spacing: 0) {
                 header
                 ScrollViewReader { proxy in
                     ScrollView {
                         stops
                             .padding(.top, 20)
-                            .padding(.bottom, 40)
+                            .padding(.bottom, 24)
                     }
+                    .scrollPosition(id: $focusedID, anchor: .center)
                     .defaultScrollAnchor(.bottom)
                     .onAppear {
                         if let current = lastUnlockedID { proxy.scrollTo(current, anchor: .center) }
                     }
                 }
+                menuBar
             }
+            .environment(\.colorScheme, scheme)
 
             if let lockedHint {
                 Text(LocalizedStringKey(lockedHint))
@@ -69,6 +85,7 @@ struct WorldMapView: View {
                     .id(announcement.id)
             }
         }
+        .animation(.easeInOut(duration: app.config.ambient.mapFadeSec), value: focusedWorld?.id)
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: lockedHint)
         .animation(.spring(response: 0.4, dampingFraction: 0.75), value: app.announcements.first)
         .toolbar(.hidden, for: .navigationBar)
@@ -113,17 +130,6 @@ struct WorldMapView: View {
             Text("app.title")
                 .font(.system(size: 40, weight: .heavy, design: .rounded))
                 .frame(maxWidth: .infinity)
-                .overlay(alignment: .trailing) {
-                    Button {
-                        isShowingSettings = true
-                    } label: {
-                        Image(systemName: "gearshape.fill")
-                            .font(.title2)
-                            .frame(width: 44, height: 44)
-                    }
-                    .tint(Color(hex: palette?.accent ?? "#888888"))
-                    .accessibilityLabel(Text("settings.title"))
-                }
             HStack(spacing: 6) {
                 Image(systemName: store.goldenBoardEarned ? "crown.fill" : "star.fill")
                     .foregroundStyle(.yellow)
@@ -136,19 +142,27 @@ struct WorldMapView: View {
             .background(.background.opacity(0.7), in: Capsule())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("map.stars.a11y \(store.totalStars) \(store.maxStars)"))
-
-            HStack(spacing: 10) {
-                menuButton("map.tasks", icon: "checklist", badge: store.dailyTasks.tasks.filter { !$0.isDone }.count) { sheet = .tasks }
-                menuButton("map.gift", icon: "gift.fill", badge: store.canClaimLoginGift ? 1 : 0) { sheet = .gift }
-                menuButton("map.album", icon: "books.vertical.fill", badge: 0) { sheet = .album }
-            }
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 8)
     }
 
-    /// Her durak kendi satırında (kaydırma hedefi olabilsin diye), yatayda yol boyunca kaydırılır.
+    /// Alttaki sabit menü: başparmağın eriştiği yerde, haritanın neresinde olunursa olunsun görünür.
+    /// Tek buzlu cam yüzey budur (harita kayarken altından geçer).
+    private var menuBar: some View {
+        HStack(spacing: 4) {
+            menuButton("map.tasks", icon: "checklist", badge: store.dailyTasks.tasks.filter { !$0.isDone }.count) { sheet = .tasks }
+            menuButton("map.gift", icon: "gift.fill", badge: store.canClaimLoginGift ? 1 : 0) { sheet = .gift }
+            menuButton("map.album", icon: "books.vertical.fill", badge: 0) { sheet = .album }
+            menuButton("settings.title", icon: "gearshape.fill", badge: 0) { isShowingSettings = true }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 8)
+        .background(.bar, ignoresSafeAreaEdges: .bottom)
+    }
+
+    /// Menü çubuğundaki düğme: simge ve ad; sayı rozeti yalnızca bekleyen iş varken (görev, hediye).
     private func menuButton(_ title: LocalizedStringKey, icon: String, badge: Int, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 4) {
@@ -157,8 +171,8 @@ struct WorldMapView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .background(.background.opacity(0.7), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .contentShape(Rectangle())
             .overlay(alignment: .topTrailing) {
                 if badge > 0 {
                     Text(verbatim: "\(badge)")
@@ -174,6 +188,7 @@ struct WorldMapView: View {
         .tint(Color(hex: palette?.accent ?? "#888888"))
     }
 
+    /// Her durak kendi satırında (kaydırma hedefi olabilsin diye), yatayda yol boyunca kaydırılır.
     private var stops: some View {
         VStack(spacing: 0) {
             ForEach(Array(app.worlds.enumerated()).reversed(), id: \.element.id) { index, world in
@@ -199,6 +214,7 @@ struct WorldMapView: View {
                 .id(world.id)
             }
         }
+        .scrollTargetLayout()
         .background {
             GeometryReader { geometry in
                 trail(width: geometry.size.width)
