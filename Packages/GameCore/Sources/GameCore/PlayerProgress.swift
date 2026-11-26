@@ -20,8 +20,8 @@ public struct ProgressUpdate: Equatable, Sendable {
 /// - Toplam yıldız sabit değildir, mevcut dünya sayısından hesaplanır.
 /// - Bütün yıldızları toplayan altın tahtayı kazanır; sonradan dünya eklense de ödül geri alınmaz.
 public struct PlayerProgress: Hashable, Codable, Sendable {
-    public private(set) var worlds: [String: WorldRecord] = [:]
-    public private(set) var goldenBoardEarned = false
+    public internal(set) var worlds: [String: WorldRecord] = [:]
+    public internal(set) var goldenBoardEarned = false
 
     public init() {}
 

@@ -307,6 +307,12 @@
       }
     ]
   },
+  "cloudSync": {
+    "containerID": "iCloud.com.burakaydin.doublo",
+    "recordType": "Progress",
+    "recordName": "progress",
+    "pushDelaySec": 8
+  },
   "gameCenter": {
     "enabled": false,
     "worldLeaderboardPrefix": "com.burakaydin.doublo.lb.",

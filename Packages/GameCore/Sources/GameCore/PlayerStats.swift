@@ -1,11 +1,11 @@
 /// Başarımlar için kalıcı sayaçlar (belge 9.4). Hiç azalmaz.
 public struct PlayerStats: Hashable, Codable, Sendable {
-    public private(set) var merges = 0
+    public internal(set) var merges = 0
     /// Oluşturulan taçlı (en yüksek seviye) karakter sayısı.
-    public private(set) var crowns = 0
-    public private(set) var dailyTasksCompleted = 0
+    public internal(set) var crowns = 0
+    public internal(set) var dailyTasksCompleted = 0
     /// Kullanılan güçlendiriciler: geri al ve ikinci şans.
-    public private(set) var powerUpsUsed = 0
+    public internal(set) var powerUpsUsed = 0
 
     public init() {}
 

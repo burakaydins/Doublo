@@ -232,13 +232,13 @@ public struct DailyTaskBoard: Hashable, Codable, Sendable {
 
 /// 7 günlük seri (belge 9.2): art arda gelince ödül büyür, bir gün kaçarsa seri başa döner.
 public struct LoginStreak: Hashable, Codable, Sendable {
-    public private(set) var lastClaimDay: Int?
+    public internal(set) var lastClaimDay: Int?
     /// Son alınan ödülün sırası (0'dan başlar).
-    public private(set) var lastIndex: Int = -1
+    public internal(set) var lastIndex: Int = -1
     /// Ödülün reklamla ikiye katlandığı gün (günde bir kez).
-    public private(set) var doubledDay: Int?
+    public internal(set) var doubledDay: Int?
     /// Art arda giriş günü sayısı; ödül döngüsü gibi başa dönmez (başarım, belge 9.4).
-    public private(set) var streak: Int = 0
+    public internal(set) var streak: Int = 0
 
     public init() {}
 
@@ -297,7 +297,7 @@ public struct LoginStreak: Hashable, Codable, Sendable {
 
 /// Keşfedilen karakterler (belge 9.3): dünya → oluşturulmuş seviyeler.
 public struct CharacterCollection: Hashable, Codable, Sendable {
-    public private(set) var discovered: [String: Set<Int>] = [:]
+    public internal(set) var discovered: [String: Set<Int>] = [:]
 
     public init() {}
 

@@ -13,12 +13,18 @@ final class ProgressStore {
     @ObservationIgnored private let persistence: PersistenceService
     @ObservationIgnored private var games: [String: GameState]
     private(set) var progress: PlayerProgress
-    private(set) var inventory: Inventory
+    private(set) var inventory: Inventory {
+        didSet { if inventory != oldValue { inventoryUpdatedAt = Date().timeIntervalSince1970 } }
+    }
+    /// Envanterin son değiştiği an; iCloud birleşmesinde son güncellenen envanter alınır.
+    @ObservationIgnored private var inventoryUpdatedAt: Double
     private(set) var dailyTasks: DailyTaskBoard
     private(set) var loginStreak: LoginStreak
     private(set) var collection: CharacterCollection
     private(set) var stats: PlayerStats
     private(set) var adPacing: AdPacing
+    /// Her kayıttan sonra çağrılır (iCloud eşitlemesi buluta yazmayı planlar).
+    @ObservationIgnored var onWrite: (() -> Void)?
 
     init(persistence: PersistenceService, worlds: [WorldDefinition], rules: Rules, engagement: EngagementRules) {
         self.persistence = persistence
@@ -28,6 +34,7 @@ final class ProgressStore {
         let saved = persistence.load()
         games = saved.currentGames
         inventory = saved.inventory ?? Inventory(rules: engagement)
+        inventoryUpdatedAt = saved.inventoryUpdatedAt ?? 0
         loginStreak = saved.loginStreak ?? LoginStreak()
         collection = saved.collection ?? CharacterCollection.seeded(from: saved.currentGames)
         adPacing = saved.adPacing ?? AdPacing()
@@ -177,9 +184,32 @@ final class ProgressStore {
     var starsPerWorld: Int { rules.starThresholds.count }
     var goldenBoardEarned: Bool { progress.goldenBoardEarned }
 
+    // MARK: - iCloud eşitlemesi
+
+    /// Cihazlar arasında eşitlenen kalıcı ilerleme (devam eden oyunlar, görevler, reklam sıklığı hariç).
+    var syncSnapshot: SyncSnapshot {
+        SyncSnapshot(progress: progress, stats: stats, collection: collection, loginStreak: loginStreak,
+                     inventory: inventory, inventoryUpdatedAt: inventoryUpdatedAt)
+    }
+
+    /// Birleştirilmiş kaydı uygular. Yıldız ya da albüm büyüdüyse `true` (geri yükleme duyurusu için).
+    @discardableResult
+    func apply(_ snapshot: SyncSnapshot) -> Bool {
+        let grew = snapshot.progress.totalStars > progress.totalStars || snapshot.collection.count > collection.count
+        progress = snapshot.progress
+        stats = snapshot.stats
+        collection = snapshot.collection
+        loginStreak = snapshot.loginStreak
+        inventory = snapshot.inventory
+        inventoryUpdatedAt = snapshot.inventoryUpdatedAt
+        write()
+        return grew
+    }
+
     private func write() {
         persistence.save(SaveData(currentGames: games, progress: progress, legacyBestScores: nil, inventory: inventory,
                                   dailyTasks: dailyTasks, loginStreak: loginStreak, collection: collection,
-                                  adPacing: adPacing, stats: stats))
+                                  adPacing: adPacing, stats: stats, inventoryUpdatedAt: inventoryUpdatedAt))
+        onWrite?()
     }
 }

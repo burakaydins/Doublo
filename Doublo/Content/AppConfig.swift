@@ -208,6 +208,14 @@ struct AppConfig: Sendable {
         let secondChancePerRewardedAd: Int
     }
 
+    /// iCloud eşitlemesi (belge Bölüm 15): CloudKit kapsayıcısı, kayıt adı, buluta yazmadan önce bekleme.
+    struct CloudSync: Decodable, Sendable {
+        let containerID: String
+        let recordType: String
+        let recordName: String
+        let pushDelaySec: Double
+    }
+
     struct Store: Decodable, Sendable {
         let removeAdsProductID: String
     }
@@ -230,6 +238,7 @@ struct AppConfig: Sendable {
     let haptics: Haptics
     let audio: Audio
     let gameCenter: GameCenter
+    let cloudSync: CloudSync
     let adRules: AdRules
     let ads: Ads
     let rewards: Rewards
@@ -246,6 +255,7 @@ struct AppConfig: Sendable {
         let haptics: Haptics
         let audio: Audio
         let gameCenter: GameCenter
+        let cloudSync: CloudSync
         let ads: Ads
         let rewards: Rewards
         let store: Store
@@ -265,6 +275,7 @@ struct AppConfig: Sendable {
         haptics = file.haptics
         audio = file.audio
         gameCenter = file.gameCenter
+        cloudSync = file.cloudSync
         adRules = try AdRules(gameConfigJSON: data)
         ads = file.ads
         rewards = file.rewards

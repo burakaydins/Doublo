@@ -5,6 +5,7 @@ struct RootView: View {
     @State private var app: AppModel?
     @State private var loadFailed = false
     @State private var path: [String] = []
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -21,6 +22,13 @@ struct RootView: View {
                 ContentUnavailableView("error.load", systemImage: "exclamationmark.triangle")
             } else {
                 ProgressView()
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background: app?.cloud.flush()
+            case .active: Task { await app?.cloud.sync() }
+            default: break
             }
         }
         .task {

@@ -57,8 +57,17 @@ struct WorldMapView: View {
                         self.lockedHint = nil
                     }
             }
+
+            // Haritada sadece iCloud geri yükleme duyurusu; oyun duyuruları oyun ekranında.
+            if let announcement = app.announcements.first, announcement == .cloudRestored {
+                AnnouncementBanner(announcement: announcement, app: app)
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .id(announcement.id)
+            }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: lockedHint)
+        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: app.announcements.first)
         .toolbar(.hidden, for: .navigationBar)
         .sheet(item: $sheet) { which in
             switch which {

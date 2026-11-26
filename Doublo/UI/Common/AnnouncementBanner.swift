@@ -58,6 +58,10 @@ struct AnnouncementBanner: View {
             Image(systemName: "wifi.exclamationmark")
                 .font(.system(size: 30))
                 .foregroundStyle(.secondary)
+        case .cloudRestored:
+            Image(systemName: "icloud.and.arrow.down.fill")
+                .font(.system(size: 30))
+                .foregroundStyle(.blue)
         }
     }
 
@@ -69,6 +73,7 @@ struct AnnouncementBanner: View {
         case .dailyBonus: Text("task.bonus.title")
         case .newCharacter: Text("album.new.title")
         case .adUnavailable: Text("ad.unavailable.title")
+        case .cloudRestored: Text("cloud.restored.title")
         }
     }
 
@@ -89,6 +94,8 @@ struct AnnouncementBanner: View {
             Text(LocalizedStringKey(app.world(id: worldID)?.character(forLevel: level)?.nameKey ?? ""))
         case .adUnavailable:
             Text("ad.unavailable.subtitle")
+        case .cloudRestored:
+            Text("cloud.restored.subtitle")
         }
     }
 }

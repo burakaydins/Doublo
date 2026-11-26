@@ -17,6 +17,8 @@ struct SaveData: Codable, Sendable {
     var adPacing: AdPacing?
     /// M10: başarım sayaçları; eski kayıtlarda yok, sıfırdan başlar.
     var stats: PlayerStats?
+    /// M10: envanterin son değiştiği an (iCloud birleşmesi); eski kayıtlarda yok.
+    var inventoryUpdatedAt: Double?
 
     private enum CodingKeys: String, CodingKey {
         case currentGames
@@ -28,6 +30,7 @@ struct SaveData: Codable, Sendable {
         case collection
         case adPacing
         case stats
+        case inventoryUpdatedAt
     }
 }
 

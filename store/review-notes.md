@@ -3,7 +3,7 @@
 App Store Connect → Version → **App Review Information**.
 - Sign-in required: **No** (demo hesabı gerekmez).
 - Contact: kullanıcının adı, telefonu, e-postası (App Store Connect'e kendisi girer).
-- Notes alanına aşağıdaki İngilizce metin yapıştırılır. Köşeli parantezli paragraf, hesap (Apple/Google girişi) adımı bitip o derlemede varsa kalır; yoksa silinir.
+- Notes alanına aşağıdaki İngilizce metin yapıştırılır. Hesap ve giriş yok; ilerleme iCloud (CloudKit) ile kendiliğinden eşitlenir.
 
 ---
 
@@ -11,7 +11,7 @@ Thank you for reviewing Doublo.
 
 ACCOUNT / SIGN-IN
 No account is needed. The whole game is playable without signing in. Game Center sign-in is optional; if the player declines, the game works normally without leaderboards and achievements.
-[Sign in with Apple or Google is optional and only used to sync progress between devices. It is in Settings > Account. An account can be deleted in the app from Settings > Account > Delete Account.]
+Progress syncs between the player's devices through their own private iCloud database (CloudKit), using the Apple Account already on the device. There is no sign-in screen and no account is created in the app, so there is no account to delete. Syncing can be turned off in Settings > Sync with iCloud.
 
 PARENTAL GATE
 Before the in-app purchase, the app shows a parental gate: a multiplication question, for example "14 × 6 = ?". Type the answer (84 in this example) and tap Continue. The gate is on by default. It can be turned off in Settings > Parental gate, which also asks the question first. "Restore Purchases" is not behind the gate.

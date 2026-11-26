@@ -23,4 +23,4 @@ Toplanmayanlar: Contact Info, Health, Financial Info (satın almayı Apple yöne
 - Uygulamanın gizlilik bildirimi: `Doublo/PrivacyInfo.xcprivacy` (UserDefaults: CA92.1, sistem açılış zamanı: 35F9.1; izleme yok). Google SDK'sı kendi bildirimini getirir.
 - AdMob hesabı açılınca AdMob panelinde de "Uygulama gizlilik" ayarları bu tabloyla uyumlu olmalı.
 - Yayından önce Google'ın sayfası tekrar kontrol edilmeli; SDK sürümü değişirse liste değişebilir.
-- M10 denetimi: tablo Google'ın açıklamasıyla uyumlu. Game Center Apple'ın hizmetidir, beyan gerekmez. Apple/Google girişi (Firebase) eklenince bu tabloya hesap verileri (e-posta ya da kullanıcı kimliği, oyun ilerlemesi; "App Functionality", kimliğe bağlı) eklenecek.
+- M10 denetimi: tablo Google'ın açıklamasıyla uyumlu. Game Center Apple'ın hizmetidir, beyan gerekmez. İlerleme eşitlemesi CloudKit ile oyuncunun kendi özel iCloud veritabanında; veri geliştiriciye ulaşmaz, bu yüzden tabloya bir şey eklenmez (kullanıcı kararı, M10).

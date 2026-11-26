@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Oyuncu tercihleri (ses, müzik, titreşim, ebeveyn kilidi). `UserDefaults`'ta saklanır.
+/// Oyuncu tercihleri (ses, müzik, titreşim, ebeveyn kilidi, iCloud). `UserDefaults`'ta saklanır.
 @MainActor
 @Observable
 final class SettingsStore {
@@ -11,6 +11,8 @@ final class SettingsStore {
         static let haptics = "settings.hapticsEnabled"
         static let goldenBoard = "settings.goldenBoardEnabled"
         static let parentalGate = "settings.parentalGateEnabled"
+        static let iCloudSync = "settings.iCloudSyncEnabled"
+        static let restoreNoticeShown = "sync.restoreNoticeShown"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -25,13 +27,24 @@ final class SettingsStore {
     /// Satın almadan önce ebeveyn kilidi sorusu (belge 8.3). Varsayılan açık.
     var parentalGateEnabled: Bool { didSet { defaults.set(parentalGateEnabled, forKey: Key.parentalGate) } }
 
+    /// İlerleme iCloud ile eşitlensin mi (belge Bölüm 15). Varsayılan açık.
+    var iCloudSyncEnabled: Bool { didSet { defaults.set(iCloudSyncEnabled, forKey: Key.iCloudSync) } }
+
+    /// "iCloud'dan geri yüklendi" duyurusu bu cihazda bir kez gösterilir.
+    var restoreNoticeShown: Bool {
+        get { defaults.bool(forKey: Key.restoreNoticeShown) }
+        set { defaults.set(newValue, forKey: Key.restoreNoticeShown) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        defaults.register(defaults: [Key.sound: true, Key.music: true, Key.haptics: true, Key.goldenBoard: true, Key.parentalGate: true])
+        defaults.register(defaults: [Key.sound: true, Key.music: true, Key.haptics: true, Key.goldenBoard: true, Key.parentalGate: true,
+                                     Key.iCloudSync: true])
         soundEnabled = defaults.bool(forKey: Key.sound)
         musicEnabled = defaults.bool(forKey: Key.music)
         hapticsEnabled = defaults.bool(forKey: Key.haptics)
         goldenBoardEnabled = defaults.bool(forKey: Key.goldenBoard)
         parentalGateEnabled = defaults.bool(forKey: Key.parentalGate)
+        iCloudSyncEnabled = defaults.bool(forKey: Key.iCloudSync)
     }
 }

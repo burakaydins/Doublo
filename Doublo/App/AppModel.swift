@@ -15,6 +15,8 @@ final class AppModel {
         case newCharacter(world: String, level: Int)
         /// Ödüllü reklam şu an yok.
         case adUnavailable
+        /// Bu cihazda ilk kez iCloud'dan önceki ilerleme geldi.
+        case cloudRestored
 
         var id: String {
             switch self {
@@ -24,6 +26,7 @@ final class AppModel {
             case .dailyBonus: "bonus"
             case .newCharacter(let world, let level): "char.\(world).\(level)"
             case .adUnavailable: "ad.unavailable"
+            case .cloudRestored: "cloud.restored"
             }
         }
     }
@@ -38,6 +41,8 @@ final class AppModel {
     /// Reklam ve satın alma (belge 8). Ekranlar bunları gözlemler (fiyat, reklamsız durum).
     let ads: AdService
     let purchases: PurchaseService
+    /// iCloud ile cihazlar arası ilerleme (belge Bölüm 15).
+    let cloud: CloudSyncService
     /// Bu oturumda en az bir birleşme yapıldı mı (ilk birleşme başarımı için).
 
     /// Sırayla gösterilecek duyurular.
@@ -55,12 +60,22 @@ final class AppModel {
         if let sample = ScreenshotMode.persistence(worlds: worlds, config: config) { persistence = sample }
         #endif
         store = ProgressStore(persistence: persistence, worlds: worlds, rules: config.rules, engagement: config.engagement)
+        cloud = CloudSyncService(config: config.cloudSync, store: store, settings: settings)
         haptics = CoreHapticsService(config: config.haptics, settings: settings)
         audio = SynthAudioService(config: config.audio, settings: settings)
         gameCenter = config.gameCenter.enabled ? GameKitService(config: config.gameCenter) : DisabledGameCenterService()
         gameCenter.authenticate()
         ads = GoogleAdService(units: config.ads.units)
         purchases = StoreKitPurchaseService(productID: config.store.removeAdsProductID)
+        cloud.onRestore = { [weak self] in
+            self?.announcements.append(.cloudRestored)
+            self?.reportAchievements()
+        }
+        #if DEBUG
+        // Ekran görüntüsü kipindeki örnek kayıt buluta gitmesin.
+        if ScreenshotMode.scene != nil { return }
+        #endif
+        cloud.start()
     }
 
     /// Açılışta: satın alımlar, rıza formu (UMP) ve reklam SDK'sı.

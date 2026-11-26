@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Ayarlar: ses, titreşim, altın tahta, reklamsız paket, geri yükleme, ebeveyn kilidi, gizlilik seçenekleri.
+/// Ayarlar: ses, titreşim, altın tahta, iCloud eşitlemesi, reklamsız paket, geri yükleme, ebeveyn kilidi, gizlilik seçenekleri.
 struct SettingsView: View {
     let app: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -28,6 +28,21 @@ struct SettingsView: View {
                             Label("settings.goldenBoard", systemImage: "crown.fill")
                         }
                     }
+                }
+
+                Section {
+                    Toggle(isOn: Binding(get: { settings.iCloudSyncEnabled }, set: { app.cloud.setEnabled($0) })) {
+                        Label("settings.cloud.toggle", systemImage: "icloud.fill")
+                    }
+                    Label(
+                        app.cloud.status == .active ? "settings.cloud.status.on" : "settings.cloud.status.off",
+                        systemImage: app.cloud.status == .active ? "checkmark.circle.fill" : "iphone"
+                    )
+                    .foregroundStyle(app.cloud.status == .active ? .green : .secondary)
+                } header: {
+                    Text("settings.cloud.header")
+                } footer: {
+                    Text(app.cloud.status == .noAccount ? "settings.cloud.footer.noAccount" : "settings.cloud.footer")
                 }
 
                 Section {
