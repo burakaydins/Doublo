@@ -34,6 +34,9 @@ struct RootView: View {
                 }
                 let model = AppModel(config: config, worlds: worlds)
                 app = model
+                #if DEBUG
+                if ScreenshotMode.scene == .game { path = [ScreenshotMode.world] }
+                #endif
                 await model.startMonetization()
             } catch {
                 loadFailed = true

@@ -69,6 +69,18 @@ struct WorldMapView: View {
         }
         .onAppear {
             app.store.refreshDay()
+            #if DEBUG
+            if let scene = ScreenshotMode.scene {
+                giftOffered = true
+                switch scene {
+                case .album: sheet = .album
+                case .tasks: sheet = .tasks
+                case .gift: sheet = .gift
+                case .game, .map: break
+                }
+                return
+            }
+            #endif
             if !giftOffered && store.canClaimLoginGift {
                 giftOffered = true
                 sheet = .gift

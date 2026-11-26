@@ -599,6 +599,14 @@ art/
 - Uzun dillerde (Almanca, Fransızca, İspanyolca) dünya adı, puan kutusu, alt düğmeler ve albüm adları gerekirse küçülür ya da iki satıra iner.
 - Yazı tipi: sistemin yuvarlak yazı tipi (Çince, Japonca, Korece'de iOS'un kendi yazı tipine geçer). Bölüm 15'teki yazı tipi konusu açık kalıyor.
 
+
+**M9 notları (kullanıcı onayıyla):**
+- İkon: "Tahtadan Çıkan" — 4x4 tahtanın ortasında taçlı sarı karakter, dört köşede farklı renkli karakterler. Hiçbir dünyaya bağlı değil, ışıltı yok. Figma'da çizildi ("Doublo — App Icon"), çıktı `store/icon/`.
+- İlk sürüm sadece iPhone. Gizlilik bildirimi `Doublo/PrivacyInfo.xcprivacy`, App Store gizlilik etiketleri `store/privacy-labels.md`, Google'ın SKAdNetwork listesi `DoubloInfo.plist`'te.
+- Mağaza metinleri 11 dilde: kaynak `store/metadata_source.py` (çalıştırınca `store/metadata/<dil>/` dosyalarını yazar ve uzunlukları kontrol eder). Oyun "herkes için bulmaca" diye anlatılır; dünya sayısı, Game Center ve başka uygulama adları ("2048") yazılmaz.
+- Ekran görüntüleri: geliştirme sürümünde `-screenshot <sahne>` ile açılan örnek sahneler (`Doublo/App/ScreenshotMode.swift`, kayıt diske yazılmaz). `scripts/screenshots.sh` 11 dilde 6'şar görsel çeker ve başlıklı mağaza görseline çevirir (6,9", 1320 x 2868). Görseller Git'e girmez; betikle yeniden üretilir.
+- Gizlilik politikası ve destek sayfası metinleri `store/site/` (Türkçe + İngilizce). Yayın yeri kullanıcı kararını bekliyor (Bölüm 15).
+
 ---
 
 ## 15. Açık konular

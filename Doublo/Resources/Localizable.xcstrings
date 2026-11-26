@@ -21023,7 +21023,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create %2$@ %1$lld times in %3$@"
+            "value": "Create %1$lld× %2$@ in %3$@"
           }
         },
         "tr": {
@@ -21041,25 +21041,25 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crea %2$@ %1$lld veces en %3$@"
+            "value": "Crea %1$lld× %2$@ en %3$@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crée %2$@ %1$lld fois dans %3$@"
+            "value": "Crée %1$lld× %2$@ dans %3$@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crea %2$@ %1$lld volte in %3$@"
+            "value": "Crea %1$lld× %2$@ in %3$@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crie %2$@ %1$lld vezes em %3$@"
+            "value": "Crie %1$lld× %2$@ em %3$@"
           }
         },
         "ja": {

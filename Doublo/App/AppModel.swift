@@ -51,7 +51,11 @@ final class AppModel {
         self.worlds = worlds
         let settings = SettingsStore()
         self.settings = settings
-        store = ProgressStore(persistence: FilePersistenceService(), worlds: worlds, rules: config.rules, engagement: config.engagement)
+        var persistence: PersistenceService = FilePersistenceService()
+        #if DEBUG
+        if let sample = ScreenshotMode.persistence(worlds: worlds, config: config) { persistence = sample }
+        #endif
+        store = ProgressStore(persistence: persistence, worlds: worlds, rules: config.rules, engagement: config.engagement)
         haptics = CoreHapticsService(config: config.haptics, settings: settings)
         audio = SynthAudioService(config: config.audio, settings: settings)
         gameCenter = config.gameCenter.enabled ? GameKitService(config: config.gameCenter) : DisabledGameCenterService()
@@ -62,6 +66,10 @@ final class AppModel {
 
     /// Açılışta: satın alımlar, rıza formu (UMP) ve reklam SDK'sı.
     func startMonetization() async {
+        #if DEBUG
+        // Ekran görüntüsü kipinde rıza formu ve izin penceresi sahnenin önüne çıkmasın.
+        if ScreenshotMode.scene != nil { return }
+        #endif
         await purchases.start()
         await ads.start()
     }
