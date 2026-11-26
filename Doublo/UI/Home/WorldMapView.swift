@@ -182,6 +182,7 @@ struct WorldMapView: View {
                     stars: store.stars(in: world.id),
                     maxStars: store.starsPerWorld,
                     isUnlocked: store.isUnlocked(world.id),
+                    isCrowned: store.isCrowned(world.id),
                     isNew: app.newlyUnlocked.contains(world.id),
                     size: Self.stopSize
                 ) {
@@ -245,6 +246,8 @@ private struct WorldStop: View {
     let stars: Int
     let maxStars: Int
     let isUnlocked: Bool
+    /// Son seviye karakter oluşturuldu: durağın sol üstünde taç (yıldızlardan ayrı hedef).
+    let isCrowned: Bool
     let isNew: Bool
     let size: CGFloat
     let action: () -> Void
@@ -272,6 +275,16 @@ private struct WorldStop: View {
                     }
                 }
                 .frame(width: size, height: size)
+                .overlay(alignment: .topLeading) {
+                    if isCrowned {
+                        Image(systemName: "crown.fill")
+                            .font(.system(size: size * 0.22, weight: .bold))
+                            .foregroundStyle(.yellow)
+                            .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+                            .offset(x: -4, y: -6)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .overlay(alignment: .topTrailing) {
                     if isNew {
                         Text("map.new")
@@ -308,6 +321,7 @@ private struct WorldStop: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
+        .accessibilityValue(isCrowned ? Text("map.crowned.a11y") : Text(verbatim: ""))
         .accessibilityAddTraits(.isButton)
         .onAppear {
             // Hareketi Azalt açıkken rozet sabit durur (sürekli zıplama yok).

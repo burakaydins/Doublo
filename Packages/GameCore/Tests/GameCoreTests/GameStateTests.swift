@@ -74,9 +74,11 @@ struct GameStateTests {
     }
 
     @Test func geriAlinsaBileYildizKalir() throws {
-        let max7 = 7
+        // İlk yıldız eşiğinin bir altındaki iki karakter birleşince eşik seviyesi oluşur.
+        let first = rules.starThresholds[0]
+        let below = first - 1
         var game = GameState(board: Board.make([
-            [6, 6, 0, 0],
+            [below, below, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0]
@@ -84,11 +86,11 @@ struct GameStateTests {
         let resultOpt = game.move(.left, rules: rules)
         let result = try #require(resultOpt)
         #expect(result.newStars == 1)
-        #expect(game.maxLevelReached == max7)
+        #expect(game.maxLevelReached == first)
         let undone = game.undo()
         #expect(undone)
-        #expect(game.board.maxLevel == 6)
-        #expect(game.maxLevelReached == max7)
+        #expect(game.board.maxLevel == below)
+        #expect(game.maxLevelReached == first)
         #expect(game.stars(rules: rules) == 1)
     }
 

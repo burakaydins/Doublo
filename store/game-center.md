@@ -48,7 +48,7 @@ Toplam yıldız en fazla 60'tır (20 dünya × 3 yıldız). İstersen Score Rang
 
 Hepsi: **Hidden: No**, **Achievable More Than Once: No**.
 Her başarım için **görsel zorunlu**: `store/game-center/achievements/` altındaki 1024 x 1024 PNG'ler (`cd art && python3 achievements.py` ile üretilir).
-Puanlar öneridir; toplam 1000'i geçemez. Burada toplam 850, sonraki başarımlar için 150 kalır.
+Puanlar öneridir. Apple kuralı: bir başarım en çok 100 puan, uygulamanın toplamı en çok 1000. Bu tabloda 700; sonraki başarımlar 140, taçlı dünyalar 160; genel toplam 1000.
 
 | # | Achievement ID | Reference Name | Eşik | Puan | Görsel |
 |---|---|---|---|---|---|
@@ -56,13 +56,13 @@ Puanlar öneridir; toplam 1000'i geçemez. Burada toplam 850, sonraki başarıml
 | 2 | `com.burakaydin.doublo.ach.firstStar` | First Star | 1 yıldız | 10 | `firstStar.png` |
 | 3 | `com.burakaydin.doublo.ach.worlds5` | Worlds 5 | 5 dünya açık | 40 | `worlds5.png` |
 | 4 | `com.burakaydin.doublo.ach.worlds10` | Worlds 10 | 10 dünya açık | 80 | `worlds10.png` |
-| 5 | `com.burakaydin.doublo.ach.worlds20` | Worlds 20 | 20 dünya açık | 150 | `worlds20.png` |
+| 5 | `com.burakaydin.doublo.ach.worlds20` | Worlds 20 | 20 dünya açık | 100 | `worlds20.png` |
 | 6 | `com.burakaydin.doublo.ach.firstCrown` | First Crown | 1 taçlı karakter (seviye 11) | 40 | `firstCrown.png` |
 | 7 | `com.burakaydin.doublo.ach.stars30` | Stars 30 | 30 yıldız | 80 | `stars30.png` |
-| 8 | `com.burakaydin.doublo.ach.stars60` | Stars 60 | 60 yıldız | 150 | `stars60.png` |
+| 8 | `com.burakaydin.doublo.ach.stars60` | Stars 60 | 60 yıldız | 100 | `stars60.png` |
 | 9 | `com.burakaydin.doublo.ach.collection50` | Collection 50 | Albümde 50 karakter | 40 | `collection50.png` |
 | 10 | `com.burakaydin.doublo.ach.collection110` | Collection 110 | Albümde 110 karakter | 80 | `collection110.png` |
-| 11 | `com.burakaydin.doublo.ach.collection220` | Collection 220 | Albümde 220 karakter | 150 | `collection220.png` |
+| 11 | `com.burakaydin.doublo.ach.collection220` | Collection 220 | Albümde 220 karakter | 100 | `collection220.png` |
 | 12 | `com.burakaydin.doublo.ach.login7` | Login Streak 7 | 7 gün art arda giriş | 25 | `login7.png` |
 
 ### Başarım metinleri
@@ -86,9 +86,9 @@ App Store Connect her dil için üç alan ister: Title, Pre-earned Description (
 
 "20 dünya" ve "220 karakter" sayıları başarım metninde durabilir (mağaza açıklamasında dünya sayısı yazılmıyor, belge M9 notu). Yeni dünya eklenince bu başarımlar değişmez (belge 9.4).
 
-### Sonraki başarımlar (görseller hazır, sayaç kodu bekliyor)
+### Sonraki başarımlar (sayaçlar oyunda)
 
-Bunlar App Store Connect'e **oyun kodu sayaçları ekledikten sonra** girilir (belge Bölüm 15). Puanlar eklenince toplam 990 olur.
+Sayaçlar oyunda hazır; bunlar da App Store Connect'e girilir. 
 
 | # | Achievement ID | Reference Name | Eşik | Puan | Görsel |
 |---|---|---|---|---|---|
@@ -99,6 +99,10 @@ Bunlar App Store Connect'e **oyun kodu sayaçları ekledikten sonra** girilir (b
 | 17 | `com.burakaydin.doublo.ach.login30` | Login Streak 30 | 30 gün art arda giriş | 25 | `login30.png` |
 | 18 | `com.burakaydin.doublo.ach.dailyTasks10` | Daily Tasks 10 | 10 günlük görev tamamlama | 15 | `dailyTasks10.png` |
 | 19 | `com.burakaydin.doublo.ach.powerUps10` | Power-ups 10 | 10 güçlendirici kullanma | 10 | `powerUps10.png` |
+| 20 | `com.burakaydin.doublo.ach.crownedWorlds1` | Crowned Worlds 1 | 1 dünyada taçlı karakter | 10 | `crownedWorlds1.png` |
+| 21 | `com.burakaydin.doublo.ach.crownedWorlds5` | Crowned Worlds 5 | 5 dünyada taçlı karakter | 30 | `crownedWorlds5.png` |
+| 22 | `com.burakaydin.doublo.ach.crownedWorlds10` | Crowned Worlds 10 | 10 dünyada taçlı karakter | 50 | `crownedWorlds10.png` |
+| 23 | `com.burakaydin.doublo.ach.crownedWorlds20` | Crowned Worlds 20 | 20 dünyada taçlı karakter | 70 | `crownedWorlds20.png` |
 
 | # | English: Title / Pre-earned / Earned | Türkçe: Başlık / Kazanmadan önce / Kazanınca |
 |---|---|---|
@@ -109,6 +113,10 @@ Bunlar App Store Connect'e **oyun kodu sayaçları ekledikten sonra** girilir (b
 | 17 | Best Friend / Play 30 days in a row. / You played 30 days in a row! | En Yakın Dost / 30 gün art arda oyna. / 30 gün art arda oynadın! |
 | 18 | Task Master / Complete 10 daily tasks. / You completed 10 daily tasks! | Görev Ustası / 10 günlük görev tamamla. / 10 günlük görev tamamladın! |
 | 19 | Power Player / Use 10 power-ups. / You used 10 power-ups! | Güç Oyuncusu / 10 güçlendirici kullan. / 10 güçlendirici kullandın! |
+| 20 | Royal World / Create a crowned character in a world. / A world got its crown! | Taçlı Dünya / Bir dünyada taçlı karakter oluştur. / Bir dünya tacını aldı! |
+| 21 | Five Crowns / Crown 5 worlds. / You crowned 5 worlds! | Beş Taç / 5 dünyayı taçlandır. / 5 dünyayı taçlandırdın! |
+| 22 | Ten Crowns / Crown 10 worlds. / You crowned 10 worlds! | On Taç / 10 dünyayı taçlandır. / 10 dünyayı taçlandırdın! |
+| 23 | Crown of Worlds / Crown all 20 worlds. / You crowned every world! | Dünyaların Tacı / 20 dünyanın hepsini taçlandır. / Bütün dünyaları taçlandırdın! |
 
 ## Açıldıktan sonra deneme
 1. `GameConfig.json` → `gameCenter.enabled: true`.

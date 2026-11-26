@@ -5,13 +5,15 @@ import Testing
 struct StarsTests {
     @Test func esiklereGoreYildiz() {
         let t = rules.starThresholds
-        #expect(t == [7, 9, 11])
+        // Eşikler yapılandırmadan gelir (artan sırada, son eşik en fazla son seviye).
+        #expect(t.count == 3 && t == t.sorted() && t.last! <= rules.maxLevel)
         #expect(Stars.count(forMaxLevel: 1, thresholds: t) == 0)
-        #expect(Stars.count(forMaxLevel: 6, thresholds: t) == 0)
-        #expect(Stars.count(forMaxLevel: 7, thresholds: t) == 1)
-        #expect(Stars.count(forMaxLevel: 8, thresholds: t) == 1)
-        #expect(Stars.count(forMaxLevel: 9, thresholds: t) == 2)
-        #expect(Stars.count(forMaxLevel: 11, thresholds: t) == 3)
+        #expect(Stars.count(forMaxLevel: t[0] - 1, thresholds: t) == 0)
+        #expect(Stars.count(forMaxLevel: t[0], thresholds: t) == 1)
+        #expect(Stars.count(forMaxLevel: t[1] - 1, thresholds: t) == 1)
+        #expect(Stars.count(forMaxLevel: t[1], thresholds: t) == 2)
+        #expect(Stars.count(forMaxLevel: t[2], thresholds: t) == 3)
+        #expect(Stars.count(forMaxLevel: rules.maxLevel, thresholds: t) == 3)
     }
 
     @Test func esiklerDegistirilebilir() {

@@ -184,6 +184,10 @@ final class ProgressStore {
     var starsPerWorld: Int { rules.starThresholds.count }
     var goldenBoardEarned: Bool { progress.goldenBoardEarned }
 
+    /// Dünyanın taçlı (son seviye) karakteri oluşturuldu mu. Albümden okunur: son seviye ancak birleşmeyle oluşur.
+    func isCrowned(_ worldID: String) -> Bool { collection.isDiscovered(world: worldID, level: rules.maxLevel) }
+    var crownedWorldCount: Int { worldOrder.filter(isCrowned).count }
+
     // MARK: - iCloud eşitlemesi
 
     /// Cihazlar arasında eşitlenen kalıcı ilerleme (devam eden oyunlar, görevler, reklam sıklığı hariç).

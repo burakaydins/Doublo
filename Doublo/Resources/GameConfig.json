@@ -11,9 +11,9 @@
   },
   "stars": {
     "thresholds": [
-      7,
-      9,
-      11
+      6,
+      8,
+      10
     ],
     "unlockNextWorldAt": 1
   },
@@ -412,6 +412,26 @@
         "id": "com.burakaydin.doublo.ach.powerUps10",
         "kind": "powerUps",
         "threshold": 10
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.crownedWorlds1",
+        "kind": "crownedWorlds",
+        "threshold": 1
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.crownedWorlds5",
+        "kind": "crownedWorlds",
+        "threshold": 5
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.crownedWorlds10",
+        "kind": "crownedWorlds",
+        "threshold": 10
+      },
+      {
+        "id": "com.burakaydin.doublo.ach.crownedWorlds20",
+        "kind": "crownedWorlds",
+        "threshold": 20
       }
     ]
   },

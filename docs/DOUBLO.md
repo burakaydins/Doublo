@@ -79,15 +79,16 @@ Seviye 11'e ulaşan oyuncu **"Devam et"** diyerek oynamaya devam edebilir. 11 + 
 
 ### 3.3 Yıldız sistemi ve ilerleme
 - Her dünyada **3 yıldız** var:
-  - ⭐ Seviye 7'ye ulaş
-  - ⭐⭐ Seviye 9'a ulaş
-  - ⭐⭐⭐ Seviye 11'e ulaş
+  - ⭐ Seviye 6'ya ulaş
+  - ⭐⭐ Seviye 8'e ulaş
+  - ⭐⭐⭐ Seviye 10'a ulaş
+- **Taç:** Son seviye (11, taçlı karakter) yıldız değil, ayrı bir hedeftir. Oluşturulan dünyanın harita durağına taç işareti gelir (albümden okunur, ayrı kayıt yok). Altın tahta yıldızlara bağlı kalır.
 - Yıldızlar kalıcıdır. Bir kere kazanılan yıldız kaybolmaz. Yıldızı kazandıran hamle geri alınsa bile yıldız kalır.
 - **1 yıldız, sıradaki dünyanın kilidini açar.**
 - Dünya 1 (Meyve) baştan açıktır.
 - Toplam: 20 dünya × 3 yıldız = **60 yıldız** (ilk sürüm). Toplam kodda sabit değil, mevcut dünya sayısından hesaplanır.
 - **Bütün yıldızları toplayan** (ilk sürümde 60) oyuncu özel bir ödül kazanır: **Altın tahta** (bütün dünyalarda kullanılabilen kozmetik tahta).
-- Eşikler (7/9/11) test sonuçlarına göre ayarlanabilir olmalı. Kodda sabit değil, yapılandırmada durmalı.
+- Eşikler (6/8/10, kullanıcı kararı; önce 7/9/11) test sonuçlarına göre ayarlanabilir olmalı. Kodda sabit değil, yapılandırmada durmalı.
 
 ### 3.4 Kaybetme hissi (çocuk ve aile dostu)
 - Ekranda "KAYBETTİN" yazmaz. Karakterler **endişeli yüz** yapar, ekranda "Tahta doldu!" yazar.
@@ -402,7 +403,8 @@ Oyun **ücretsiz**. Gelir üç kaynaktan gelir:
   - 30 / 60 yıldız
   - Koleksiyonda 50 / 110 / 220 karakter
   - 7 gün art arda giriş
-  - Sonraki grup (sayaç kodu bekliyor, Bölüm 15): 100 / 1000 birleşme, 5 / 20 taçlı karakter, 30 gün giriş, 10 günlük görev, 10 güçlendirici
+  - Sonraki grup: 100 / 1000 birleşme, 5 / 20 taçlı karakter, 30 gün giriş, 10 günlük görev, 10 güçlendirici
+  - Taçlı dünyalar: 1 / 5 / 10 / 20 dünyada taçlı karakter (kullanıcı kararı; 1, İlk Taç'tan ayrı tutulur)
 - Başarım eşikleri sabit kilometre taşlarıdır (Game Center başarımları App Store Connect'te sabit tanımlanır). Yeni dünya eklendiğinde mevcut başarımlar değişmez, gerekirse yeni başarımlar (ör. 90 yıldız) eklenir.
 - Game Center girişi **zorunlu değildir**. Giriş yapılmazsa oyun normal çalışır.
 
@@ -643,6 +645,7 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **M10 · Senkronizasyon kuralları:** (kullanıcı kararı) (1) Envanterde son güncellenen kayıt alınır. (2) Devam eden oyunlar buluta gitmez, sadece kalıcı ilerleme. (3) Çıkış yapınca cihazdaki ilerleme kalır. (4) Hesap silinince cihazdaki ilerleme kalır; sadece buluttaki kayıt ve hesap silinir. Yıldız, en iyi skor, albüm, başarım sayaçları ve altın tahta en büyük/birleşim alınarak birleşir; reklam sıklığı cihazda kalır.
 - [x] **M10 · Başarım görselleri:** Claude `art/` stilinde çizer (kullanıcı kararı). Kare zemin, ortada daire rozet, kademeli başarımlarda bronz/gümüş/altın halka, oyunun karakterleri sevinçli yüzle; yazı ve sayı yok. Betik `art/achievements.py`, çıktı `store/game-center/achievements/` (19 adet, 1024 x 1024).
 - [x] **M10 · Yeni başarımların sayaçları:** 7 yeni başarım (`store/game-center.md` 13-19) `GameConfig.json`'da. Kalıcı sayaçlar GameCore `PlayerStats`'ta (birleşme, taçlı karakter, günlük görev, güçlendirici = geri al + ikinci şans); giriş serisi `LoginStreak.streak`, ödül döngüsünden bağımsız, gün atlanınca biter. "İlk Taç" artık oluşturulan seviye 11 karakteri sayıyor. Eski kayıtlarda sayaçlar 0'dan, seri `lastIndex + 1`'den başlar.
+- [x] **M10 · Yıldız eşikleri ve taç:** Yıldızlar 6/8/10. seviyede; 11. seviye haritada taç işareti ve 1/5/10/20 taçlı dünya başarımları (kullanıcı kararı). Game Center puanları en çok 100/başarım ve toplam 1000 kuralına göre yeniden dağıtıldı (`store/game-center.md`).
 - [x] **M10 · Yaş anketi, korku teması:** "None" (kullanıcı kararı). Cadılar dünyasındaki kafatası, hayalet, vampir ve zombi sevimli, korkutucu değil; derece 4+ kalır.
 - [ ] **M10 · Yayın bölgeleri:** Çin anakarası hariç bütün bölgeler (belge Bölüm 11). Fiyat: ücretsiz.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.

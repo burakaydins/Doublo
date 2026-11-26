@@ -124,7 +124,8 @@ final class AppModel {
         let values: [GameCenterAchievement.Kind: Int] = [
             .merges: store.stats.merges, .stars: store.totalStars, .worldsUnlocked: unlocked, .crowns: store.stats.crowns,
             .collection: store.collection.count, .loginStreak: store.loginStreakDays,
-            .dailyTasks: store.stats.dailyTasksCompleted, .powerUps: store.stats.powerUpsUsed
+            .dailyTasks: store.stats.dailyTasksCompleted, .powerUps: store.stats.powerUpsUsed,
+            .crownedWorlds: store.crownedWorldCount
         ]
         let earned = config.gameCenter.achievements.filter { (values[$0.kind] ?? 0) >= $0.threshold }.map(\.id)
         gameCenter.report(achievementIDs: Set(earned))

@@ -113,7 +113,8 @@ def stars60():
 GROUP = [('animal', 5), ('sea', 4), ('sweets', 4), ('plants', 7), ('birds', 7), ('tech', 11), ('music', 6)]
 
 
-def collection(n, ring, bg):
+def collection(n, ring, bg, level=None):
+    """n karakterlik grup; `level` verilirse hepsi o seviyede (taçlı dünyalar için 11)."""
     def draw():
         if n == 3:
             spots = [(512, 380, 300), (350, 620, 290), (674, 620, 290)]
@@ -123,7 +124,8 @@ def collection(n, ring, bg):
             spots = [(512, 512, 250)] + [(512 + 250 * math.cos(a), 512 + 250 * math.sin(a), 190)
                                          for a in [-math.pi / 2 + k * math.pi / 3 for k in range(6)]]
         order = sorted(range(len(spots)), key=lambda i: spots[i][1])
-        return badge(bg, ring, ''.join(char(*GROUP[i], *spots[i], uid=f'g{i}') for i in order), rays=ring == 'gold')
+        return badge(bg, ring, ''.join(char(GROUP[i][0], level or GROUP[i][1], *spots[i], uid=f'g{i}') for i in order),
+                     rays=ring == 'gold')
     return draw
 
 
@@ -168,6 +170,11 @@ ACHIEVEMENTS = [
     ('login30', single('winter', 11, 'gold', SKY)),
     ('dailyTasks10', single('tech', 2, 'silver', MINT)),
     ('powerUps10', single('weather', 8, 'bronze', NIGHT)),
+    # Taçlı dünyalar (son seviye karakteri oluşturulan dünya sayısı)
+    ('crownedWorlds1', single('animal', 11, 'bronze', MINT)),
+    ('crownedWorlds5', collection(3, 'silver', PINK, level=11)),
+    ('crownedWorlds10', collection(5, 'silver', SKY, level=11)),
+    ('crownedWorlds20', collection(7, 'gold', NIGHT, level=11)),
 ]
 
 
