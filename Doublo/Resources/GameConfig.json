@@ -687,6 +687,7 @@
   },
   "store": {
     "removeAdsProductID": "com.burakaydin.doublo.removeads",
+    "appStoreID": "",
     "supportURL": "https://burakaydins.github.io/doublo-site/support.html",
     "privacyURL": "https://burakaydins.github.io/doublo-site/privacy.html"
   },

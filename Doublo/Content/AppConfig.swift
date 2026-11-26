@@ -234,6 +234,8 @@ struct AppConfig: Sendable {
 
     struct Store: Decodable, Sendable {
         let removeAdsProductID: String
+        /// App Store uygulama kimliği (sayı). Boşken Ayarlar'da puanla/paylaş görünmez; kayıt açılınca girilir.
+        let appStoreID: String
         /// Ayarlar > Hakkında bağlantıları (mağaza sayfasındakilerle aynı adresler).
         let supportURL: URL
         let privacyURL: URL

@@ -62,6 +62,14 @@ final class CloudSyncService {
         }
     }
 
+    /// İlerleme sıfırlanınca buluttaki kayıt da silinir; yoksa birleştirme eski ilerlemeyi geri getirirdi.
+    func deleteCloudProgress() async {
+        pushTask?.cancel()
+        lastSynced = nil
+        guard settings.iCloudSyncEnabled, (try? await container.accountStatus()) == .available else { return }
+        _ = try? await container.privateCloudDatabase.deleteRecord(withID: CKRecord.ID(recordName: config.recordName))
+    }
+
     /// Uygulama arka plana geçerken bekleyen değişikliği hemen yazar.
     func flush() {
         guard settings.iCloudSyncEnabled, store.syncSnapshot != lastSynced else { return }

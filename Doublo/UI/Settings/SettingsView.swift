@@ -1,18 +1,22 @@
 import SwiftUI
 
-/// Ayarlar: ses ve titreşim, iCloud eşitlemesi,
-/// reklamsız paket ve geri yükleme, ebeveyn kilidi ve gizlilik seçenekleri, en altta destek, gizlilik politikası ve sürüm.
+/// Ayarlar: en üstte uygulamanın ikonu, renkli adı ve sürümü; sonra ses ve titreşim, dil, iCloud eşitlemesi,
+/// reklamsız paket ve geri yükleme, ebeveyn kilidi, gizlilik seçenekleri ve ilerlemeyi sıfırlama; en altta
+/// nasıl oynanır, puanla, paylaş, destek ve gizlilik politikası. Her satırın simgesi kendi renginde (iOS Ayarlar gibi):
+/// satırlar göz ucuyla ayrılır.
 struct SettingsView: View {
     let app: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var isShowingGate = false
-    /// Kilit geçilince yapılacak iş: satın alma ya da kilidi kapatma.
+    /// Kilit geçilince yapılacak iş: satın alma, kilidi kapatma ya da ilerlemeyi sıfırlama.
     @State private var afterGate: GateAction?
     @State private var isBusy = false
     @State private var message: LocalizedStringKey?
     @State private var isShowingTutorial = false
+    @State private var isConfirmingReset = false
 
-    private enum GateAction { case buy, disableGate }
+    private enum GateAction { case buy, disableGate, reset }
 
     /// "1.0 (1)" biçiminde sürüm ve derleme numarası.
     private static var versionText: String {
@@ -22,20 +26,42 @@ struct SettingsView: View {
         return "\(version) (\(build))"
     }
 
+    /// App Store sayfası: uygulama kimliği yapılandırmada boşsa (kayıt henüz yok) puanla/paylaş görünmez.
+    private var storeURL: URL? {
+        let id = app.config.store.appStoreID
+        return id.isEmpty ? nil : URL(string: "https://apps.apple.com/app/id\(id)")
+    }
+
     var body: some View {
         @Bindable var settings = app.settings
         NavigationStack {
             Form {
+                Section { header }
+
                 Section {
-                    Toggle(isOn: $settings.soundEnabled) {
-                        Label("settings.sound", systemImage: "speaker.wave.2.fill")
-                    }
+                    Toggle(isOn: $settings.soundEnabled) { SettingsLabel("settings.sound", icon: "speaker.wave.2.fill", color: .orange) }
                     Toggle(isOn: $settings.hapticsEnabled) {
-                        Label("settings.haptics", systemImage: "iphone.radiowaves.left.and.right")
+                        SettingsLabel("settings.haptics", icon: "iphone.radiowaves.left.and.right", color: .pink)
                     }
                     if app.store.goldenBoardEarned {
                         Toggle(isOn: $settings.goldenBoardEnabled) {
-                            Label("settings.goldenBoard", systemImage: "crown.fill")
+                            SettingsLabel("settings.goldenBoard", icon: "crown.fill", color: .yellow)
+                        }
+                    }
+                    NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        HStack {
+                            SettingsLabel("settings.language", icon: "globe", color: .blue)
+                            Spacer()
+                            Group {
+                                if let code = LanguageOverride.current {
+                                    Text(verbatim: LanguageOverride.nativeName(of: code))
+                                } else {
+                                    Text("settings.language.system")
+                                }
+                            }
+                            .foregroundStyle(.secondary)
                         }
                     }
                 } header: {
@@ -44,7 +70,7 @@ struct SettingsView: View {
 
                 Section {
                     Toggle(isOn: Binding(get: { settings.iCloudSyncEnabled }, set: { app.cloud.setEnabled($0) })) {
-                        Label("settings.cloud.toggle", systemImage: "icloud.fill")
+                        SettingsLabel("settings.cloud.toggle", icon: "icloud.fill", color: .cyan)
                     }
                     Label(
                         app.cloud.status == .active ? "settings.cloud.status.on" : "settings.cloud.status.off",
@@ -60,14 +86,13 @@ struct SettingsView: View {
 
                 Section {
                     if app.purchases.adsRemoved {
-                        Label("store.removeAds.owned", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
+                        SettingsLabel("store.removeAds.owned", icon: "checkmark.seal.fill", color: .green)
                     } else {
                         Button {
                             guardThen(.buy)
                         } label: {
                             HStack {
-                                Label("store.removeAds", systemImage: "nosign")
+                                SettingsLabel("store.removeAds", icon: "nosign", color: .green)
                                 Spacer()
                                 if let price = app.purchases.removeAdsPrice {
                                     Text(verbatim: price).foregroundStyle(.secondary)
@@ -79,7 +104,7 @@ struct SettingsView: View {
                     Button {
                         Task { await restore() }
                     } label: {
-                        Label("store.restore", systemImage: "arrow.clockwise")
+                        SettingsLabel("store.restore", icon: "arrow.clockwise", color: .teal)
                     }
                     .disabled(isBusy)
                 } header: {
@@ -94,15 +119,21 @@ struct SettingsView: View {
                             if isOn { settings.parentalGateEnabled = true } else { guardThen(.disableGate) }
                         }
                     )) {
-                        Label("settings.parentalGate", systemImage: "lock.fill")
+                        SettingsLabel("settings.parentalGate", icon: "lock.fill", color: .purple)
                     }
                     if app.ads.privacyOptionsRequired {
                         Button {
                             Task { await app.ads.showPrivacyOptions() }
                         } label: {
-                            Label("settings.privacyOptions", systemImage: "hand.raised.fill")
+                            SettingsLabel("settings.privacyOptions", icon: "hand.raised.fill", color: .indigo)
                         }
                     }
+                    Button(role: .destructive) {
+                        guardThen(.reset)
+                    } label: {
+                        SettingsLabel("settings.reset", icon: "arrow.counterclockwise", color: .red, destructive: true)
+                    }
+                    .disabled(isBusy)
                 } header: {
                     Text("settings.section.family")
                 }
@@ -111,25 +142,30 @@ struct SettingsView: View {
                     Button {
                         isShowingTutorial = true
                     } label: {
-                        Label("settings.howToPlay", systemImage: "play.circle.fill")
+                        SettingsLabel("settings.howToPlay", icon: "play.fill", color: .orange)
+                    }
+                    if let storeURL {
+                        Button {
+                            if let review = URL(string: storeURL.absoluteString + "?action=write-review") { openURL(review) }
+                        } label: {
+                            SettingsLabel("settings.rate", icon: "star.fill", color: .yellow, chevron: true)
+                        }
+                        ShareLink(item: storeURL, message: Text("settings.share.message")) {
+                            SettingsLabel("settings.share", icon: "square.and.arrow.up", color: .green)
+                        }
                     }
                     #if DEBUG
                     NavigationLink {
                         SoundPreviewView(app: app)
                     } label: {
-                        Label { Text(verbatim: "Ses denemesi") } icon: { Image(systemName: "speaker.wave.3.fill") }
+                        Label { Text(verbatim: "Ses denemesi") } icon: { SettingsIcon(name: "speaker.wave.3.fill", color: .gray) }
                     }
                     #endif
                     Link(destination: app.config.store.supportURL) {
-                        Label("settings.support", systemImage: "questionmark.circle.fill")
+                        SettingsLabel("settings.support", icon: "questionmark", color: .blue, chevron: true)
                     }
                     Link(destination: app.config.store.privacyURL) {
-                        Label("settings.privacyPolicy", systemImage: "doc.text.fill")
-                    }
-                    LabeledContent {
-                        Text(verbatim: Self.versionText)
-                    } label: {
-                        Label("settings.version", systemImage: "info.circle.fill")
+                        SettingsLabel("settings.privacyPolicy", icon: "doc.text.fill", color: .gray, chevron: true)
                     }
                 } header: {
                     Text("settings.section.about")
@@ -151,10 +187,35 @@ struct SettingsView: View {
             .fullScreenCover(isPresented: $isShowingTutorial) {
                 OnboardingView(app: app) { isShowingTutorial = false }
             }
+            .confirmationDialog(Text("settings.reset.confirm.title"), isPresented: $isConfirmingReset, titleVisibility: .visible) {
+                Button("settings.reset.confirm.button", role: .destructive) { Task { await reset() } }
+            } message: {
+                Text("settings.reset.confirm.message")
+            }
             .alert(Text(message ?? ""), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
                 Button("common.close", role: .cancel) {}
             }
         }
+    }
+
+    /// Üstte uygulamanın ikonu, renkli adı ve sürümü.
+    private var header: some View {
+        HStack(spacing: 14) {
+            Image("AppLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 60, height: 60)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Wordmark(text: String(localized: "app.title"), colors: app.config.homeAmbient.titleColors.map { Color(hex: $0) })
+                Text("settings.version.value \(Self.versionText)")
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
     }
 
     private func guardThen(_ action: GateAction) {
@@ -172,6 +233,7 @@ struct SettingsView: View {
         switch action {
         case .disableGate: app.settings.parentalGateEnabled = false
         case .buy: Task { await buy() }
+        case .reset: isConfirmingReset = true
         }
     }
 
@@ -191,5 +253,61 @@ struct SettingsView: View {
         defer { isBusy = false }
         await app.purchases.restore()
         message = app.purchases.adsRemoved ? "store.restored" : "store.nothingToRestore"
+    }
+
+    private func reset() async {
+        isBusy = true
+        defer { isBusy = false }
+        await app.resetProgress()
+        message = "settings.reset.done"
+    }
+}
+
+/// Ayar satırının simgesi: kendi renginde yuvarlak köşeli kare, beyaz simge.
+struct SettingsIcon: View {
+    let name: String
+    let color: Color
+
+    var body: some View {
+        Image(systemName: name)
+            .resizable()
+            .scaledToFit()
+            .fontWeight(.semibold)
+            .foregroundStyle(.white)
+            .padding(6)
+            .frame(width: 29, height: 29)
+            .background(color, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
+/// Renkli simgeli ayar satırı; dışarı açılan satırlarda sağda küçük ok.
+private struct SettingsLabel: View {
+    let title: LocalizedStringKey
+    let icon: String
+    let color: Color
+    var chevron = false
+    var destructive = false
+
+    init(_ title: LocalizedStringKey, icon: String, color: Color, chevron: Bool = false, destructive: Bool = false) {
+        self.title = title
+        self.icon = icon
+        self.color = color
+        self.chevron = chevron
+        self.destructive = destructive
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            SettingsIcon(name: icon, color: color)
+            Text(title).foregroundStyle(destructive ? Color.red : Color.primary)
+            if chevron {
+                Spacer(minLength: 8)
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+        }
     }
 }

@@ -140,6 +140,14 @@ final class AppModel {
         ]
     }
 
+    /// Bütün ilerlemeyi bu cihazdan ve iCloud'dan siler. Satın alımlar ve Game Center başarımları etkilenmez.
+    func resetProgress() async {
+        await cloud.deleteCloudProgress()
+        store.resetAll()
+        newlyUnlocked.removeAll()
+        announcements.removeAll()
+    }
+
     func world(id: String) -> WorldDefinition? { worlds.first { $0.id == id } }
 
     func makeController(for world: WorldDefinition) -> GameController {

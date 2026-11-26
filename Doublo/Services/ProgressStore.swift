@@ -206,6 +206,23 @@ final class ProgressStore {
         write()
     }
 
+    // MARK: - Sıfırlama
+
+    /// Bütün ilerlemeyi siler (Ayarlar > İlerlemeyi sıfırla, ebeveyn kilidi ve onayla). Reklam sıklığı kalır:
+    /// sıfırlamak ilk oyunların reklamsız hakkını yeniden vermez.
+    func resetAll() {
+        games = [:]
+        progress = PlayerProgress()
+        inventory = Inventory(rules: engagement)
+        loginStreak = LoginStreak()
+        collection = CharacterCollection()
+        stats = PlayerStats()
+        profile = PlayerProfile()
+        dailyTasks = DailyTaskBoard(day: -1, tasks: [])
+        refreshDay()
+        write()
+    }
+
     // MARK: - iCloud eşitlemesi
 
     /// Cihazlar arasında eşitlenen kalıcı ilerleme (devam eden oyunlar, görevler, reklam sıklığı hariç).
