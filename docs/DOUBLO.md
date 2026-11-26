@@ -639,7 +639,7 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **M10 · Apple ile Giriş / Google ile Giriş:** İlk sürümde var (kullanıcı kararı). Amaç: cihazlar arası ilerleme (yıldızlar, dünyalar, albüm, envanter). Altyapı: Firebase (Auth + Firestore) ve Google Sign-In SDK; Bölüm 17'deki bağımlılık kuralına kullanıcı onayıyla istisna. Giriş isteğe bağlıdır, oyun girişsiz oynanır. Gerekenler: uygulama içi hesap silme (Apple 5.1.1(v)), gizlilik etiketleri ve gizlilik politikasının güncellenmesi.
 - [ ] **M10 · Firebase projesi:** Kullanıcı Firebase konsolunda proje açacak, Apple ve Google girişini ve Firestore'u etkinleştirip `GoogleService-Info.plist` dosyasını verecek.
 - [ ] **M10 · Başarım görselleri:** Game Center her başarım için 512 x 512 ya da 1024 x 1024 görsel ister (12 adet). Kim, hangi stilde hazırlayacak? (Öneri: başarımın konusuna uygun karakterle `art/` stilinde.)
-- [ ] **M10 · Yaş anketi, korku teması:** Cadılar dünyasındaki sevimli kafatası, hayalet, vampir ve zombi için "Horror/Fear Themes" cevabı "None" önerildi (4+ kalır). "Infrequent" seçilirse derece yükselebilir. Kullanıcı onayı bekleniyor.
+- [x] **M10 · Yaş anketi, korku teması:** "None" (kullanıcı kararı). Cadılar dünyasındaki kafatası, hayalet, vampir ve zombi sevimli, korkutucu değil; derece 4+ kalır.
 - [ ] **M10 · Yayın bölgeleri:** Çin anakarası hariç bütün bölgeler (belge Bölüm 11). Fiyat: ücretsiz.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.
 - [x] **M7 · Ebeveyn kilidi kapsamı:** Sadece satın almadan önce. "Satın alımları geri yükle" kilitsiz.

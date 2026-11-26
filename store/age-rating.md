@@ -17,7 +17,7 @@ Cevaplar oyundaki 220 karaktere ve ayarlara bakılarak verildi (M10).
 | Soru | Cevap | Not |
 |---|---|---|
 | Profanity or Crude Humor | None | |
-| Horror/Fear Themes | **None** | Cadılar dünyasında sevimli kafatası, hayalet, vampir, zombi var; korkutucu değil. Bölüm 15'te karar bekliyor. |
+| Horror/Fear Themes | **None** | Cadılar dünyasında sevimli kafatası, hayalet, vampir, zombi var; korkutucu değil (kullanıcı kararı, M10). |
 | Alcohol, Tobacco, or Drug Use or References | None | Yiyecek dünyalarında içki ya da sigara yok. |
 | Medical or Treatment Information | None | |
 | Mature or Suggestive Themes | None | |
