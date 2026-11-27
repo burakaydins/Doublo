@@ -11,6 +11,18 @@ from pathlib import Path
 
 LIMITS = {"name": 30, "subtitle": 30, "promotional_text": 170, "keywords": 100, "description": 4000}
 NAME = "Double It: Doublo"
+# App Store Connect'te ad her dilde benzersiz olmalı; yeni eklenen dillerde "Double It: Doublo" reddedildi.
+NAMES = {
+    "de-DE": "Doublo: Verdopple es!",
+    "fr-FR": "Doublo: Doublez-le !",
+    "it": "Doublo: Raddoppialo!",
+    "pt-BR": "Doublo: Dobre isso!",
+    "es-ES": "Doublo: Duplícalo",
+    "ko": "Doublo: 더블 합치기 퍼즐",
+    "ja": "Doublo: キャラ合体パズル",
+    "zh-Hans": "Doublo: 角色翻倍合成",
+    "zh-Hant": "Doublo: 角色加倍合成",
+}
 
 M = {
 "en-US": {
@@ -370,7 +382,7 @@ def main():
     for lang, fields in M.items():
         folder = root / lang
         folder.mkdir(parents=True, exist_ok=True)
-        values = {"name": NAME, **fields}
+        values = {"name": NAMES.get(lang, NAME), **fields}
         for key, limit in LIMITS.items():
             text = values[key].strip()
             if len(text) > limit:
