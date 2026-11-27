@@ -18,7 +18,7 @@ If you do not allow tracking, ads are not personalized. In the EU, EEA, UK and S
 
 **Purchases.** The optional "Remove ads" purchase is processed by Apple. We do not receive your payment details.
 
-**Children.** The app is rated 4+ and contains no chat, user content or online multiplayer. Ads are limited to the "General audience" content rating. Purchases are protected by a parental gate.
+**Children.** The app is rated 4+ and contains no chat, user content or online multiplayer. Ads are limited to the "General audience" content rating. Purchases are protected by a parental gate. If Apple tells the app that the player is a child or a teen (age range from iOS), the app never asks for tracking permission and shows only non-personalised ads. The app makes no automated decisions that significantly affect you. This also covers the Australian Privacy Act and its Children's Online Privacy Code.
 
 **Contact:** burakaydin160@gmail.com
 
@@ -38,6 +38,6 @@ If you do not allow tracking, ads are not personalized. In the EU, EEA, UK and S
 
 **Satın almalar.** İsteğe bağlı "Reklamları kaldır" satın alması Apple tarafından işlenir. Ödeme bilgileriniz bize ulaşmaz.
 
-**Çocuklar.** Uygulama 4+ yaş derecelidir; sohbet, kullanıcı içeriği ya da çevrim içi çok oyunculu mod yoktur. Reklamlar "Genel izleyici" içerik derecesiyle sınırlıdır. Satın almalar ebeveyn kilidiyle korunur.
+**Çocuklar.** Uygulama 4+ yaş derecelidir; sohbet, kullanıcı içeriği ya da çevrim içi çok oyunculu mod yoktur. Reklamlar "Genel izleyici" içerik derecesiyle sınırlıdır. Satın almalar ebeveyn kilidiyle korunur. Apple uygulamaya oyuncunun çocuk ya da genç olduğunu bildirirse (iOS yaş aralığı), uygulama izleme izni istemez ve yalnızca kişiselleştirilmemiş reklam gösterir. Uygulama sizi önemli ölçüde etkileyen otomatik kararlar vermez. Bu, Avustralya Gizlilik Yasası ve Çocuk Çevrim İçi Gizlilik Kuralları kapsamındaki yükümlülükleri de karşılar.
 
 **İletişim:** burakaydin160@gmail.com

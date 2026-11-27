@@ -597,7 +597,7 @@
     "nicknameMaxLength": 16
   },
   "gameCenter": {
-    "enabled": false,
+    "enabled": true,
     "worldLeaderboardPrefix": "com.burakaydin.doublo.lb.",
     "starsLeaderboard": "com.burakaydin.doublo.lb.stars",
     "achievements": [
