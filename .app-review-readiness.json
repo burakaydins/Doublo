@@ -1,0 +1,23 @@
+{
+  "build": "1.0 (1)",
+  "checked_on": "2026-11-27",
+  "enforce": false,
+  "checks": {
+    "demo_account": "n/a",
+    "live_backend": "todo",
+    "review_notes": "pass",
+    "screenshots_match_build": "pass",
+    "account_deletion_device_test": "n/a",
+    "privacy_labels_match_runtime": "pass",
+    "iap_reachable_by_reviewer": "todo"
+  },
+  "notes": {
+    "demo_account": "No sign-in or accounts in the app; the whole game is playable without one.",
+    "live_backend": "No own server. Only Apple CloudKit (private database); the Progress record type must be deployed to Production before review.",
+    "review_notes": "store/review-notes.md (English text for App Review Notes, IAP and age-range paragraphs).",
+    "screenshots_match_build": "66 screenshots (11 languages) taken 2026-11-27 from this build and checked one by one; store/screenshots/.",
+    "account_deletion_device_test": "No accounts are created; progress lives on the device and in the player's own iCloud. Reset is in Settings.",
+    "privacy_labels_match_runtime": "store/privacy-labels.md: only Google Mobile Ads collects data; the app's own code, iCloud sync and the age signal collect nothing for the developer.",
+    "iap_reachable_by_reviewer": "Pro, Board Pack and Remove Ads (store/review-notes.md) must be created in App Store Connect and attached to the first version."
+  }
+}

@@ -106,8 +106,9 @@ struct GameView: View {
             Button("game.newGame", role: .destructive, action: controller.newGame)
         }
         .sheet(isPresented: $isShowingSettings) {
+            // Haritadaki Ayarlar ile aynı: tam ekran, oyuncunun en son açtığı dünyanın zemininde.
             SettingsView(app: app)
-                .presentationDetents([.medium])
+                .worldSheetStyle(app.worlds.last { app.store.isUnlocked($0.id) } ?? app.worlds.first)
         }
     }
 
