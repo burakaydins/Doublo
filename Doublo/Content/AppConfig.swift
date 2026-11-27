@@ -181,6 +181,7 @@ struct AppConfig: Sendable {
         /// Dünyanın ses seti (`sfxSet`) → tını adı.
         let worldTimbres: [String: String]
         let events: AudioEvents
+        let music: Music
     }
 
     /// Game Center (belge 9.4). Ücretli Apple Developer üyeliği gelene kadar `enabled: false`.
@@ -365,28 +366,4 @@ extension AppConfig {
         let maxGroups: Int
     }
 
-    /// Bir tını: üst harmonikler [oran, genlik, ek sönüm], genel sönüm, atak; isteğe bağlı perde kayması
-    /// (su damlası), koro (iki ses arasında cent farkı) ve oktav kaydırma.
-    struct Timbre: Decodable, Sendable {
-        let partials: [[Double]]
-        let decay: Double
-        let attackMs: Double
-        var glide: Double?
-        var chorusCents: Double?
-        var octave: Int?
-    }
-
-    /// Olay sesleri: notalar taban notaya göre yarım ses, adımlar milisaniye.
-    struct AudioEvents: Decodable, Sendable {
-        let swipeVolume: Double
-        let tapVolume: Double
-        let starSemitones: [Int]
-        let starStepMs: Double
-        let unlockSemitones: [Int]
-        let unlockStepMs: Double
-        let gameOverSemitones: [Int]
-        let gameOverStepMs: Double
-        let undoSemitones: [Int]
-        let undoStepMs: Double
-    }
 }

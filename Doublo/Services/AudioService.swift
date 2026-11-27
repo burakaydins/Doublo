@@ -24,6 +24,10 @@ protocol AudioService: AnyObject {
     func undo()
     /// Menü düğmesi: kısa, yumuşak tık.
     func tap()
+    /// Arka plan müziği: `nil` haritanın ezgisi, yoksa o dünyanın tınısıyla. Ayar kapalıysa susar.
+    func playMusic(sfxSet: String?)
+    /// Müzik ayarı değişince ya da uygulama öne gelince: ayara göre başlatır ya da susturur.
+    func refreshMusic()
 }
 
 /// Sesleri kodla sentezler; ses dosyası yok. Tınılar ve olay sesleri `GameConfig.json` → `audio`.
@@ -53,6 +57,8 @@ final class SynthAudioService: AudioService {
     private var current: String
     private var swipeBuffer: AVAudioPCMBuffer?
     private var tapBuffer: AVAudioPCMBuffer?
+    /// Arka plan müziği (kendi oynatıcıları ve geçişleriyle).
+    private var music: MusicPlayer?
 
     init(config: AppConfig.Audio, settings: SettingsStore) {
         self.config = config
@@ -83,6 +89,7 @@ final class SynthAudioService: AudioService {
             engine.connect(node, to: bus, format: format)
             voices.append(node)
         }
+        music = MusicPlayer(engine: engine, output: bus, format: format, config: config, settings: settings)
         engine.mainMixerNode.outputVolume = Float(config.volume)
 
         swipeBuffer = makeSwipe()
@@ -144,13 +151,20 @@ final class SynthAudioService: AudioService {
 
     // MARK: - Çalma
 
+    /// Ses efekti çalınabilir mi (efekt ayarı açık ve motor çalışıyor).
     private func prepare() -> Bool {
         guard settings.soundEnabled else { return false }
+        return startEngine()
+    }
+
+    /// Motor efekt ya da müzikten biri açıkken çalışır.
+    private func startEngine() -> Bool {
         if engine.isRunning { return true }
         do {
             try AVAudioSession.sharedInstance().setActive(true)
             try engine.start()
             voices.forEach { $0.play() }
+            music?.resume()
             return true
         } catch {
             return false
@@ -172,6 +186,22 @@ final class SynthAudioService: AudioService {
         // Sesler sürekli "çalar" durumda; yeni nota öncekini keser (durdurup başlatmak ana iş parçacığını bekletir).
         node.scheduleBuffer(buffer, at: when, options: .interrupts)
         if !node.isPlaying { node.play() }
+    }
+
+    // MARK: - Müzik
+
+    func playMusic(sfxSet: String?) {
+        let name = sfxSet.flatMap { config.worldTimbres[$0] } ?? (sfxSet == nil ? config.music.mapTimbre : config.defaultTimbre)
+        music?.wanted = config.timbres[name] == nil ? config.defaultTimbre : name
+        refreshMusic()
+    }
+
+    func refreshMusic() {
+        guard settings.musicEnabled, startEngine() else {
+            music?.refresh()
+            return
+        }
+        music?.refresh()
     }
 
     // MARK: - Tınılar

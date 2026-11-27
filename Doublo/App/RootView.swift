@@ -29,6 +29,7 @@ struct RootView: View {
             case .background: app?.cloud.flush()
             case .active:
                 app?.applyPurchases()
+                app?.audio.refreshMusic()
                 Task { await app?.cloud.sync() }
             default: break
             }

@@ -326,7 +326,7 @@ Ayarlardan kapatılabilir.
 ### 7.2 Ses
 - Her dünyanın **kendi ses seti** olur. Birleşme sesi seviyeye göre perdesi yükselen bir nota gibidir. Arka arkaya birleşmeler "melodi" oluşturur.
 - Her dünyanın sakin, döngüsel bir **müziği** olur.
-- Müzik ve efekt sesi ayarlardan ayrı ayrı kapatılabilir.
+- Müzik ve efekt sesi ayarlardan ayrı ayrı kapatılabilir. Dünyalar arası geçişte müzik yumuşakça değişir (`audio.music.fadeSec`).
 - iPhone'un sessiz modu dikkate alınır (`AVAudioSession` kategorisi `.ambient`).
 - M10 (kullanıcı kararı): sesler yeniden, daha zengin tasarlandı; hâlâ kodla sentezlenir (ses dosyası ve lisans yok). Yedi tını ailesi (kalimba, marimba, çan, damla, oyuk, çip, tahta) dünyalara `audio.worldTimbres` ile dağıtılır (ör. Deniz damla, Uzay çan, Cadılar oyuk, Teknoloji çip). Olay sesleri: kaydırma (hafif fıs), birleşme notaları, yıldız (yükselen üç nota), taç kutlaması, yeni dünya, oyun sonu (alçalan, üzmeyen), geri al, menü tıkı. Sesler küçük bir yankıdan geçer. Geliştirme sürümünde Ayarlar > Ses denemesi sayfasında hepsi dinlenir.
 - M3 notu: birleşme notaları ve seviye 11 kutlama sesi kodla sentezlenir (ses dosyası yok). Müzik kaynağı seçilene kadar ayarlarda yalnız "Ses efektleri" ve "Titreşim" anahtarları görünür; müzik anahtarı müzikle birlikte eklenir.
@@ -633,7 +633,7 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 
 - [ ] **İsim kontrolü:** "Double It: Doublo" App Store Connect'te müsait mi? Müsaitse hemen ayrılmalı.
 - [x] **Paket kimliği (bundle ID):** `com.burakaydin.doublo`. Şirket kurulursa App Store Connect kaydından önce değiştirilebilir.
-- [ ] **Müzik ve ses efektleri:** Kim yapacak / nereden alınacak? (Lisansı ticari kullanıma uygun ücretsiz kütüphaneler, satın alma, ya da bir besteci.)
+- [x] **Müzik ve ses efektleri:** İkisi de kodla üretilir (kullanıcı kararı, M10): lisans ve ses dosyası yok. Müzik `MusicComposer` ile bestelenir: akor zemini (I–vi–IV–V), bas ve dünyanın tınısıyla pentatonik melodi, 8 barlık dikişsiz döngü; haritada kalimba, oyunda dünyanın tınısı ve temposu (`audio.music`). Ayarlar'da ayrı Müzik anahtarı; başka uygulama müzik çalıyorsa susar.
 - [x] **Karakter isimleri:** Düz isimler (kullanıcı kararı, M6). Türkçe ve İngilizce hazır; diğer 9 dil M8'de.
 - [ ] **Yazı tipi:** Yuvarlak hatlı, ticari kullanıma uygun bir yazı tipi seçilecek. 11 dilin (özellikle Çince, Japonca, Korece) karakterlerini desteklemeli ya da sistem yazı tipiyle birleştirilmeli.
 - [x] **Uygulama ikonu:** "Tahtadan Çıkan" (I2): 4x4 tahtanın ortasında taçlı sarı karakter, dört köşede farklı renkli karakterler. Hiçbir dünyaya bağlı değil, ışıltı yok (kullanıcı kararı). Figma dosyası: "Doublo — App Icon"; çıktı `store/icon/`.

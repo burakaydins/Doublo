@@ -476,6 +476,33 @@
         0
       ],
       "undoStepMs": 70
+    },
+    "music": {
+      "mixVolume": 0.32,
+      "volume": 0.6,
+      "fadeSec": 1.2,
+      "bars": 8,
+      "progression": [
+        0,
+        9,
+        5,
+        7
+      ],
+      "melodyRest": 0.4,
+      "padLevel": 0.35,
+      "bassLevel": 0.5,
+      "melodyLevel": 0.8,
+      "mapTimbre": "kalimba",
+      "defaultTempo": 80,
+      "tempos": {
+        "kalimba": 84,
+        "marimba": 88,
+        "bell": 66,
+        "drop": 72,
+        "hollow": 64,
+        "chip": 104,
+        "wood": 92
+      }
     }
   },
   "inventory": {

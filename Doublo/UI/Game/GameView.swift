@@ -97,6 +97,7 @@ struct GameView: View {
         .environment(\.colorScheme, Color.isDark(hex: controller.world.board.palette.bg) ? .dark : .light)
         .onAppear {
             if scene == nil { scene = GameScene(controller: controller) }
+            app.audio.playMusic(sfxSet: controller.world.sfxSet)
         }
         .animation(.spring(response: 0.4, dampingFraction: 0.75), value: app.announcements.first)
         .animation(.spring(response: 0.4, dampingFraction: 0.75), value: controller.isGameOver)

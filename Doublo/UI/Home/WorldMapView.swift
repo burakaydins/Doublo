@@ -104,6 +104,7 @@ struct WorldMapView: View {
         }
         .onAppear {
             app.store.refreshDay()
+            app.audio.playMusic(sfxSet: nil)
             #if DEBUG
             if let scene = ScreenshotMode.scene {
                 giftOffered = true

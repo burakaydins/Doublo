@@ -40,6 +40,12 @@ struct SettingsView: View {
 
                 Section {
                     Toggle(isOn: $settings.soundEnabled) { SettingsLabel("settings.sound", icon: "speaker.wave.2.fill", color: .orange) }
+                    Toggle(isOn: Binding(get: { settings.musicEnabled }, set: {
+                        settings.musicEnabled = $0
+                        app.audio.refreshMusic()
+                    })) {
+                        SettingsLabel("settings.music", icon: "music.note", color: .purple)
+                    }
                     Toggle(isOn: $settings.hapticsEnabled) {
                         SettingsLabel("settings.haptics", icon: "iphone.radiowaves.left.and.right", color: .pink)
                     }
