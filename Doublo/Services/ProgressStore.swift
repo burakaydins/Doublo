@@ -24,6 +24,9 @@ final class ProgressStore {
     private(set) var stats: PlayerStats
     private(set) var adPacing: AdPacing
     private(set) var profile: PlayerProfile
+    /// Doublo Pro: bütün dünyalar açık (yıldızlar ve başarımlar yine gerçek ilerlemeyle sayılır).
+    var allWorldsUnlocked = false
+    @ObservationIgnored private var proBonusDay: Int?
     /// Her kayıttan sonra çağrılır (iCloud eşitlemesi buluta yazmayı planlar).
     @ObservationIgnored var onWrite: (() -> Void)?
 
@@ -41,6 +44,7 @@ final class ProgressStore {
         adPacing = saved.adPacing ?? AdPacing()
         stats = saved.stats ?? PlayerStats()
         profile = saved.profile ?? PlayerProfile()
+        proBonusDay = saved.proBonusDay
         // Geçici değer; aşağıda ilerleme belli olunca bugünün görevleriyle değiştirilir.
         dailyTasks = saved.dailyTasks ?? DailyTaskBoard(day: -1, tasks: [])
         if let progress = saved.progress {
@@ -66,7 +70,7 @@ final class ProgressStore {
     func refreshDay() {
         let today = Self.dayNumber()
         guard dailyTasks.day != today else { return }
-        let unlocked = worldOrder.filter { progress.isUnlocked($0, worldOrder: worldOrder, rules: rules) }
+        let unlocked = worldOrder.filter { isUnlocked($0) }
         dailyTasks = DailyTaskBoard.generate(day: today, unlockedWorlds: unlocked, maxLevel: rules.maxLevel, rules: engagement)
         write()
     }
@@ -177,7 +181,22 @@ final class ProgressStore {
     }
 
     func isUnlocked(_ worldID: String) -> Bool {
+        allWorldsUnlocked || isUnlockedByStars(worldID)
+    }
+
+    /// Yıldızla açılmış mı (Pro'dan bağımsız): başarımlar ve günlük görevler bunu kullanır.
+    func isUnlockedByStars(_ worldID: String) -> Bool {
         progress.isUnlocked(worldID, worldOrder: worldOrder, rules: rules)
+    }
+
+    /// Doublo Pro günlük bonusu: bugün verilmediyse verir ve ödülü döndürür.
+    func claimProBonus(_ reward: Reward) -> Reward? {
+        let today = Self.dayNumber()
+        guard proBonusDay != today else { return nil }
+        proBonusDay = today
+        inventory.add(reward)
+        write()
+        return reward
     }
 
     func stars(in worldID: String) -> Int { progress.stars(in: worldID) }
@@ -249,7 +268,8 @@ final class ProgressStore {
     private func write() {
         persistence.save(SaveData(currentGames: games, progress: progress, legacyBestScores: nil, inventory: inventory,
                                   dailyTasks: dailyTasks, loginStreak: loginStreak, collection: collection,
-                                  adPacing: adPacing, stats: stats, inventoryUpdatedAt: inventoryUpdatedAt, profile: profile))
+                                  adPacing: adPacing, stats: stats, inventoryUpdatedAt: inventoryUpdatedAt, profile: profile,
+                                  proBonusDay: proBonusDay))
         onWrite?()
     }
 }

@@ -21,6 +21,8 @@ struct SaveData: Codable, Sendable {
     var inventoryUpdatedAt: Double?
     /// M10: takma ad ve avatar; eski kayıtlarda yok.
     var profile: PlayerProfile?
+    /// M10: Doublo Pro günlük bonusunun en son verildiği gün (cihazda kalır).
+    var proBonusDay: Int?
 
     private enum CodingKeys: String, CodingKey {
         case currentGames
@@ -34,6 +36,7 @@ struct SaveData: Codable, Sendable {
         case stats
         case inventoryUpdatedAt
         case profile
+        case proBonusDay
     }
 }
 

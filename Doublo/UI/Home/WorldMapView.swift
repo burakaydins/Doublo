@@ -79,8 +79,7 @@ struct WorldMapView: View {
                     }
             }
 
-            // Haritada sadece iCloud geri yükleme duyurusu; oyun duyuruları oyun ekranında.
-            if let announcement = app.announcements.first, announcement == .cloudRestored {
+            if let announcement = app.announcements.first, Self.showsOnMap(announcement) {
                 AnnouncementBanner(announcement: announcement, app: app)
                     .padding(.top, 8)
                     .transition(.move(edge: .top).combined(with: .opacity))
@@ -132,6 +131,14 @@ struct WorldMapView: View {
         .sheet(isPresented: $isShowingSettings) {
             SettingsView(app: app)
                 .worldSheetStyle(currentWorld)
+        }
+    }
+
+    /// Haritada gösterilen duyurular (oyun duyuruları oyun ekranında): iCloud geri yükleme ve Pro günlük hediyesi.
+    private static func showsOnMap(_ announcement: AppModel.Announcement) -> Bool {
+        switch announcement {
+        case .cloudRestored, .proBonus: true
+        default: false
         }
     }
 

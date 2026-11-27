@@ -66,6 +66,12 @@ struct AnnouncementBanner: View {
                 .scaledToFit()
                 .frame(width: 30, height: 30)
                 .foregroundStyle(.secondary)
+        case .proBonus:
+            Image(systemName: "gift.fill")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 32, height: 32)
+                .foregroundStyle(.orange)
         case .cloudRestored:
             Image(systemName: "icloud.and.arrow.down.fill")
                 .resizable()
@@ -84,6 +90,7 @@ struct AnnouncementBanner: View {
         case .newCharacter: Text("album.new.title")
         case .adUnavailable: Text("ad.unavailable.title")
         case .cloudRestored: Text("cloud.restored.title")
+        case .proBonus: Text("pro.bonus.title")
         }
     }
 
@@ -106,6 +113,8 @@ struct AnnouncementBanner: View {
             Text("ad.unavailable.subtitle")
         case .cloudRestored:
             Text("cloud.restored.subtitle")
+        case .proBonus(let reward):
+            RewardLabel(reward: reward)
         }
     }
 }

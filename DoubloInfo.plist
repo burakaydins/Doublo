@@ -2,14 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- AdMob uygulama kimliği (gerçek). Geliştirme sürümü yine de Google'ın test reklam birimlerini kullanır (GameConfig.json → ads.testUnits). -->
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-2382217424344710~3517836812</string>
-	<!-- Uygulama sadece Apple'ın kendi şifrelemesini (HTTPS) kullanır: ihracat belgesi gerekmez. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- SKAdNetwork: Google (cstr6suwn9) ve Google'ın önerdiği üçüncü taraf alıcılar
-	     (developers.google.com/admob/ios/3p-skadnetworks, Kasım 2026). -->
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
@@ -213,5 +209,14 @@
 			<string>ydx93a7ass.skadnetwork</string>
 		</dict>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchLogo</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
 </dict>
 </plist>

@@ -16,7 +16,7 @@ struct SettingsView: View {
     @State private var isShowingTutorial = false
     @State private var isConfirmingReset = false
 
-    private enum GateAction { case buy, disableGate, reset }
+    private enum GateAction { case buy(StoreProduct), disableGate, reset }
 
     /// "1.0 (1)" biçiminde sürüm ve derleme numarası.
     private static var versionText: String {
@@ -43,10 +43,10 @@ struct SettingsView: View {
                     Toggle(isOn: $settings.hapticsEnabled) {
                         SettingsLabel("settings.haptics", icon: "iphone.radiowaves.left.and.right", color: .pink)
                     }
-                    if app.store.goldenBoardEarned {
-                        Toggle(isOn: $settings.goldenBoardEnabled) {
-                            SettingsLabel("settings.goldenBoard", icon: "crown.fill", color: .yellow)
-                        }
+                    NavigationLink {
+                        BoardPickerView(app: app)
+                    } label: {
+                        SettingsLabel("settings.board", icon: "square.grid.2x2.fill", color: .yellow)
                     }
                     NavigationLink {
                         LanguagePickerView()
@@ -85,21 +85,14 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    if app.purchases.adsRemoved {
-                        SettingsLabel("store.removeAds.owned", icon: "checkmark.seal.fill", color: .green)
-                    } else {
-                        Button {
-                            guardThen(.buy)
-                        } label: {
-                            HStack {
-                                SettingsLabel("store.removeAds", icon: "nosign", color: .green)
-                                Spacer()
-                                if let price = app.purchases.removeAdsPrice {
-                                    Text(verbatim: price).foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                        .disabled(isBusy)
+                    productRow(ProductInfo(product: .pro, title: "store.pro", detail: "store.pro.detail", icon: "star.circle.fill",
+                                           color: .orange, ownedTitle: "store.pro.owned"), owned: app.purchases.isPro)
+                    productRow(ProductInfo(product: .boards, title: "store.boards", detail: "store.boards.detail",
+                                           icon: "square.grid.2x2.fill", color: .pink, ownedTitle: "store.boards.owned"),
+                               owned: app.purchases.boardsUnlocked)
+                    if !app.purchases.isPro {
+                        productRow(ProductInfo(product: .removeAds, title: "store.removeAds", detail: nil, icon: "nosign",
+                                               color: .green, ownedTitle: "store.removeAds.owned"), owned: app.purchases.adsRemoved)
                     }
                     Button {
                         Task { await restore() }
@@ -198,6 +191,98 @@ struct SettingsView: View {
         }
     }
 
+    private func guardThen(_ action: GateAction) {
+        afterGate = action
+        if app.settings.parentalGateEnabled {
+            isShowingGate = true
+        } else {
+            runAfterGate()
+        }
+    }
+
+    private func runAfterGate() {
+        guard let action = afterGate else { return }
+        afterGate = nil
+        switch action {
+        case .disableGate: app.settings.parentalGateEnabled = false
+        case .buy(let product): Task { await buy(product) }
+        case .reset: isConfirmingReset = true
+        }
+    }
+
+    private func buy(_ product: StoreProduct) async {
+        isBusy = true
+        defer { isBusy = false }
+        let outcome = await app.purchases.buy(product)
+        app.applyPurchases()
+        switch outcome {
+        case .purchased: message = "store.purchased"
+        case .pending: message = "store.pending"
+        case .failed: message = "store.failed"
+        case .cancelled: break
+        }
+    }
+
+    private func restore() async {
+        isBusy = true
+        defer { isBusy = false }
+        await app.purchases.restore()
+        app.applyPurchases()
+        message = app.purchases.owned.isEmpty ? "store.nothingToRestore" : "store.restored"
+    }
+
+    private func reset() async {
+        isBusy = true
+        defer { isBusy = false }
+        await app.resetProgress()
+        message = "settings.reset.done"
+    }
+}
+
+// Ayarlar'ın parçaları: mağaza satırı ve üst başlık.
+extension SettingsView {
+    /// Mağaza ürününün satırda gösterilen bilgileri.
+    struct ProductInfo {
+        let product: StoreProduct
+        let title: LocalizedStringKey
+        let detail: LocalizedStringKey?
+        let icon: String
+        let color: Color
+        let ownedTitle: LocalizedStringKey
+    }
+
+    /// Mağaza ürünü satırı: alındıysa yeşil onay, alınmadıysa açıklama ve fiyatla satın alma (ebeveyn kilidinden sonra).
+    @ViewBuilder
+    private func productRow(_ info: ProductInfo, owned: Bool) -> some View {
+        if owned {
+            SettingsLabel(info.ownedTitle, icon: "checkmark.seal.fill", color: .green)
+        } else {
+            Button {
+                guardThen(.buy(info.product))
+            } label: {
+                HStack(spacing: 12) {
+                    SettingsIcon(name: info.icon, color: info.color)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(info.title).foregroundStyle(.primary)
+                        if let detail = info.detail {
+                            Text(detail)
+                                .font(.system(.caption, design: .rounded))
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    Spacer(minLength: 8)
+                    if let price = app.purchases.price(of: info.product) {
+                        Text(verbatim: price)
+                            .font(.system(.subheadline, design: .rounded, weight: .bold))
+                            .foregroundStyle(Color.accentColor)
+                    }
+                }
+            }
+            .disabled(isBusy)
+        }
+    }
+
     /// Üstte uygulamanın ikonu, renkli adı ve sürümü.
     private var header: some View {
         HStack(spacing: 14) {
@@ -216,50 +301,6 @@ struct SettingsView: View {
         }
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
-    }
-
-    private func guardThen(_ action: GateAction) {
-        afterGate = action
-        if app.settings.parentalGateEnabled {
-            isShowingGate = true
-        } else {
-            runAfterGate()
-        }
-    }
-
-    private func runAfterGate() {
-        guard let action = afterGate else { return }
-        afterGate = nil
-        switch action {
-        case .disableGate: app.settings.parentalGateEnabled = false
-        case .buy: Task { await buy() }
-        case .reset: isConfirmingReset = true
-        }
-    }
-
-    private func buy() async {
-        isBusy = true
-        defer { isBusy = false }
-        switch await app.purchases.buyRemoveAds() {
-        case .purchased: message = "store.purchased"
-        case .pending: message = "store.pending"
-        case .failed: message = "store.failed"
-        case .cancelled: break
-        }
-    }
-
-    private func restore() async {
-        isBusy = true
-        defer { isBusy = false }
-        await app.purchases.restore()
-        message = app.purchases.adsRemoved ? "store.restored" : "store.nothingToRestore"
-    }
-
-    private func reset() async {
-        isBusy = true
-        defer { isBusy = false }
-        await app.resetProgress()
-        message = "settings.reset.done"
     }
 }
 

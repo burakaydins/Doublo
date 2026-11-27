@@ -295,11 +295,73 @@ def golden():
     return frame(''.join(parts), '#b07a12')
 
 
+
+# Kozmetik tahtalar (Ayarlar > Tahta; tahta paketi ya da Doublo Pro ile açılır, bütün dünyalarda kullanılır).
+
+def rainbow():
+    """Gökkuşağı: yumuşak pastel kuşaklar köşeden köşeye; karakterler her renkte okunur kalsın diye açık tonlar."""
+    colors = ['#ffd6d6', '#ffe6c7', '#fff4c2', '#dcf5d3', '#d4ecff', '#e4dcff']
+    band = SIDE * 2 / len(colors)
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="{colors[0]}"/>']
+    for i, c in enumerate(colors):
+        o = -SIDE + i * band
+        parts.append(f'<path d="M{o} {SIDE} L{o + SIDE} 0 L{o + SIDE + band} 0 L{o + band} {SIDE}Z" fill="{c}"/>')
+    rnd = random.Random(11)
+    for _ in range(10):
+        x, y, r = rnd.uniform(20, SIDE - 20), rnd.uniform(20, SIDE - 20), rnd.uniform(3, 6)
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#ffffff" opacity=".7"/>')
+    return frame(''.join(parts), '#b48ad8')
+
+
+def night():
+    """Gece göğü: lacivertten mora geçiş, küçük yıldızlar ve köşede ay; Uzay dünyasından daha sakin ve koyu mavi."""
+    rnd = random.Random(21)
+    parts = ['<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a5c"/><stop offset="1" stop-color="#4a3a7a"/></linearGradient>',
+             f'<rect width="{SIDE}" height="{SIDE}" fill="url(#n)"/>',
+             f'<circle cx="{SIDE - 60}" cy="60" r="30" fill="#fff6d6"/><circle cx="{SIDE - 48}" cy="52" r="28" fill="#2a3266"/>']
+    for _ in range(40):
+        x, y, r = rnd.uniform(10, SIDE - 10), rnd.uniform(10, SIDE - 10), rnd.uniform(1, 2.6)
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#ffffff" opacity="{rnd.uniform(.4, .95):.2f}"/>')
+    return frame(''.join(parts), '#141b3d')
+
+
+def candy():
+    """Şekerleme: pembe zeminde çapraz şeker çubuğu çizgileri ve renkli serpme şekerler."""
+    rnd = random.Random(31)
+    parts = [f'<rect width="{SIDE}" height="{SIDE}" fill="#ffe3ee"/>']
+    for i in range(-SIDE, SIDE * 2, 56):
+        parts.append(f'<path d="M{i} 0 L{i + 24} 0 L{i + 24 - SIDE} {SIDE} L{i - SIDE} {SIDE}Z" fill="#ffffff" opacity=".55"/>')
+    sprinkles = ['#ff7aa8', '#7ad3ff', '#ffd25e', '#8be08b', '#c79bff']
+    for _ in range(36):
+        x, y, a = rnd.uniform(15, SIDE - 15), rnd.uniform(15, SIDE - 15), rnd.uniform(0, 180)
+        parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="12" height="4" rx="2" fill="{rnd.choice(sprinkles)}" transform="rotate({a:.0f} {x:.1f} {y:.1f})"/>')
+    return frame(''.join(parts), '#e86b9a')
+
+
+def wood():
+    """Ahşap: sıcak tahta kalaslar, ince damarlar ve düğümler."""
+    rnd = random.Random(41)
+    plank = SIDE / 6
+    tones = ['#d9a066', '#cf9558', '#e0aa72']
+    parts = []
+    for i in range(6):
+        y = i * plank
+        parts.append(f'<rect y="{y:.1f}" width="{SIDE}" height="{plank:.1f}" fill="{tones[i % 3]}"/>')
+        parts.append(f'<rect y="{y + plank - 2:.1f}" width="{SIDE}" height="2" fill="#a8703c" opacity=".55"/>')
+        for _ in range(3):
+            yy = y + rnd.uniform(8, plank - 8)
+            parts.append(f'<path d="M0 {yy:.1f} Q{SIDE * .3:.0f} {yy - 6:.1f} {SIDE * .6:.0f} {yy:.1f} T{SIDE} {yy:.1f}" stroke="#b97f45" stroke-width="1.5" fill="none" opacity=".45"/>')
+        if rnd.random() < .6:
+            cx, cy = rnd.uniform(40, SIDE - 40), y + plank / 2
+            parts.append(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="9" ry="5" fill="#a8703c" opacity=".6"/>')
+    return frame(''.join(parts), '#8a5a2b')
+
 BOARDS = {'fruit': fruit, 'animal': animal, 'sea': sea, 'space': space, 'evolution': evolution,
           'stoneage': stoneage, 'transport': transport, 'sweets': sweets, 'fastfood': fastfood, 'plants': plants,
           'birds': birds, 'weather': weather, 'sports': sports,
           'treasure': treasure, 'buildings': buildings, 'music': music,
-          'faces': faces, 'winter': winter, 'witches': witches, 'tech': tech, 'golden': golden}
+          'faces': faces, 'winter': winter, 'witches': witches, 'tech': tech, 'golden': golden,
+          'rainbow': rainbow, 'night': night, 'candy': candy, 'wood': wood}
 
 
 def render(svg_text, png_path, px):

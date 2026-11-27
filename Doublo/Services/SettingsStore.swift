@@ -10,6 +10,7 @@ final class SettingsStore {
         static let music = "settings.musicEnabled"
         static let haptics = "settings.hapticsEnabled"
         static let goldenBoard = "settings.goldenBoardEnabled"
+        static let board = "settings.boardChoice"
         static let parentalGate = "settings.parentalGateEnabled"
         static let iCloudSync = "settings.iCloudSyncEnabled"
         static let restoreNoticeShown = "sync.restoreNoticeShown"
@@ -43,6 +44,10 @@ final class SettingsStore {
         set { defaults.set(newValue, forKey: Key.onboardingSeen) }
     }
 
+    /// Oyunda kullanılan tahta: `auto` (altın tahta kazanıldıysa o, yoksa dünyanın kendi tahtası), `world`, `golden`
+    /// ya da bir kozmetik tahtanın adı. Eski "altın tahta kapalı" tercihi `world` olarak taşınır.
+    var boardChoice: String { didSet { defaults.set(boardChoice, forKey: Key.board) } }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         defaults.register(defaults: [Key.sound: true, Key.music: true, Key.haptics: true, Key.goldenBoard: true, Key.parentalGate: true,
@@ -53,5 +58,6 @@ final class SettingsStore {
         goldenBoardEnabled = defaults.bool(forKey: Key.goldenBoard)
         parentalGateEnabled = defaults.bool(forKey: Key.parentalGate)
         iCloudSyncEnabled = defaults.bool(forKey: Key.iCloudSync)
+        boardChoice = defaults.string(forKey: Key.board) ?? (defaults.bool(forKey: Key.goldenBoard) ? "auto" : "world")
     }
 }

@@ -41,7 +41,7 @@ FRIENDLY BY DESIGN
 • No "game over" gloom: the characters just look a little worried.
 • Undo a move or get a second chance when the board fills up.
 • Play offline, anytime.
-• Optional one-time purchase removes ads between games.
+• Optional one-time purchases: remove ads between games, unlock a pack of special boards, or get Doublo Pro (no ads, a daily bonus, every board and every world).
 
 Simple to learn, satisfying to master. Start merging!"""},
 "tr": {
@@ -72,7 +72,7 @@ DOST CANLISI TASARIM
 • "Kaybettin" yok: karakterler sadece biraz endişelenir.
 • Bir hamleyi geri al ya da tahta dolunca ikinci şans kullan.
 • İnternetsiz, istediğin zaman oyna.
-• İsteğe bağlı tek seferlik satın alma, oyun aralarındaki reklamları kaldırır.
+• İsteğe bağlı tek seferlik satın almalar: oyun aralarındaki reklamları kaldır, özel tahta paketini aç ya da Doublo Pro'yu al (reklamsız, günlük bonus, bütün tahtalar ve dünyalar).
 
 Öğrenmesi kolay, ustalaşması keyifli. Birleştirmeye başla!"""},
 "de-DE": {
@@ -103,7 +103,7 @@ FREUNDLICH GESTALTET
 • Kein trübes „Game Over“: Die Figuren schauen nur ein bisschen besorgt.
 • Mach einen Zug rückgängig oder nutze eine zweite Chance, wenn das Brett voll ist.
 • Spiele offline, jederzeit.
-• Ein optionaler einmaliger Kauf entfernt die Werbung zwischen den Spielen.
+• Optionale Einmalkäufe: Werbung zwischen den Spielen entfernen, ein Paket besonderer Bretter freischalten oder Doublo Pro holen (keine Werbung, täglicher Bonus, alle Bretter und Welten).
 
 Leicht zu lernen, herrlich zu meistern. Los geht’s!"""},
 "es-ES": {
@@ -134,7 +134,7 @@ PENSADO PARA DISFRUTAR
 • Nada de «game over» triste: los personajes solo se preocupan un poco.
 • Deshaz un movimiento o usa una segunda oportunidad cuando el tablero se llena.
 • Juega sin conexión, cuando quieras.
-• Una compra única opcional quita los anuncios entre partidas.
+• Compras únicas opcionales: quita los anuncios entre partidas, desbloquea un pack de tableros especiales o consigue Doublo Pro (sin anuncios, bonus diario, todos los tableros y mundos).
 
 Fácil de aprender, genial de dominar. ¡A fusionar!"""},
 "fr-FR": {
@@ -165,7 +165,7 @@ PENSÉ POUR LE PLAISIR
 • Pas de « game over » déprimant : les personnages ont juste l'air un peu inquiets.
 • Annule un coup ou profite d'une seconde chance quand le plateau est plein.
 • Joue hors ligne, quand tu veux.
-• Un achat unique facultatif supprime les pubs entre les parties.
+• Achats uniques facultatifs : supprime les pubs entre les parties, débloque un pack de plateaux spéciaux ou prends Doublo Pro (sans pubs, bonus quotidien, tous les plateaux et mondes).
 
 Simple à apprendre, réjouissant à maîtriser. À toi de fusionner !"""},
 "it": {
@@ -196,7 +196,7 @@ PENSATO PER DIVERTIRSI
 • Niente «game over» triste: i personaggi sono solo un po' preoccupati.
 • Annulla una mossa o usa una seconda possibilità quando il tabellone è pieno.
 • Gioca offline, quando vuoi.
-• Un acquisto unico facoltativo rimuove gli annunci tra una partita e l'altra.
+• Acquisti unici facoltativi: rimuovi gli annunci tra le partite, sblocca un pacchetto di plance speciali o prendi Doublo Pro (senza pubblicità, bonus giornaliero, tutte le plance e i mondi).
 
 Facile da imparare, bellissimo da padroneggiare. Inizia a unire!"""},
 "pt-BR": {
@@ -227,7 +227,7 @@ FEITO PARA SE DIVERTIR
 • Nada de "game over" triste: os personagens só ficam um pouco preocupados.
 • Desfaça uma jogada ou use uma segunda chance quando o tabuleiro encher.
 • Jogue offline, quando quiser.
-• Uma compra única opcional remove os anúncios entre as partidas.
+• Compras únicas opcionais: remova os anúncios entre as partidas, desbloqueie um pacote de tabuleiros especiais ou pegue o Doublo Pro (sem anúncios, bônus diário, todos os tabuleiros e mundos).
 
 Fácil de aprender, gostoso de dominar. Comece a juntar!"""},
 "ja": {
@@ -258,7 +258,7 @@ Doublo(ダブロ)は、数字のかわりにかわいいキャラクターで遊
 • 「ゲームオーバー」の暗さはなし。キャラが少し心配そうな顔をするだけ。
 • 1手戻したり、ボードがいっぱいになったらセカンドチャンスも。
 • オフラインでいつでも遊べます。
-• 1回きりの購入(任意)で、ゲームの合間の広告を削除できます。
+• 1回きりの購入(任意):ゲームの合間の広告をなくす、とくべつなボードのパック、または Doublo Pro(広告なし・まいにちボーナス・すべてのボードとワールド)。
 
 かんたんに始められて、奥が深い。さあ、合体しよう!"""},
 "ko": {
@@ -289,7 +289,7 @@ Doublo는 숫자 대신 귀여운 캐릭터로 즐기는 편안한 합치기 퍼
 • 우울한 "게임 오버"는 없어요. 캐릭터들이 조금 걱정스러운 표정을 지을 뿐이에요.
 • 한 수 되돌리기, 게임판이 꽉 차면 두 번째 기회도 있어요.
 • 오프라인으로 언제든 즐겨요.
-• 선택 사항인 1회 구매로 게임 사이의 광고를 없앨 수 있어요.
+• 선택 사항인 1회 구매: 게임 사이 광고 제거, 특별 보드 팩, 또는 Doublo Pro(광고 없음, 매일 보너스, 모든 보드와 월드).
 
 배우기 쉽고, 할수록 재미있어요. 지금 합쳐 보세요!"""},
 "zh-Hans": {
@@ -320,7 +320,7 @@ Doublo 是一款温馨的合成益智游戏:每个方块都不是数字,而是�
 • 没有沮丧的"游戏结束":角色们只是露出有点担心的表情。
 • 可以撤销一步,棋盘满了还能使用第二次机会。
 • 随时离线畅玩。
-• 可选的一次性购买可移除对局之间的广告。
+• 可选的一次性购买：移除对局之间的广告、解锁特别棋盘礼包，或获取 Doublo Pro（无广告、每日奖励、全部棋盘和世界）。
 
 上手简单,越玩越有趣。快来合成吧!"""},
 "zh-Hant": {
@@ -351,7 +351,7 @@ Doublo 是一款溫馨的合成益智遊戲:每個方塊都不是數字,而是�
 • 沒有沮喪的「遊戲結束」:角色們只是露出有點擔心的表情。
 • 可以復原一步,棋盤滿了還能使用第二次機會。
 • 隨時離線暢玩。
-• 可選的一次性購買可移除每局之間的廣告。
+• 可選的一次性購買：移除每局之間的廣告、解鎖特別棋盤禮包，或取得 Doublo Pro（無廣告、每日獎勵、全部棋盤和世界）。
 
 上手簡單,越玩越有趣。快來合成吧!"""},
 }

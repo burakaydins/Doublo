@@ -17,6 +17,8 @@ final class AppModel {
         case adUnavailable
         /// Bu cihazda ilk kez iCloud'dan önceki ilerleme geldi.
         case cloudRestored
+        /// Doublo Pro günlük bonus güçlendiricisi verildi.
+        case proBonus(Reward)
 
         var id: String {
             switch self {
@@ -27,6 +29,7 @@ final class AppModel {
             case .newCharacter(let world, let level): "char.\(world).\(level)"
             case .adUnavailable: "ad.unavailable"
             case .cloudRestored: "cloud.restored"
+            case .proBonus: "pro.bonus"
             }
         }
     }
@@ -67,7 +70,9 @@ final class AppModel {
         gameCenter = config.gameCenter.enabled ? GameKitService(config: config.gameCenter) : DisabledGameCenterService()
         gameCenter.authenticate()
         ads = GoogleAdService(units: config.ads.units)
-        purchases = StoreKitPurchaseService(productID: config.store.removeAdsProductID)
+        purchases = StoreKitPurchaseService(ids: [
+            .removeAds: config.store.removeAdsProductID, .pro: config.store.proProductID, .boards: config.store.boardsProductID
+        ])
         ageSignal = AgeSignalService(gates: config.ads.ageGates)
         cloud.onRestore = { [weak self] in
             self?.announcements.append(.cloudRestored)
@@ -87,6 +92,7 @@ final class AppModel {
         if ScreenshotMode.scene != nil { return }
         #endif
         await purchases.start()
+        applyPurchases()
         // Yaş sinyali reklam SDK'sı başlamadan önce: ilk reklam isteği de yaşa uygun gider.
         ads.apply(ageGroup: await ageSignal.resolve())
         await ads.start()
@@ -131,13 +137,22 @@ final class AppModel {
 
     /// Başarım sayaçlarının güncel değerleri (Game Center ve Profil aynı değerleri kullanır).
     func achievementValues() -> [GameCenterAchievement.Kind: Int] {
-        let unlocked = worlds.filter { store.isUnlocked($0.id) }.count
+        let unlocked = worlds.filter { store.isUnlockedByStars($0.id) }.count
         return [
             .merges: store.stats.merges, .stars: store.totalStars, .worldsUnlocked: unlocked, .crowns: store.stats.crowns,
             .collection: store.collection.count, .loginStreak: store.loginStreakDays,
             .dailyTasks: store.stats.dailyTasksCompleted, .powerUps: store.stats.powerUpsUsed,
             .crownedWorlds: store.crownedWorldCount
         ]
+    }
+
+    /// Satın alımların oyundaki etkileri: Pro'da bütün dünyalar açık ve günde bir bonus güçlendirici.
+    /// Açılışta, uygulama öne gelince ve satın alma/geri yüklemeden sonra çağrılır.
+    func applyPurchases() {
+        store.allWorldsUnlocked = purchases.isPro
+        if purchases.isPro, let reward = store.claimProBonus(config.pro.dailyReward) {
+            announcements.append(.proBonus(reward))
+        }
     }
 
     /// Bütün ilerlemeyi bu cihazdan ve iCloud'dan siler. Satın alımlar ve Game Center başarımları etkilenmez.

@@ -39,9 +39,9 @@ for lang in $LANGS; do
     sleep 9
     shot="store/screenshots/raw/$lang/$file.png"
     xcrun simctl io "$DEVICE" screenshot "$shot" >/dev/null 2>&1
-    # Ekran henüz çizilmediyse (ilk açılışlar yavaş) görüntü düz renk çıkar: bekleyip yeniden al.
-    for retry in 1 2 3; do
-      python3 -c "import sys;from PIL import Image,ImageStat;i=Image.open(sys.argv[1]).convert('L');w,h=i.size;sys.exit(0 if ImageStat.Stat(i.crop((0,h*15//100,w,h*85//100))).stddev[0]>5 else 1)" "$shot" && break
+    # Ekran henüz çizilmediyse (düz renk) ya da yükleme ekranındaysa bekleyip yeniden al.
+    for retry in 1 2 3 4; do
+      python3 scripts/shot_ready.py "$shot" && break
       echo "$lang $file boş, yeniden ($retry)"
       sleep 6
       xcrun simctl io "$DEVICE" screenshot "$shot" >/dev/null 2>&1

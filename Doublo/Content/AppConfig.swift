@@ -232,15 +232,6 @@ struct AppConfig: Sendable {
         let pushDelaySec: Double
     }
 
-    struct Store: Decodable, Sendable {
-        let removeAdsProductID: String
-        /// App Store uygulama kimliği (sayı). Boşken Ayarlar'da puanla/paylaş görünmez; kayıt açılınca girilir.
-        let appStoreID: String
-        /// Ayarlar > Hakkında bağlantıları (mağaza sayfasındakilerle aynı adresler).
-        let supportURL: URL
-        let privacyURL: URL
-    }
-
     /// Ebeveyn kilidi sorusu (belge 8.3): iki çarpanın [en az, en çok] aralıkları.
     struct ParentalGate: Decodable, Sendable {
         let factorA: [Int]
@@ -261,6 +252,7 @@ struct AppConfig: Sendable {
     let audio: Audio
     let gameCenter: GameCenter
     let profile: ProfileRules
+    let pro: ProRules
     let cloudSync: CloudSync
     let adRules: AdRules
     let ads: Ads
@@ -280,6 +272,7 @@ struct AppConfig: Sendable {
         let audio: Audio
         let gameCenter: GameCenter
         let profile: ProfileRules
+        let pro: ProRules
         let cloudSync: CloudSync
         let ads: Ads
         let rewards: Rewards
@@ -302,6 +295,7 @@ struct AppConfig: Sendable {
         audio = file.audio
         gameCenter = file.gameCenter
         profile = file.profile
+        pro = file.pro
         cloudSync = file.cloudSync
         adRules = try AdRules(gameConfigJSON: data)
         ads = file.ads
@@ -329,8 +323,26 @@ struct GameCenterAchievement: Decodable, Sendable {
     let threshold: Int
 }
 
-// Ses tınıları, olay sesleri, ana ekran ortamı ve profil.
+// Ses tınıları, olay sesleri, ana ekran ortamı, profil ve mağaza.
 extension AppConfig {
+    struct Store: Decodable, Sendable {
+        let removeAdsProductID: String
+        let proProductID: String
+        let boardsProductID: String
+        /// Tahta paketindeki kozmetik tahtalar (`board_<ad>` görselleri, `art/boards.py`).
+        let cosmeticBoards: [String]
+        /// App Store uygulama kimliği (sayı). Boşken Ayarlar'da puanla/paylaş görünmez; kayıt açılınca girilir.
+        let appStoreID: String
+        /// Ayarlar > Hakkında bağlantıları (mağaza sayfasındakilerle aynı adresler).
+        let supportURL: URL
+        let privacyURL: URL
+    }
+
+    /// Doublo Pro: her gün verilen bonus güçlendirici.
+    struct ProRules: Decodable, Sendable {
+        let dailyReward: Reward
+    }
+
     /// Profil: takma adın en uzun hâli.
     struct ProfileRules: Decodable, Sendable {
         let nicknameMaxLength: Int

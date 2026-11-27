@@ -355,10 +355,17 @@ Oyun **ücretsiz**. Gelir üç kaynaktan gelir:
 - Ödüllü reklamlar **isteğe bağlı olarak kalır** (oyuncu ödül isterse izler).
 - **"Satın alımları geri yükle"** düğmesi ayarlarda zorunludur (Apple kuralı).
 
+**4. Doublo Pro (M10, kullanıcı kararı).**
+- Ürün: `com.burakaydin.doublo.pro`, tüketilmeyen, Türkiye 399,99 TL (diğer bölgeler 9,99 $ basamağı).
+- Reklamsız (reklamsız paketi içerir), her gün bonus güçlendirici (`pro.dailyReward`: +1 geri al, +1 ikinci şans; haritada duyurulur), bütün kozmetik tahtalar, bütün dünyalar açık. Başarımlar ve günlük görev yıldızları gerçek ilerlemeyle sayılır.
+
+**5. Tahta paketi (M10, kullanıcı kararı).**
+- Ürün: `com.burakaydin.doublo.boards`, tüketilmeyen, Türkiye 99,99 TL (diğer bölgeler 2,49 $ basamağı).
+- Dört kozmetik tahta (Gökkuşağı, Gece göğü, Şekerleme, Ahşap; `art/boards.py`), Ayarlar > Tahta'dan seçilir, bütün dünyalarda kullanılır. Altın tahta da aynı seçicide.
+
 ### 8.2 Sonraki güncellemelere kalanlar
-- **Doublo Pro** (tek seferlik ~7,99 $): reklamsız + tüm dünyalar açık + her gün bonus güçlendirici.
 - Güçlendirici paketleri.
-- Kozmetik ürünler (özel tahtalar, efektler).
+- Kozmetik efektler.
 
 ### 8.3 Teknik
 - **Reklam:** Google AdMob (Google Mobile Ads SDK).
@@ -648,7 +655,7 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **M10 · Yeni başarımların sayaçları:** 7 yeni başarım (`store/game-center.md` 13-19) `GameConfig.json`'da. Kalıcı sayaçlar GameCore `PlayerStats`'ta (birleşme, taçlı karakter, günlük görev, güçlendirici = geri al + ikinci şans); giriş serisi `LoginStreak.streak`, ödül döngüsünden bağımsız, gün atlanınca biter. "İlk Taç" artık oluşturulan seviye 11 karakteri sayıyor. Eski kayıtlarda sayaçlar 0'dan, seri `lastIndex + 1`'den başlar.
 - [x] **M10 · Yıldız eşikleri ve taç:** Yıldızlar 6/8/10. seviyede; 11. seviye haritada taç işareti ve 1/5/10/20 taçlı dünya başarımları (kullanıcı kararı). Game Center puanları en çok 100/başarım ve toplam 1000 kuralına göre yeniden dağıtıldı (`store/game-center.md`).
 - [x] **M10 · Açılış tanıtımı:** İlk açılışta bir kez, 4 sayfa (kaydır-birleştir, yıldız ve taç, dünyalar, günlük işler), gerçek karakterlerle; "Geç" her sayfada, Ayarlar > Nasıl oynanır'dan tekrar açılır (kullanıcı kararı). Metinlerde sayı yok, eşikler yapılandırmadan. `Doublo/UI/Onboarding/OnboardingView.swift`.
-- [x] **M10 · Yaş aralığı sinyali (Kaliforniya AB 1043, 1 Ocak 2027):** iOS 26+'da reklam SDK'sı başlamadan önce Apple'ın Declared Age Range sinyali bir kez istenir (eşikler `ads.ageGates`: 13 ve 18). Çocuk ve gence izleme izni sorulmaz, AdMob'a yaş işareti (`ageRestrictedTreatment`) ve kişiselleştirilmemiş reklam gider. Paylaşılmazsa ya da sinyal yoksa önceki davranış sürer (uyum denetimi sonrası, kullanıcı onayı). Yetkisi `Doublo.entitlements`.
+- [x] **M10 · Yaş aralığı sinyali (Kaliforniya AB 1043, 1 Ocak 2027):** iOS 26+'da reklam SDK'sı başlamadan önce Apple'ın Declared Age Range sinyali bir kez istenir (eşikler `ads.ageGates`: 13 ve 18). Çocuk ve gence izleme izni sorulmaz, AdMob'a yaş işareti (`ageRestrictedTreatment`) ve kişiselleştirilmemiş reklam gider. Paylaşılmazsa ya da sinyal yoksa önceki davranış sürer (uyum denetimi sonrası, kullanıcı onayı). Yetkisi `Doublo.entitlements`. Ebeveynin izni geri çekmesi (`RESCIND_CONSENT` sunucu bildirimi): Doublo'nun sunucusu yok ve oyuncu verisi yalnızca cihazda ve oyuncunun kendi iCloud'unda; izin geri çekilince Apple uygulamanın açılmasını engeller, silinecek sunucu verisi yoktur. Bu yüzden App Store Server Notifications adresi tanımlanmaz (uyum denetimi, 27 Kasım 2026). Xcode 26.3 (iOS 26.2 SDK ve üstü) ile derlenir.
 - [x] **M10 · Uyum denetimi (26 Kasım 2026):** kodda kritik risk yok. Mağaza metinlerine destek/gizlilik/pazarlama adresleri eklendi, anahtar kelime tekrarları çıkarıldı, sabit boyutlu simgeler ölçeklenir yapıldı, ekran görüntüleri yeni tasarımla yeniden çekildi. Game Center ve CloudKit Production App Store Connect adımında.
 - [x] **M10 · Profil:** Alt menü çubuğunda (Görevler, Hediye, Albüm, Profil, Ayarlar), düğmede oyuncunun avatarı (kullanıcı kararı). Avatar albümde açılmış bir karakterden seçilir; takma ad isteğe bağlı, en çok `profile.nicknameMaxLength` (16) karakter, yalnızca cihazda ve iCloud kaydında (eşitlemede en son değişen geçerli). Sayfada istatistikler (yıldız, taçlı dünya, albüm, birleşme, taçlı karakter, en uzun giriş serisi, günlük görev, kullanılan hak, açık dünya), açık dünyaların en iyi skorları ve 23 başarım (kazanılmayanlar soluk ve kilitli; görseller `Art.xcassets/Achievements`, 240 px). Ayarlar'daki ilerleme özeti Profil'e taşındı.
 - [x] **M10 · Günlük görev ekranı:** Üstte günün ilerleme halkası ve gece yarısına geri sayım; her görev kartında görevin resmi (istenen karakter ya da yıldız), ilerleme, ödül ve "Oyna" (oluşturma görevinde o dünya, diğerlerinde en son açılan dünya; kilitliyse "Kilitli"); üçü birden bonusu noktalarla; eldeki haklar altta (kullanıcı onayı). Kurallar ve ödüller değişmedi.

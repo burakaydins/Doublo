@@ -560,6 +560,12 @@
     "recordName": "progress",
     "pushDelaySec": 8
   },
+  "pro": {
+    "dailyReward": {
+      "undos": 1,
+      "secondChances": 1
+    }
+  },
   "profile": {
     "nicknameMaxLength": 16
   },
@@ -687,6 +693,14 @@
   },
   "store": {
     "removeAdsProductID": "com.burakaydin.doublo.removeads",
+    "proProductID": "com.burakaydin.doublo.pro",
+    "boardsProductID": "com.burakaydin.doublo.boards",
+    "cosmeticBoards": [
+      "rainbow",
+      "night",
+      "candy",
+      "wood"
+    ],
     "appStoreID": "",
     "supportURL": "https://burakaydins.github.io/doublo-site/support.html",
     "privacyURL": "https://burakaydins.github.io/doublo-site/privacy.html"

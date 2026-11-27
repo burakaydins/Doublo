@@ -21,13 +21,15 @@ struct RootView: View {
             } else if loadFailed {
                 ContentUnavailableView("error.load", systemImage: "exclamationmark.triangle")
             } else {
-                ProgressView()
+                LoadingView()
             }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background: app?.cloud.flush()
-            case .active: Task { await app?.cloud.sync() }
+            case .active:
+                app?.applyPurchases()
+                Task { await app?.cloud.sync() }
             default: break
             }
         }
@@ -49,6 +51,26 @@ struct RootView: View {
             } catch {
                 loadFailed = true
             }
+        }
+    }
+}
+
+/// Yükleme ekranı: açılış ekranıyla (LaunchLogo, gök mavisi) aynı; arkasından renkli ad ve küçük bir gösterge.
+private struct LoadingView: View {
+    var body: some View {
+        ZStack {
+            Color("LaunchBackground").ignoresSafeArea()
+            // Logo açılış ekranındakiyle aynı yerde (ortada) kalır; gösterge altta, geçişte zıplama olmaz.
+            Image("LaunchLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 220)
+                .accessibilityLabel(Text("app.title"))
+            ProgressView()
+                .tint(.white)
+                .controlSize(.large)
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, 80)
         }
     }
 }

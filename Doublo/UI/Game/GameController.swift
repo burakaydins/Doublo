@@ -192,7 +192,18 @@ final class GameController {
 
     /// Tahta görseli: altın tahta kazanılıp açıksa o, değilse dünyanın kendi tahtası.
     var boardImageName: String {
-        settings.goldenBoardEnabled && store.goldenBoardEarned ? "board_golden" : world.board.background
+        Self.boardImage(choice: settings.boardChoice, world: world, goldenEarned: store.goldenBoardEarned,
+                        cosmeticUnlocked: app.purchases.boardsUnlocked, cosmetics: config.store.cosmeticBoards)
+    }
+
+    /// Seçime göre tahta görseli; kullanılamayan seçimde (altın kazanılmadı, paket alınmadı) dünyanın kendi tahtası.
+    static func boardImage(choice: String, world: WorldDefinition, goldenEarned: Bool, cosmeticUnlocked: Bool,
+                           cosmetics: [String]) -> String {
+        switch choice {
+        case "world": return world.board.background
+        case "golden", "auto": return goldenEarned ? "board_golden" : world.board.background
+        default: return cosmeticUnlocked && cosmetics.contains(choice) ? "board_\(choice)" : world.board.background
+        }
     }
 
     func continueAfterWin() {
