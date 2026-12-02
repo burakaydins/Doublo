@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Ayarlar: en üstte uygulamanın ikonu, renkli adı ve sürümü; sonra ses ve titreşim, dil, iCloud eşitlemesi,
@@ -7,7 +8,7 @@ import SwiftUI
 struct SettingsView: View {
     let app: AppModel
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
+    @Environment(\.requestReview) private var requestReview
     @State private var isShowingGate = false
     /// Kilit geçilince yapılacak iş: satın alma, kilidi kapatma ya da ilerlemeyi sıfırlama.
     @State private var afterGate: GateAction?
@@ -26,7 +27,8 @@ struct SettingsView: View {
         return "\(version) (\(build))"
     }
 
-    /// App Store sayfası: uygulama kimliği yapılandırmada boşsa (kayıt henüz yok) puanla/paylaş görünmez.
+    /// App Store sayfası: uygulama kimliği yapılandırmada boşsa (uygulama henüz yayında değil) "Arkadaşına öner" görünmez.
+    /// Yayından önce sayfa yoktur (404); inceleyen bozuk bağlantıya gitmesin.
     private var storeURL: URL? {
         let id = app.config.store.appStoreID
         return id.isEmpty ? nil : URL(string: "https://apps.apple.com/app/id\(id)")
@@ -143,12 +145,13 @@ struct SettingsView: View {
                     } label: {
                         SettingsLabel("settings.howToPlay", icon: "play.fill", color: .orange)
                     }
+                    // Apple'ın kendi puanlama penceresi: sayfa adresine gerek yok, yayından önce de bozuk bağlantı olmaz.
+                    Button {
+                        requestReview()
+                    } label: {
+                        SettingsLabel("settings.rate", icon: "star.fill", color: .yellow)
+                    }
                     if let storeURL {
-                        Button {
-                            if let review = URL(string: storeURL.absoluteString + "?action=write-review") { openURL(review) }
-                        } label: {
-                            SettingsLabel("settings.rate", icon: "star.fill", color: .yellow, chevron: true)
-                        }
                         ShareLink(item: storeURL, message: Text("settings.share.message")) {
                             SettingsLabel("settings.share", icon: "square.and.arrow.up", color: .green)
                         }
