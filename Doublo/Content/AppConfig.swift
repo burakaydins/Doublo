@@ -206,17 +206,25 @@ struct AppConfig: Sendable {
 
     struct Ads: Decodable, Sendable {
         let ageGates: AgeGates
-        let testUnits: AdUnits
         let releaseUnits: AdUnits
 
         /// Geliştirme sürümü her zaman test reklamı gösterir (AdMob kuralı: kendi reklamına tıklanmaz).
         var units: AdUnits {
             #if DEBUG
-            testUnits
+            Self.googleTestUnits
             #else
             releaseUnits
             #endif
         }
+
+        #if DEBUG
+        /// Google'ın herkese açık test reklam birimleri (developers.google.com/admob/ios/test-ads).
+        /// Yayın sürümüne girmesin diye GameConfig.json'da değil, yalnızca geliştirme derlemesinde.
+        private static let googleTestUnits = AdUnits(
+            interstitial: "ca-app-pub-3940256099942544/4411468910",
+            rewarded: "ca-app-pub-3940256099942544/1712485313"
+        )
+        #endif
     }
 
     /// Ödüllü reklamın verdiği haklar (belge 8.1).
