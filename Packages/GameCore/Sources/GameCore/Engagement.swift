@@ -40,6 +40,8 @@ public struct EngagementRules: Sendable {
     public init(gameConfigJSON data: Data) throws {
         let file = try JSONDecoder().decode(File.self, from: data)
         guard file.daily.createCountRange.count == 2, file.daily.createLevelRange.count == 2,
+              let countMin = file.daily.createCountRange.min(), let countMax = file.daily.createCountRange.max(),
+              let levelMin = file.daily.createLevelRange.min(), let levelMax = file.daily.createLevelRange.max(),
               !file.daily.scoreTargets.isEmpty, !file.daily.reachLevelOptions.isEmpty,
               !file.daily.taskRewards.isEmpty, !file.loginGift.rewards.isEmpty, file.daily.tasksPerDay >= 1 else {
             throw RulesError.invalid("daily/loginGift")
@@ -47,8 +49,8 @@ public struct EngagementRules: Sendable {
         startUndos = file.inventory.startUndos
         startSecondChances = file.inventory.startSecondChances
         tasksPerDay = file.daily.tasksPerDay
-        createCountRange = file.daily.createCountRange.min()!...file.daily.createCountRange.max()!
-        createLevelRange = file.daily.createLevelRange.min()!...file.daily.createLevelRange.max()!
+        createCountRange = countMin...countMax
+        createLevelRange = levelMin...levelMax
         createDifficulty = max(file.daily.createDifficulty, 1)
         scoreTargets = file.daily.scoreTargets
         reachLevelOptions = file.daily.reachLevelOptions
