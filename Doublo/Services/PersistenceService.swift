@@ -57,8 +57,12 @@ struct FilePersistenceService: PersistenceService {
     }
 
     func load() -> SaveData {
-        guard let data = try? Data(contentsOf: url),
-              let decoded = try? JSONDecoder().decode(SaveData.self, from: data) else {
+        guard let data = try? Data(contentsOf: url) else { return SaveData() }
+        guard let decoded = try? JSONDecoder().decode(SaveData.self, from: data) else {
+            // Okunamayan kayıt yeni boş kaydın altında kaybolmasın: yanına yedeklenir (save.json.bak).
+            let backup = url.appendingPathExtension("bak")
+            try? FileManager.default.removeItem(at: backup)
+            try? FileManager.default.copyItem(at: url, to: backup)
             return SaveData()
         }
         return decoded
