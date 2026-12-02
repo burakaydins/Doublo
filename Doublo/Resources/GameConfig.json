@@ -80,7 +80,7 @@
     "interstitialMinIntervalSec": 180,
     "interstitialFreeGamesAfterInstall": 3,
     "secondChancePerGame": 1,
-    "attPromptAfterGames": 3,
+    "attPromptAfterGames": 1,
     "testUnits": {
       "interstitial": "ca-app-pub-3940256099942544/4411468910",
       "rewarded": "ca-app-pub-3940256099942544/1712485313"

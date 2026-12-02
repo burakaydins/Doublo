@@ -596,7 +596,7 @@ art/
 **M7 notları (kullanıcı onayıyla):**
 - Google Mobile Ads SDK (SPM, 13.x) eklendi; Google UMP SDK'sı onunla birlikte geldi. Geliştirmede Google'ın test kimlikleri (`DoubloInfo.plist` ve `GameConfig.json` → `ads.testUnits`). Gerçek kimlikler M9'da `ads.releaseUnits` ve `GADApplicationIdentifier`'a girilecek; o zamana kadar yayın sürümü de test reklamı gösterir. Üçüncü taraf SKAdNetwork listesi de M9'da eklenecek.
 - Geçiş reklamı kararı GameCore'da (`AdPacing`, testli): ilk 3 oyunda yok, iki reklam arasında en az 3 dakika, reklamsız pakette hiç yok. Bir oyunun bitişi bir kez sayılır (ikinci şanstan sonra tekrar bitmesi sayılmaz).
-- Açılışta UMP rıza formu (gerekirse). ATT penceresi 3 oyun bittikten sonra bir kez sorulur. Reklam içerik derecesi "G". AB/İngiltere'de ayarlarda "Gizlilik seçenekleri" düğmesi çıkar.
+- Açılışta UMP rıza formu (gerekirse). ATT penceresi ilk oyun bittikten sonra bir kez sorulur (5.6 reddi sonrası, inceleyen görebilsin diye; Aralık 2026). Reklam içerik derecesi "G". AB/İngiltere'de ayarlarda "Gizlilik seçenekleri" düğmesi çıkar.
 - Ödüllü reklam: hak bitince "Geri al +1" ve "İkinci şans (reklam izle)" düğmeleri; izlenince +1 hak eklenip hemen kullanılır. Giriş hediyesi alındıktan sonra günde bir kez reklamla ikiye katlanır. Reklam yoksa "Şu an reklam yok" duyurusu.
 - Reklamsız paket: StoreKit 2, `Doublo.storekit` (yerel test, 199,99 TL, Türkiye vitrini). Yerel satın alma testi Xcode'dan çalıştırınca (Run) çalışır; App Store sandbox'ı ücretli üyelik ve App Store Connect ürünü gerektirir.
 - Ebeveyn kilidi sadece satın almadan önce (çarpma sorusu, çarpan aralıkları `parentalGate`'te). Kilidi kapatmak da soruyu ister, böylece çocuk kendisi kapatamaz.
