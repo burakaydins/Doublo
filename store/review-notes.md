@@ -30,9 +30,20 @@ To test: Settings > tap a product > answer the parental gate > confirm with the 
 ADS AND TRACKING
 Ads are served by Google AdMob with the content rating set to "G".
 - Interstitial ads are shown only after a game ends, never during play. None are shown in the first 3 games after install, and at least 3 minutes pass between two of them.
-- The App Tracking Transparency prompt is shown once, after the player finishes 3 games (not at first launch). If tracking is not allowed, only non-personalized ads are shown.
+- The App Tracking Transparency prompt is shown once, after the player finishes the first game (not at first launch). If tracking is not allowed, only non-personalized ads are shown.
 - In the EU and UK, the Google consent form may appear at launch, and Settings shows a "Privacy options" button.
-To reach the ATT prompt quickly: play a game until the board is full and the game ends, three times.
+To reach the ATT prompt quickly: play one game until the board is full and the game ends.
+
+WHAT CAN CHANGE BETWEEN DEVICES (nothing is hidden or remotely enabled)
+The app has no remote configuration, no server and no feature flags; it does not detect TestFlight, sandbox or App Review. All behavior below is visible in the UI:
+- Worlds unlock with stars. To see all 20 worlds at once: Settings > Doublo Pro > answer the parental gate > confirm with the sandbox account.
+- Interstitial ads: only after a game ends, not in the first 3 games, at least 3 minutes apart.
+- ATT prompt: after the first finished game (adults only).
+- Google consent form and "Privacy options": EEA/UK only.
+- iOS 26+: Declared Age Range is requested once; minors get non-personalized ads and no ATT prompt.
+- Daily tasks, daily gift and the Pro daily bonus reset at local midnight.
+- Language: device language, or Settings > Language.
+The app is iPhone-only; on iPad it runs in compatibility mode with identical features.
 
 OTHER
 The app works offline; ads simply do not load without a connection. The app uses no encryption other than Apple's (ITSAppUsesNonExemptEncryption = NO).
@@ -57,3 +68,19 @@ The app works offline; ads simply do not load without a connection. The app uses
   - Türkçe: Görünen ad "Tahta Paketi", Açıklama "Bütün dünyalarda dört özel tahta."
 - Her ürün için inceleme ekran görüntüsü: Ayarlar > Satın alma bölümü. Ürünler ilk sürümle birlikte incelemeye gönderilir.
 
+
+## Resolution Center yanıtı (Guideline 5.6 reddi, 1.0 build 1 → build 2)
+
+Hello,
+
+Thank you for your review. We checked the full Doublo 1.0 build and want to be transparent: the app contains no hidden, dormant or remotely enabled features.
+
+- No remote configuration: all settings ship inside the app bundle. The app has no server and only talks to Apple services (StoreKit, Game Center, CloudKit) and Google AdMob/UMP.
+- The app does not detect TestFlight, sandbox or App Review, and behaves the same during review as for customers.
+- Developer tools (screenshot sample data, a sound preview screen) exist only in Debug builds and are not in the submitted build.
+
+Some behavior intentionally varies, and all of it is now listed in the Review Notes: worlds unlock with stars or with Doublo Pro; interstitial ads appear only after a game ends and not in the first 3 games; the Google consent form appears only in the EEA/UK; on iOS 26+ minors get non-personalized ads; daily content resets at local midnight. In the new build (1.0 (2)) the App Tracking Transparency prompt appears after the first finished game, so it can be seen quickly during review.
+
+If a specific screen or behavior raised this concern, could you tell us which one? We will explain or change it right away.
+
+Best regards
