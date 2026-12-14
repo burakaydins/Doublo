@@ -2,7 +2,7 @@
 
 App Store Connect → Uygulama → **Services → Game Center** bölümüne girilir (belge 9.4).
 Kimlikler `Doublo/Resources/GameConfig.json` → `gameCenter` ile aynı olmalı; bir harf farkı skorun gitmemesine yol açar.
-Hepsi tanımlanınca `gameCenter.enabled` `true` yapılır. Yetki dosyası (`Doublo.entitlements`) hazır.
+Hepsi tanımlı. Yetki dosyası (`Doublo.entitlements`) hazır.
 
 Önce: **App Store Connect → Uygulama → Distribution → (sürüm) → Game Center** kutusunu işaretle, sonra aşağıdakileri ekle.
 
@@ -119,6 +119,6 @@ Sayaçlar oyunda hazır; bunlar da App Store Connect'e girilir.
 | 23 | Crown of Worlds / Crown all 20 worlds. / You crowned every world! | Dünyaların Tacı / 20 dünyanın hepsini taçlandır. / Bütün dünyaları taçlandırdın! |
 
 ## Açıldıktan sonra deneme
-1. `GameConfig.json` → `gameCenter.enabled: true`.
+1. Game Center her zaman açıktır (açma kapama ayarı Aralık 2026’da kaldırıldı).
 2. Telefonda Ayarlar → Game Center → **Sandbox** hesabıyla giriş (geliştirme sürümü sandbox ortamını kullanır).
 3. Bir hamle yap: Game Center panelinde Meyve sıralamasında skor ve "İlk Birleşme" başarımı görünmeli.

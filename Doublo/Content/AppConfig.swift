@@ -184,9 +184,8 @@ struct AppConfig: Sendable {
         let music: Music
     }
 
-    /// Game Center (belge 9.4). Ücretli Apple Developer üyeliği gelene kadar `enabled: false`.
+    /// Game Center (belge 9.4).
     struct GameCenter: Decodable, Sendable {
-        let enabled: Bool
         let worldLeaderboardPrefix: String
         let starsLeaderboard: String
         let achievements: [GameCenterAchievement]
@@ -340,8 +339,6 @@ extension AppConfig {
         let boardsProductID: String
         /// Tahta paketindeki kozmetik tahtalar (`board_<ad>` görselleri, `art/boards.py`).
         let cosmeticBoards: [String]
-        /// App Store uygulama kimliği (sayı). Boşken Ayarlar'da puanla/paylaş görünmez; kayıt açılınca girilir.
-        let appStoreID: String
         /// Ayarlar > Hakkında bağlantıları (mağaza sayfasındakilerle aynı adresler).
         let supportURL: URL
         let privacyURL: URL

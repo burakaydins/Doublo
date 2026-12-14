@@ -27,13 +27,6 @@ struct SettingsView: View {
         return "\(version) (\(build))"
     }
 
-    /// App Store sayfası: uygulama kimliği yapılandırmada boşsa (uygulama henüz yayında değil) "Arkadaşına öner" görünmez.
-    /// Yayından önce sayfa yoktur (404); inceleyen bozuk bağlantıya gitmesin.
-    private var storeURL: URL? {
-        let id = app.config.store.appStoreID
-        return id.isEmpty ? nil : URL(string: "https://apps.apple.com/app/id\(id)")
-    }
-
     var body: some View {
         @Bindable var settings = app.settings
         NavigationStack {
@@ -150,11 +143,6 @@ struct SettingsView: View {
                         requestReview()
                     } label: {
                         SettingsLabel("settings.rate", icon: "star.fill", color: .yellow)
-                    }
-                    if let storeURL {
-                        ShareLink(item: storeURL, message: Text("settings.share.message")) {
-                            SettingsLabel("settings.share", icon: "square.and.arrow.up", color: .green)
-                        }
                     }
                     #if DEBUG
                     NavigationLink {

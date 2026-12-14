@@ -67,7 +67,7 @@ final class AppModel {
         cloud = CloudSyncService(config: config.cloudSync, store: store, settings: settings)
         haptics = CoreHapticsService(config: config.haptics, settings: settings)
         audio = SynthAudioService(config: config.audio, settings: settings)
-        gameCenter = config.gameCenter.enabled ? GameKitService(config: config.gameCenter) : DisabledGameCenterService()
+        gameCenter = GameKitService(config: config.gameCenter)
         gameCenter.authenticate()
         ads = GoogleAdService(units: config.ads.units)
         purchases = StoreKitPurchaseService(ids: [

@@ -29,17 +29,6 @@ protocol AdService: AnyObject {
     func showPrivacyOptions() async
 }
 
-/// Reklam kapalı (önizleme ve testler için).
-final class NoAdService: AdService {
-    func start() async {}
-    func showRewarded() async -> RewardedOutcome { .unavailable }
-    func showInterstitial() async -> Bool { false }
-    func apply(ageGroup: AgeGroup) {}
-    func requestTracking() async {}
-    var privacyOptionsRequired: Bool { false }
-    func showPrivacyOptions() async {}
-}
-
 /// Google AdMob + UMP. İçerik derecesi "G", hassas kategoriler AdMob panelinden engellenir.
 @MainActor
 @Observable

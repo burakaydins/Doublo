@@ -11,15 +11,6 @@ protocol GameCenterService: AnyObject {
     func report(achievementIDs: Set<String>)
 }
 
-/// Kapalıyken (ücretsiz geliştirici hesabı, ayar kapalı): hiçbir şey yapmaz.
-@MainActor
-final class DisabledGameCenterService: GameCenterService {
-    func authenticate() {}
-    func submit(score: Int, world: String) {}
-    func submit(totalStars: Int) {}
-    func report(achievementIDs: Set<String>) {}
-}
-
 /// GameKit uygulaması. Kimlikler App Store Connect'te tanımlı olmalı (yapılandırmadaki önek ve kimlikler).
 @MainActor
 final class GameKitService: GameCenterService {
