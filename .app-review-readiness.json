@@ -1,6 +1,6 @@
 {
-  "build": "1.0 (1)",
-  "checked_on": "2026-11-28",
+  "build": "1.0 (4)",
+  "checked_on": "2026-12-14",
   "enforce": false,
   "checks": {
     "demo_account": "n/a",
@@ -15,9 +15,9 @@
     "demo_account": "No sign-in or accounts in the app; the whole game is playable without one.",
     "live_backend": "No own server. Only Apple CloudKit (private database); Progress record type deployed to Production on 2026-11-28.",
     "review_notes": "store/review-notes.md (English text for App Review Notes, IAP and age-range paragraphs).",
-    "screenshots_match_build": "66 screenshots (11 languages) taken 2026-11-27 from this build and checked one by one; store/screenshots/.",
+    "screenshots_match_build": "66 screenshots (11 languages) taken 2026-11-27 from build 1. The en-US set was compared with build 4 on 2026-12-14: nothing removed or missing is shown.",
     "account_deletion_device_test": "No accounts are created; progress lives on the device and in the player's own iCloud. Reset is in Settings.",
-    "privacy_labels_match_runtime": "store/privacy-labels.md: only Google Mobile Ads collects data; the app's own code, iCloud sync and the age signal collect nothing for the developer.",
-    "iap_reachable_by_reviewer": "3 non-consumables (Pro, Board Pack, Remove Ads) Ready to Submit with review screenshot (store/iap-review-settings.png) and notes; Settings > Purchases behind a parental gate."
+    "privacy_labels_match_runtime": "store/privacy-labels.md: only Google Mobile Ads collects data. On 2026-12-14 coarse location, device ID, product interaction and advertising data were changed to linked in App Store Connect, matching the SDK privacy manifest in build 4.",
+    "iap_reachable_by_reviewer": "3 non-consumables (Pro, Board Pack, Remove Ads) Ready to Submit with review screenshot (store/iap-review-settings.png) and notes; Settings > Purchases behind a parental gate. The uploaded review screenshot is still the build 1 one (locked during this submission, disclosed in the notes); the file in store/ is from build 4."
   }
 }
