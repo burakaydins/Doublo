@@ -10,8 +10,8 @@ Cevaplar oyundaki 220 karaktere ve ayarlara bakılarak verildi (M10).
 | User-Generated Content | **No** | Oyuncunun yazdığı ya da yüklediği içerik yok. |
 | Messaging and Chat | **No** | Sohbet yok (belge 10). Game Center'ın kendi arkadaşlık ekranı Apple'ındır. |
 | Advertising | **Yes** | AdMob: geçiş ve ödüllü reklam, içerik derecesi "G". |
-| Parental Controls | **No** | Ebeveyn kilidi sadece satın almayı korur; içerik kısıtlama özelliği değil. |
-| Age Assurance | **No** | Yaş doğrulaması yok. |
+| Parental Controls | **Yes** | Ebeveyn kilidi satın almayı kısıtlar; Apple'ın tanımı satın alma kısıtlamasını da sayar (Aralık 2026'da düzeltildi). |
+| Age Assurance | **Yes** | Declared Age Range kullanılıyor; Apple bunu örnek olarak sayar (Aralık 2026'da düzeltildi). |
 
 ## İçerik (Mature Themes / Content)
 | Soru | Cevap | Not |
@@ -35,4 +35,4 @@ Cevaplar oyundaki 220 karaktere ve ayarlara bakılarak verildi (M10).
 - **Age Rating Override:** boş bırak.
 - Beklenen sonuç: **4+**.
 - 2026 anketi: Apple dereceleri artık 4+, 9+, 13+, 16+, 18+. Yukarıdaki Özellikler bölümü yeni soruları (reklam, ebeveyn denetimi, yaş doğrulama, loot box) kapsıyor; hepsi 4+ ile uyumlu. Uyum denetimi (26 Kasım 2026) bu cevapları kontrol etti.
-- Yaş aralığı sinyali: uygulama iOS 26+'da Apple'ın Declared Age Range sinyalini ister (Kaliforniya AB 1043). Bu bir yaş *doğrulaması* değil, sistemin verdiği aralıktır; "Age Assurance" cevabı **No** kalır. Çocuk ve gençlere izleme izni sorulmaz, reklamlar yaşa uygun ve kişiselleştirilmemiş gider.
+- Yaş aralığı sinyali: uygulama iOS 26+'da Apple'ın Declared Age Range sinyalini ister (Kaliforniya AB 1043). Apple'ın tanımında bu API "Age Assurance" örneğidir; cevap **Yes**. Çocuk ve gençlere izleme izni sorulmaz, reklamlar yaşa uygun ve kişiselleştirilmemiş gider.

@@ -8,10 +8,10 @@ Uygulamanın kendi kodu veri toplamaz (hesap, e-posta, analiz yok); toplanan her
 
 | Veri türü (Apple) | Alt tür | Kullanım amacı | Kimliğe bağlı mı? | İzleme için mi? |
 |---|---|---|---|---|
-| Location | Coarse Location (IP'den tahmini konum) | Third-Party Advertising, Analytics | Hayır | Evet |
-| Identifiers | Device ID (reklam kimliği, izin verilirse) | Third-Party Advertising, Analytics | Hayır | Evet |
-| Usage Data | Product Interaction | Third-Party Advertising, Analytics | Hayır | Evet |
-| Usage Data | Advertising Data | Third-Party Advertising, Analytics | Hayır | Evet |
+| Location | Coarse Location (IP'den tahmini konum) | Third-Party Advertising, Analytics | Evet | Evet |
+| Identifiers | Device ID (reklam kimliği, izin verilirse) | Third-Party Advertising, Analytics | Evet | Evet |
+| Usage Data | Product Interaction | Third-Party Advertising, Analytics | Evet | Evet |
+| Usage Data | Advertising Data | Third-Party Advertising, Analytics | Evet | Evet |
 | Diagnostics | Crash Data | Analytics | Hayır | Hayır |
 | Diagnostics | Performance Data | Third-Party Advertising, Analytics | Hayır | Hayır |
 | Diagnostics | Other Diagnostic Data | Third-Party Advertising, Analytics | Hayır | Hayır |
@@ -24,3 +24,4 @@ Toplanmayanlar: Contact Info, Health, Financial Info (satın almayı Apple yöne
 - AdMob hesabı açılınca AdMob panelinde de "Uygulama gizlilik" ayarları bu tabloyla uyumlu olmalı.
 - Yayından önce Google'ın sayfası tekrar kontrol edilmeli; SDK sürümü değişirse liste değişebilir.
 - M10 denetimi: tablo Google'ın açıklamasıyla uyumlu. Game Center Apple'ın hizmetidir, beyan gerekmez. İlerleme eşitlemesi CloudKit ile oyuncunun kendi özel iCloud veritabanında; veri geliştiriciye ulaşmaz, bu yüzden tabloya bir şey eklenmez (kullanıcı kararı, M10).
+- 14 Aralık 2026: konum, cihaz kimliği, ürün etkileşimi ve reklam verisi "kimliğe bağlı" olarak düzeltildi (derleme 4'teki Google SDK gizlilik bildirimi böyle diyor). App Store Connect'te yayımlandı.
