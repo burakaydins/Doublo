@@ -9,7 +9,6 @@ final class SettingsStore {
         static let sound = "settings.soundEnabled"
         static let music = "settings.musicEnabled"
         static let haptics = "settings.hapticsEnabled"
-        static let goldenBoard = "settings.goldenBoardEnabled"
         static let board = "settings.boardChoice"
         static let parentalGate = "settings.parentalGateEnabled"
         static let iCloudSync = "settings.iCloudSyncEnabled"
@@ -23,8 +22,6 @@ final class SettingsStore {
     /// Müzik kaynağı henüz seçilmedi (belge Bölüm 15); tercih şimdiden saklanır.
     var musicEnabled: Bool { didSet { defaults.set(musicEnabled, forKey: Key.music) } }
     var hapticsEnabled: Bool { didSet { defaults.set(hapticsEnabled, forKey: Key.haptics) } }
-    /// Altın tahta kazanıldıysa bütün dünyalarda kullanılsın mı (belge 3.3).
-    var goldenBoardEnabled: Bool { didSet { defaults.set(goldenBoardEnabled, forKey: Key.goldenBoard) } }
 
     /// Satın almadan önce ebeveyn kilidi sorusu (belge 8.3). Varsayılan açık.
     var parentalGateEnabled: Bool { didSet { defaults.set(parentalGateEnabled, forKey: Key.parentalGate) } }
@@ -45,19 +42,18 @@ final class SettingsStore {
     }
 
     /// Oyunda kullanılan tahta: `auto` (altın tahta kazanıldıysa o, yoksa dünyanın kendi tahtası), `world`, `golden`
-    /// ya da bir kozmetik tahtanın adı. Eski "altın tahta kapalı" tercihi `world` olarak taşınır.
+    /// ya da bir kozmetik tahtanın adı.
     var boardChoice: String { didSet { defaults.set(boardChoice, forKey: Key.board) } }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        defaults.register(defaults: [Key.sound: true, Key.music: true, Key.haptics: true, Key.goldenBoard: true, Key.parentalGate: true,
+        defaults.register(defaults: [Key.sound: true, Key.music: true, Key.haptics: true, Key.parentalGate: true,
                                      Key.iCloudSync: true])
         soundEnabled = defaults.bool(forKey: Key.sound)
         musicEnabled = defaults.bool(forKey: Key.music)
         hapticsEnabled = defaults.bool(forKey: Key.haptics)
-        goldenBoardEnabled = defaults.bool(forKey: Key.goldenBoard)
         parentalGateEnabled = defaults.bool(forKey: Key.parentalGate)
         iCloudSyncEnabled = defaults.bool(forKey: Key.iCloudSync)
-        boardChoice = defaults.string(forKey: Key.board) ?? (defaults.bool(forKey: Key.goldenBoard) ? "auto" : "world")
+        boardChoice = defaults.string(forKey: Key.board) ?? "auto"
     }
 }

@@ -640,73 +640,144 @@
         }
       }
     },
+    "board.golden.requirement %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collect all %lld stars, or get Doublo Pro"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld yıldızın hepsini topla ya da Doublo Pro al"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammle alle %lld Sterne oder hol dir Doublo Pro"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consigue las %lld estrellas o Doublo Pro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagne les %lld étoiles ou prends Doublo Pro"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccogli tutte le %lld stelle o prendi Doublo Pro"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganhe todas as %lld estrelas ou tenha o Doublo Pro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スターを%lld個すべて集めるか、Doublo Pro でひらきます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "별 %lld개를 모두 모으거나 Doublo Pro로 열려요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集齐全部 %lld 颗星星，或购买 Doublo Pro"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集滿全部 %lld 顆星星，或購買 Doublo Pro"
+          }
+        }
+      }
+    },
     "board.locked.footer": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Locked boards open with the Board pack or Doublo Pro (Settings > Purchases)."
+            "value": "The other locked boards open with the Board pack or Doublo Pro (Settings > Purchases)."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kilitli tahtalar Tahta paketi ya da Doublo Pro ile açılır (Ayarlar > Satın alma)."
+            "value": "Diğer kilitli tahtalar Tahta paketi ya da Doublo Pro ile açılır (Ayarlar > Satın alma)."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gesperrte Bretter gibt es mit dem Bretter-Paket oder Doublo Pro (Einstellungen > Käufe)."
+            "value": "Die anderen gesperrten Bretter gibt es mit dem Bretter-Paket oder Doublo Pro (Einstellungen > Käufe)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los tableros bloqueados se abren con el Pack de tableros o Doublo Pro (Ajustes > Compras)."
+            "value": "Los demás tableros bloqueados se abren con el Pack de tableros o Doublo Pro (Ajustes > Compras)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les plateaux verrouillés s'ouvrent avec le Pack de plateaux ou Doublo Pro (Réglages > Achats)."
+            "value": "Les autres plateaux verrouillés s'ouvrent avec le Pack de plateaux ou Doublo Pro (Réglages > Achats)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le plance bloccate si sbloccano con il Pacchetto plance o Doublo Pro (Impostazioni > Acquisti)."
+            "value": "Le altre plance bloccate si sbloccano con il Pacchetto plance o Doublo Pro (Impostazioni > Acquisti)."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tabuleiros bloqueados abrem com o Pacote de tabuleiros ou o Doublo Pro (Ajustes > Compras)."
+            "value": "Os outros tabuleiros bloqueados abrem com o Pacote de tabuleiros ou o Doublo Pro (Ajustes > Compras)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ロック中のボードはボードパックか Doublo Pro でひらきます（設定 > 購入）。"
+            "value": "ほかのロック中のボードはボードパックか Doublo Pro でひらきます（設定 > 購入）。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "잠긴 보드는 보드 팩이나 Doublo Pro로 열려요 (설정 > 구입)."
+            "value": "다른 잠긴 보드는 보드 팩이나 Doublo Pro로 열려요 (설정 > 구입)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "锁定的棋盘可通过棋盘礼包或 Doublo Pro 解锁（设置 > 购买）。"
+            "value": "其他锁定的棋盘可通过棋盘礼包或 Doublo Pro 解锁（设置 > 购买）。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "鎖定的棋盤可透過棋盤禮包或 Doublo Pro 解鎖（設定 > 購買）。"
+            "value": "其他鎖定的棋盤可透過棋盤禮包或 Doublo Pro 解鎖（設定 > 購買）。"
           }
         }
       }

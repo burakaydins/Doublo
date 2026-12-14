@@ -87,7 +87,7 @@ Seviye 11'e ulaşan oyuncu **"Devam et"** diyerek oynamaya devam edebilir. 11 + 
 - **1 yıldız, sıradaki dünyanın kilidini açar.**
 - Dünya 1 (Meyve) baştan açıktır.
 - Toplam: 20 dünya × 3 yıldız = **60 yıldız** (ilk sürüm). Toplam kodda sabit değil, mevcut dünya sayısından hesaplanır.
-- **Bütün yıldızları toplayan** (ilk sürümde 60) oyuncu özel bir ödül kazanır: **Altın tahta** (bütün dünyalarda kullanılabilen kozmetik tahta).
+- **Bütün yıldızları toplayan** (ilk sürümde 60) oyuncu özel bir ödül kazanır: **Altın tahta** (bütün dünyalarda kullanılabilen kozmetik tahta). Doublo Pro da açar; açılana kadar tahta seçicide kilitli ve koşuluyla görünür (Aralık 2026, kullanıcı kararı).
 - Eşikler (6/8/10, kullanıcı kararı; önce 7/9/11) test sonuçlarına göre ayarlanabilir olmalı. Kodda sabit değil, yapılandırmada durmalı.
 
 ### 3.4 Kaybetme hissi (çocuk ve aile dostu)
@@ -663,6 +663,7 @@ Bunlar henüz karar verilmemiş ya da dış bir işlem gerektiren konular:
 - [x] **M10 · Ayarlar yeniden:** Üstte uygulama ikonu, renkli Doublo ve sürüm; satır simgeleri kendi renginde kareler. Yeni: Dil (uygulama içinde 11 dil ve "Telefonun dili"; seçilen dil uygulama yeniden açılınca görünür, bu söylenir), Doublo'yu puanla ve Arkadaşına öner (`store.appStoreID` girilince görünür), İlerlemeyi sıfırla (ebeveyn kilidi + onay; bu cihazdan ve iCloud'dan siler, satın alımlar, reklam sıklığı ve Game Center başarımları kalır; başka cihaz eski ilerlemeyi sonradan geri yükleyebilir) (kullanıcı kararı).
 - [x] **M10 · Yaş anketi, korku teması:** "None" (kullanıcı kararı). Cadılar dünyasındaki kafatası, hayalet, vampir ve zombi sevimli, korkutucu değil; derece 4+ kalır.
 - [x] **Gönderim öncesi düzeltmeler (3 Aralık 2026, 5.6 reddi sonrası):** "Doublo'yu puanla" Apple'ın puanlama penceresini açar (adres gerekmez). "Arkadaşına öner" yalnızca `store.appStoreID` doluyken görünür; yayından önce App Store sayfası olmadığı (404) için 1.0'da boş, uygulama yayına girince kimlik (6839987007) geri yazılır. Okunamayan kayıt `save.json.bak` olarak yedeklenir. Google'ın test reklam birimleri GameConfig.json'dan çıktı, yalnızca geliştirme derlemesinde kodda. ATT penceresi ilk oyun bitince.
+- [x] **İkinci 5.6 reddi (derleme 2, Aralık 2026), gizli kalan özellikler:** Apple özelliğin adını vermedi. Altın tahta seçicide baştan kilitli ve koşuluyla görünür; bütün yıldızlarla kazanılır, Doublo Pro da açar (Pro alınca kendiliğinden seçilmez). "Arkadaşına öner" koddan tamamen çıktı, yayından sonraki güncellemede geri gelebilir. `gameCenter.enabled` ve `store.appStoreID` ayarları kaldırıldı. İnceleme notları bütün özellikleri sayar (kullanıcı kararı).
 - [ ] **M10 · Yayın bölgeleri:** Çin anakarası hariç bütün bölgeler (belge Bölüm 11). Fiyat: ücretsiz.
 - [x] **M7 · Ödüllü reklam akışı:** Hak bitince "Geri al" ve "İkinci şans" düğmeleri reklam simgesine döner; izlenince +1 hak eklenir ve hemen kullanılır.
 - [x] **M7 · Ebeveyn kilidi kapsamı:** Sadece satın almadan önce. "Satın alımları geri yükle" kilitsiz.

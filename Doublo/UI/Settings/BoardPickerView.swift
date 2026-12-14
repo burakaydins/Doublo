@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Tahta seçimi: dünyanın kendi tahtası, kazanıldıysa altın tahta ve kozmetik tahtalar (tahta paketi ya da Doublo Pro
-/// ile açılır; açık değilse kilitli görünür). Seçilen tahta bütün dünyalarda kullanılır.
+/// Tahta seçimi: dünyanın kendi tahtası, altın tahta (bütün yıldızlarla ya da Doublo Pro ile) ve kozmetik tahtalar
+/// (tahta paketi ya da Doublo Pro ile). Açık olmayan her tahta kilitli görünür, gizlenmez. Seçilen tahta bütün
+/// dünyalarda kullanılır.
 struct BoardPickerView: View {
     let app: AppModel
 
@@ -10,31 +11,31 @@ struct BoardPickerView: View {
         let image: String
         let title: LocalizedStringKey
         let locked: Bool
+        /// Kilitliyken adın altında yazan açılma koşulu.
+        var requirement: LocalizedStringKey?
     }
 
     private var options: [Option] {
         let worldBoard = app.worlds.first?.board.background ?? ""
-        var list = [Option(id: "world", image: worldBoard, title: "board.world", locked: false)]
-        if app.store.goldenBoardEarned {
-            list.append(Option(id: "golden", image: "board_golden", title: "board.golden", locked: false))
-        }
+        var list = [
+            Option(id: "world", image: worldBoard, title: "board.world", locked: false),
+            Option(id: "golden", image: "board_golden", title: "board.golden", locked: !app.goldenBoardAvailable,
+                   requirement: "board.golden.requirement \(app.store.maxStars)")
+        ]
         for name in app.config.store.cosmeticBoards {
-            list.append(Option(id: name, image: "board_\(name)", title: LocalizedStringKey("board.\(name)"),
+            // Anahtar önce düz metin olmalı: doğrudan yazılırsa SwiftUI "board.%@" arar ve adı bulamaz.
+            let titleKey: String = "board.\(name)"
+            list.append(Option(id: name, image: "board_\(name)", title: LocalizedStringKey(titleKey),
                                locked: !app.purchases.boardsUnlocked))
         }
         return list
     }
 
-    /// `auto` seçimi ekranda altın (kazanıldıysa) ya da dünyanın tahtası olarak işaretlenir.
-    private var selectedID: String {
-        let choice = app.settings.boardChoice
-        guard choice == "auto" else { return choice }
-        return app.store.goldenBoardEarned ? "golden" : "world"
-    }
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: 2)
 
     var body: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)], spacing: 18) {
+            LazyVGrid(columns: columns, spacing: 18) {
                 ForEach(options) { option in
                     cell(option)
                 }
@@ -52,7 +53,7 @@ struct BoardPickerView: View {
     }
 
     private func cell(_ option: Option) -> some View {
-        let selected = option.id == selectedID
+        let selected = option.id == app.selectedBoardID
         return Button {
             guard !option.locked else { return }
             app.settings.boardChoice = option.id
@@ -69,7 +70,8 @@ struct BoardPickerView: View {
                             Image(systemName: "lock.fill")
                                 .font(.title2.bold())
                                 .foregroundStyle(.white)
-                                .shadow(radius: 3)
+                                .padding(14)
+                                .background(.black.opacity(0.45), in: Circle())
                         }
                     }
                     .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -79,10 +81,18 @@ struct BoardPickerView: View {
                     Text(option.title).font(.system(.subheadline, design: .rounded, weight: .semibold))
                 }
                 .foregroundStyle(option.locked ? .secondary : .primary)
+                if option.locked, let requirement = option.requirement {
+                    Text(requirement)
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
         .buttonStyle(.plain)
-        .disabled(option.locked)
+        // `disabled` yazıyı da soldururdu; kilitli tahtanın adı ve koşulu okunaklı kalsın.
+        .allowsHitTesting(!option.locked)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityValue(option.locked ? Text("daily.locked") : Text(verbatim: ""))

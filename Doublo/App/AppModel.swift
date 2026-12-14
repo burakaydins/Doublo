@@ -163,6 +163,15 @@ final class AppModel {
         announcements.removeAll()
     }
 
+    /// Altın tahta kullanılabilir mi: bütün yıldızlarla kazanılır, Doublo Pro da açar.
+    var goldenBoardAvailable: Bool { store.goldenBoardEarned || purchases.isPro }
+
+    /// Kullanılan tahta: oyuncunun seçimi; seçmediyse (`auto`) kazanılan altın tahta, yoksa dünyanın kendi tahtası.
+    var selectedBoardID: String {
+        guard settings.boardChoice == "auto" else { return settings.boardChoice }
+        return store.goldenBoardEarned ? "golden" : "world"
+    }
+
     func world(id: String) -> WorldDefinition? { worlds.first { $0.id == id } }
 
     func makeController(for world: WorldDefinition) -> GameController {
